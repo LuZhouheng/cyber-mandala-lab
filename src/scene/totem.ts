@@ -76,13 +76,13 @@ export function createRigMaterials(initial: PaletteSpec = PALETTE_BY_ID.cobalt):
     const lt = s.mode === 'light';
     const rs = (t: number) => (hasMaps ? Math.min(1.65, t / 0.3) : t);
     const metalRows: [MatBucket, string, number, number, number][] = [
-      ['steel', s.totemSteel, lt ? 0.62 : 0.86, lt ? 0.34 : 0.27, lt ? 0.32 : 0.5],
-      ['steelFacet', s.totemSteelFacet, lt ? 0.56 : 0.82, lt ? 0.38 : 0.31, lt ? 0.3 : 0.46],
-      ['carbon', s.totemCarbon, lt ? 0.35 : 0.56, lt ? 0.44 : 0.34, lt ? 0.36 : 0.54],
-      ['brass', s.totemTrim, s.totemTrimMetalness, s.totemTrimRoughness, lt ? 0.28 : 0.44],
-      ['conduitA', s.conduitA, 0.88, 0.26, lt ? 0.28 : 0.44],
-      ['conduitB', s.conduitB, 0.82, 0.34, lt ? 0.28 : 0.44],
-      ['conduitC', s.conduitC, 0.68, 0.42, lt ? 0.28 : 0.44],
+      ['steel', s.totemSteel, lt ? 0.62 : 0.86, lt ? 0.34 : 0.27, lt ? 0.18 : 0.28],
+      ['steelFacet', s.totemSteelFacet, lt ? 0.56 : 0.82, lt ? 0.38 : 0.31, lt ? 0.18 : 0.26],
+      ['carbon', s.totemCarbon, lt ? 0.35 : 0.56, lt ? 0.44 : 0.34, lt ? 0.2 : 0.3],
+      ['brass', s.totemTrim, s.totemTrimMetalness, s.totemTrimRoughness, lt ? 0.16 : 0.26],
+      ['conduitA', s.conduitA, 0.88, 0.26, lt ? 0.18 : 0.28],
+      ['conduitB', s.conduitB, 0.82, 0.34, lt ? 0.18 : 0.28],
+      ['conduitC', s.conduitC, 0.68, 0.42, lt ? 0.18 : 0.28],
     ];
     for (const [k, c, m, r, n] of metalRows) {
       B[k].color.set(c);
@@ -305,7 +305,7 @@ export function buildTotem(mats: RigMaterials, createOutline: (geo: THREE.Buffer
       const m = new THREE.MeshStandardMaterial({ map: tex, roughness: 0.78, metalness: 0 });
       extraMats.push(m);
       const p = addM(plaqueGeo, m, plaqueGroup, false);
-      const a = -45 * DEG, r = py > 1.2 && py < 3.0 ? 0.53 : 0.42;
+      const a = -45 * DEG, r = py > 1.2 && py < 3.0 ? 0.556 : 0.468 - 0.06 * ((py + 2.2) / 7);
       p.position.set(Math.sin(a) * r, py, Math.cos(a) * r);
       p.rotation.y = a;
     });

@@ -11,8 +11,13 @@ float grainHash(vec2 p){ vec3 p3=fract(vec3(p.xyx)*0.1031); p3+=dot(p3,p3.yzx+33
 void main(){
   vec2 dv=vUv-0.5,pa=dv*vec2(uAspect,1.0);
   float r2=dot(pa,pa),rmax2=0.25*(uAspect*uAspect+1.0),k=clamp(uK,0.0,0.35);
-  float fac=(1.0+k*r2)/(1.0+k*rmax2),ca=0.0018*(r2/rmax2)*(1.0+k*2.6);
-  vec3 col=vec3(texture2D(tScene,0.5+dv*fac*(1.0+ca)).r,texture2D(tScene,0.5+dv*fac).g,texture2D(tScene,0.5+dv*fac*(1.0-ca)).b);
+  float fac=(1.0+k*r2)/(1.0+k*rmax2),ca=0.00085*(r2/rmax2)*(1.0+k*2.6);
+  vec2 uv0=0.5+dv*fac,px=1.0/max(uRes,vec2(1.0));
+  vec3 cN=texture2D(tScene,uv0+vec2(0.0,px.y)).rgb,cS=texture2D(tScene,uv0-vec2(0.0,px.y)).rgb;
+  vec3 cE=texture2D(tScene,uv0+vec2(px.x,0.0)).rgb,cW=texture2D(tScene,uv0-vec2(px.x,0.0)).rgb;
+  vec3 col=vec3(texture2D(tScene,0.5+dv*fac*(1.0+ca)).r,texture2D(tScene,uv0).g,texture2D(tScene,0.5+dv*fac*(1.0-ca)).b);
+  vec3 nbMin=min(col,min(min(cN,cS),min(cE,cW))),nbMax=max(col,max(max(cN,cS),max(cE,cW)));
+  col=clamp(col+(col-(cN+cS+cE+cW)*0.25)*0.14,nbMin,nbMax);
   float vig=1.0-smoothstep(0.42,1.32,length(dv*vec2(1.22,1.0))*1.48);
   col*=mix(1.0,vig,uVignette*(1.0-uMode*0.92));
   float luma=dot(col,vec3(0.2126,0.7152,0.0722));
@@ -20,7 +25,7 @@ void main(){
   gl_FragColor=vec4(col,1.0);
   #include <tonemapping_fragment>
   #include <colorspace_fragment>
-  gl_FragColor.rgb+=(grainHash(vUv*uRes+vec2(uTime*61.0,uTime*17.0))-0.5)*uGrain*mix(1.0,0.55,uMode);
+  gl_FragColor.rgb+=(grainHash(vUv*uRes+vec2(uTime*61.0,uTime*17.0))-0.5)*uGrain*mix(0.65,0.28,uMode);
 }`;
 
 export class OpticalPass {

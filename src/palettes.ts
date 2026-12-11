@@ -63,7 +63,7 @@ export const PALETTES: PaletteSpec[] = [
     swatchBase: '#F5F6F8', swatchMid: '#181E29', skyTop: '#F5F6F8', skyHorizon: '#E6EBF3', skyZenith: '#FAFBFC', skyGlow: '#C7D6F5', skyGlowAmt: 0.18,
     floor: '#EAEEF5', floorRoughness: 0.55, floorMetalness: 0.08, monolithBase: '#FFFFFF', monolithShadow: '#CED8EB', monolithSecondaryRim: '#DCE4F4', monolithGlint: '#FFFFFF',
     latticeLine: '#B5C2D9', trussLine: '#98A8C4', cableLine: '#6F7E99', totemSteel: '#181E29', totemSteelFacet: '#1F2736', totemCarbon: '#283245', totemObsidian: '#11151E',
-    totemTrim: '#EDF1F8', totemTrimMetalness: 0.18, totemTrimRoughness: 0.28, totemCeramic: '#FFFFFF', totemRubber: '#242B38', totemGlass: '#141B29',
+    totemTrim: '#BCC7D9', totemTrimMetalness: 0.86, totemTrimRoughness: 0.22, totemCeramic: '#FFFFFF', totemRubber: '#242B38', totemGlass: '#141B29',
     conduitA: '#DCE3F0', conduitB: '#7E8BA3', conduitC: '#344056', accent: '#1638D6', accentText: '#1230B8', accentSoft: '#3A58E0', onAccent: '#FFFFFF',
     marker: '#1638D6', rimTick: '#EBF0FA', secondaryGlow: '#C7D4F0', exposure: 1.06, envIntensity: 1.25, keyLightColor: '#FFFFFF', keyGain: 0.92,
     rimLightColor: '#DCE6FF', rimGain: 0.65, fillRimColor: '#E8EFFC', fillRimIntensity: 1.85, crownLightIntensity: 5.5, baseSpillColor: '#DCE5F5', baseSpillIntensity: 0.9,

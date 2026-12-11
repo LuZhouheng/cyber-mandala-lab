@@ -1,8 +1,8 @@
-# 千手算龛 · Cyber-Mandala Rig (`v1.1.0`)
+# 千手算龛 · Cyber-Mandala Rig (`v1.2.0`)
 
 **LUZHOUHENG (卢周亨) 2014–2026+ Interactive 3D Portfolio Showcase**
 
-> 39-bone (`uBoneMat[48]`) 3/4-segment organic articulated cyber-shrine totem (`1,217,596` effective triangles baked to binary `THB2` + `2048px` Sobel PBR metal atlas), dedicated vertical portrait cinema mode + touch-drag 3D orbit, curved 3D cinema wall with 8-work Highlight Reel auto-switching every `8s`, `8,000` SDF micro-dots + `2,521` 1px hairlines, 3 live color-grading editions, and zero-asset procedural Web Audio BGM & SFX — booting to first frame in **`23.5 ms`** (cached mean) at **`60 FPS`**.
+> 39-bone (`uBoneMat[48]`) CNC-machined 3/4-segment organic articulated cyber-shrine totem (**`2,242,844`** effective triangles baked to binary `THB2` with continuous `16×20` lofted hulls, 32-seg titanium rings, satin brushed `#BCC7D9` PBR & micro-anodized `2048px` Sobel maps), 2.5× mobile Retina DPR + anti-ringing 3×3 micro-sharpen, touch-drag 3D orbit, curved 3D cinema wall with 8-work Highlight Reel (`8s`), `8,000` SDF micro-dots + `2,521` 1px hairlines, 3 live color-grading editions, and zero-asset procedural Web Audio BGM & SFX — booting in **`23.0 ms`** cold (`21.67 ms` cached mean) at **`60 FPS`**.
 
 - **Live Online / 在线体验**: **https://luzhouheng.github.io/cyber-mandala-lab/**
 - **3-Edition Direct Links / 三色主题直达**:
@@ -39,10 +39,10 @@
     - `Arm 4` (`reticle`, `3` segments, `1.50m`): watchmaker micro-loupe (`r=0.032m` needle wrist)
     - `Arm 5` (`flood`, `3` segments, `3.38m`): excavator-grade lower buttress arm
   - **Visible Mechanical Transmission & Cascaded Spring Kinematics (`src/scene/Stage.ts`)**: twin parallel pantograph push-rods, dual opposing hydraulic actuators, proportional harmonic-drive rotary drums (`gearTooth` + `vernierPin` + `hexBolt`), sweeping catenary braided tendon cables, and mass-weighted phase-lagged secondary springs across all 39 bones.
-- **Offline `THB2` Binary Baking + Progressive Boot (`src/scene/bakedRig.ts`)**:
-  - Separates fast Layer-0 (`totem-l0.bin`, `430.1 KB`) for zero-reflow Frame-0 paint from full high-detail `totem-hi.bin` (`2,739.9 KB`, `14,432` bone-indexed GPU instances across `16,553` logical CAD parts) and lazy PMREM environment baking.
-- **Mobile-First Vertical Cinema Overhaul & Touch Orbit (`v1.1.0`)**:
-  - Monumental low-angle portrait Hero camera, 3-tier vertical `AI / AGENT / 算龛 RIG` editorial Swiss poster with concentric radial floor compass hairlines, zero chopped-TV photobomb in `WATCH` view + cleanly framed full 3D cinema wall in `WORKS`, spring-damped single-finger touch-drag 3D orbit with live arm tracking, top-right 1-tap theme/BGM/menu glass capsule, and bottom `01 TOTEM / 02 JOINTS / 03 CROWN` camera macro strip (`100dvh` safe-area).
+- **Offline `THB2` Binary Baking + CNC Satin Titanium PBR (`src/scene/bakedRig.ts`, `src/palettes.ts`, `src/scene/post.ts`)**:
+  - Bakes continuous `16×20` `smoothLoftLimb` hulls, `32`-seg `opticRing` bearing collars, `36`-seg harmonic drums, and `24`-seg CNC spine into `totem-l0.bin` (`441.2 KB`) and `totem-hi.bin` (`3,522.7 KB`, `14,432` bone-indexed GPU instances across `16,458` parts), paired with brushed titanium-silver Cobalt trim (`#BCC7D9`, `0.86 / 0.22`), `2.5×` mobile Retina DPR, and clamped 3×3 optical micro-sharpening.
+- **Mobile-First Vertical Cinema Overhaul & Touch Orbit (`v1.2.0`)**:
+  - Golden architectural portrait distance (`z=26.5` / `detail z=11.4`), 3-tier vertical `AI / AGENT / 算龛 RIG` Swiss poster with concentric floor compass hairlines, zero chopped-TV in `WATCH` + cleanly framed full 3D cinema wall in `WORKS`, spring-damped single-finger 3D orbit with live arm tracking, and `34px` top-right glass command capsule (`100dvh` safe-area).
 - **Graphic Construction Field & 3-Edition Color Grading (`src/scene/graphicField.ts`, `src/palettes.ts`)**:
   - `8,000` GPU SDF needle micro-dots + `2,521` 1px engineering hairlines + `4` live sapphire planetary gear cutaways + `<1 ms` live switching across Cobalt, Jade, and Acid.
 - **Curved 3D Cinema Wall, Highlight Reel & Detail Theater (`src/scene/screens.ts`, `src/ui/`)**:
@@ -56,10 +56,10 @@
 
 | Metric | Measured Result |
 | :--- | :--- |
-| Cold First Paint (`firstFrameMs`) | **`24.6 ms`** (Mobile/Cold) · **`23.5 ms`** cached mean |
-| Cached Mean First Paint | **`23.5 ms`** |
-| Effective Triangles | **`1,217,596`** (`14,432` instances / `16,553` parts) |
-| Draw Calls / Frame Rate | **`101` draw calls** · **`60 FPS`** locked |
+| Cold First Paint (`firstFrameMs`) | **`23.0 ms`** (`gl 8.6` + `build 6.8` + `render0 7.6`) |
+| Cached Mean First Paint | **`21.67 ms`** |
+| Effective Triangles | **`2,242,844`** (`14,432` instances / `16,458` parts) |
+| Draw Calls / Frame Rate | **`100` draw calls** · **`60 FPS`** locked |
 | Micro-Dots / Hairlines | **`8,000` points** · **`2,521` segments** |
 | Arm Articulation / Caliber Contrast | **`4` segments max (`39` bones)** · **`9.38×` caliber** · **`3.44×` span** |
 | Automated 13-Gate QA (`audit-app.mjs`) | **`13/13 PASS`** (`0` console errors, `aval.mp4 readyState=4`) |

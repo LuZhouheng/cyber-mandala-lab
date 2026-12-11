@@ -140,7 +140,7 @@ function generateMetalMaps(size = 2048) {
 
   for (let y = 0; y < size; y += 1) {
     const v = y / size;
-    const stepOver = Math.sin(v * PI * 384) * 0.025 + Math.sin(v * PI * 1024) * 0.014;
+    const stepOver = Math.sin(v * PI * 384) * 0.016 + Math.sin(v * PI * 1024) * 0.010;
     const dyS = dyLUT[y];
     const mod512 = y & 511;
     const knurlBand = mod512 > 456 && mod512 < 492;
@@ -154,8 +154,8 @@ function generateMetalMaps(size = 2048) {
       const b2 = pNoise(u, v, 32, 512, 23) - 0.5;
       const b3 = pNoise(u, v, 64, 1024, 37) - 0.5;
       const macro = pNoise(u, v, 8, 8, 71) - 0.5;
-      let h = b1 * 0.14 + b2 * 0.09 + b3 * 0.055 + stepOver - subG;
-      let rough = 0.27 + b1 * 0.07 + b2 * 0.04 + macro * 0.05 + subG * 0.22;
+      let h = b1 * 0.095 + b2 * 0.068 + b3 * 0.048 + stepOver - subG;
+      let rough = 0.27 + b1 * 0.055 + b2 * 0.032 + macro * 0.04 + subG * 0.22;
 
       const dSeam = Math.min(dyS, dxLUT[x]);
       if (dSeam < 7.5) {
@@ -203,7 +203,7 @@ function generateMetalMaps(size = 2048) {
 
   const normalRgb = Buffer.allocUnsafe(size * size * 3);
   const roughGray = Buffer.allocUnsafe(size * size);
-  const strength = 2.85;
+  const strength = 1.65;
   for (let y = 0; y < size; y += 1) {
     const ym = ((y - 1) & mask) * size, y0 = y * size, yp = ((y + 1) & mask) * size;
     for (let x = 0; x < size; x += 1) {
@@ -248,10 +248,10 @@ function chamferRect(w, h, c) {
     .lineTo(x - cc, y).lineTo(-x + cc, y).lineTo(-x, y - cc).lineTo(-x, -y + cc).closePath();
 }
 
-function cBox(w, h, d, c = 0.025) {
+function cBox(w, h, d, c = 0.025, bevSegs = 1) {
   const cc = Math.min(c, w * 0.28, h * 0.28, d * 0.28);
   const g = new THREE.ExtrudeGeometry(chamferRect(w - cc * 2, h - cc * 2, cc * 0.78), {
-    depth: Math.max(0.002, d - cc * 2), bevelEnabled: true, bevelThickness: cc, bevelSize: cc, bevelSegments: 1, curveSegments: 1,
+    depth: Math.max(0.002, d - cc * 2), bevelEnabled: true, bevelThickness: cc, bevelSize: cc, bevelSegments: bevSegs, curveSegments: 1,
   });
   return g.translate(0, 0, -(d - cc * 2) / 2);
 }
@@ -260,12 +260,84 @@ function beam(len, w, h, c) {
   return cBox(h, w, len, c ?? Math.min(0.024, w * 0.18, h * 0.18)).rotateY(HPI).translate(len / 2, 0, 0);
 }
 
-function rodBetween(a, b, r, segs = 6) {
+function rodBetween(a, b, r, segs = 10) {
   const dir = v3(0, 0, 0).subVectors(b, a);
   const mid = v3(0, 0, 0).addVectors(a, b).multiplyScalar(0.5);
   return cyl(r, r, Math.max(0.002, dir.length()), segs).applyMatrix4(
     new THREE.Matrix4().compose(mid, new THREE.Quaternion().setFromUnitVectors(UP, dir.normalize()), v3(1, 1, 1)),
   );
+}
+
+function smoothLoftLimb(len, rFn, yFn, stations = 16, radialSegs = 20, zScale = 0.84, yOffScale = 0, radiusScale = 1) {
+  const rings = stations + 1;
+  const barrelVerts = rings * radialSegs;
+  const capVerts = 2 * (radialSegs + 1);
+  const pos = new Float32Array((barrelVerts + capVerts) * 3);
+  const idx = [];
+  const evalCenterY = (t) => yFn(t) + yOffScale * rFn(t);
+
+  for (let i = 0; i <= stations; i += 1) {
+    const t = i / stations;
+    const x = t * len;
+    const yc = evalCenterY(t);
+    const r = Math.max(0.004, rFn(t) * radiusScale);
+    const t0 = Math.max(0, t - 0.01);
+    const t1 = Math.min(1, t + 0.01);
+    const dx = (t1 - t0) * len;
+    const dy = evalCenterY(t1) - evalCenterY(t0);
+    const tl = Math.hypot(dx, dy) || 1;
+    const nx = -dy / tl;
+    const ny = dx / tl;
+    for (let j = 0; j < radialSegs; j += 1) {
+      const ang = (j / radialSegs) * PI * 2;
+      const c = Math.cos(ang), s = Math.sin(ang);
+      const vi = (i * radialSegs + j) * 3;
+      pos[vi] = x + nx * c * r;
+      pos[vi + 1] = yc + ny * c * r;
+      pos[vi + 2] = s * r * zScale;
+    }
+  }
+  for (let i = 0; i < stations; i += 1) {
+    for (let j = 0; j < radialSegs; j += 1) {
+      const jn = (j + 1) % radialSegs;
+      const a = i * radialSegs + j, b = (i + 1) * radialSegs + j;
+      const c = (i + 1) * radialSegs + jn, d = i * radialSegs + jn;
+      idx.push(a, d, b, d, c, b);
+    }
+  }
+
+  // Separate flat end-cap vertices so barrel specular normals stay 100% continuous without cap bleeding
+  const c0Idx = barrelVerts;
+  pos[c0Idx * 3] = 0;
+  pos[c0Idx * 3 + 1] = evalCenterY(0);
+  pos[c0Idx * 3 + 2] = 0;
+  for (let j = 0; j < radialSegs; j += 1) {
+    const dst = (c0Idx + 1 + j) * 3, src = j * 3;
+    pos[dst] = pos[src]; pos[dst + 1] = pos[src + 1]; pos[dst + 2] = pos[src + 2];
+  }
+  for (let j = 0; j < radialSegs; j += 1) {
+    const jn = (j + 1) % radialSegs;
+    idx.push(c0Idx, c0Idx + 1 + jn, c0Idx + 1 + j);
+  }
+
+  const c1Idx = c0Idx + 1 + radialSegs;
+  pos[c1Idx * 3] = len;
+  pos[c1Idx * 3 + 1] = evalCenterY(1);
+  pos[c1Idx * 3 + 2] = 0;
+  for (let j = 0; j < radialSegs; j += 1) {
+    const dst = (c1Idx + 1 + j) * 3, src = (stations * radialSegs + j) * 3;
+    pos[dst] = pos[src]; pos[dst + 1] = pos[src + 1]; pos[dst + 2] = pos[src + 2];
+  }
+  for (let j = 0; j < radialSegs; j += 1) {
+    const jn = (j + 1) % radialSegs;
+    idx.push(c1Idx, c1Idx + 1 + j, c1Idx + 1 + jn);
+  }
+
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  geo.setIndex(idx);
+  geo.computeVertexNormals();
+  return geo;
 }
 
 function taperedLimb(a, b, ra, rb, segs = 8, zScale = 0.84) {
@@ -352,7 +424,7 @@ function buildArchetypes() {
     return out;
   };
   const hexBolt = merge([
-    prepPart(cyl(1.42, 1.54, 0.22, 8), xform([0, 0.11, 0]), { base: 0.74, recess: 0.12 }),
+    prepPart(cyl(1.42, 1.54, 0.22, 16), xform([0, 0.11, 0]), { base: 0.74, recess: 0.12 }),
     prepPart(cyl(0.96, 1.04, 0.64, 6), xform([0, 0.54, 0]), { base: 0.94 }),
     prepPart(cyl(0.84, 0.96, 0.14, 6), xform([0, 0.93, 0]), { base: 0.98 }),
     prepPart(cyl(0.54, 0.46, 0.28, 6, true), xform([0, 0.88, 0]), { base: 0.48, recess: 0.2 }),
@@ -362,8 +434,8 @@ function buildArchetypes() {
   const gearTooth = merge([prepPart(new THREE.ExtrudeGeometry(toothSh, { depth: 0.76, bevelEnabled: true, bevelThickness: 0.1, bevelSize: 0.06, bevelSegments: 1, curveSegments: 1 }).translate(0, 0, -0.38).rotateX(HPI), null, { base: 0.94 })]);
   const finSh = new THREE.Shape().moveTo(-0.5, -0.5).lineTo(0.5, -0.5).lineTo(0.36, 0.5).lineTo(-0.36, 0.5).closePath();
   const microFin = merge([prepPart(new THREE.ExtrudeGeometry(finSh, { depth: 0.82, bevelEnabled: true, bevelThickness: 0.08, bevelSize: 0.05, bevelSegments: 1, curveSegments: 1 }).translate(0, 0, -0.41), null, { base: 0.9 })]);
-  const opticRing = merge([prepPart(tor(1.0, 0.14, 6, 12), null, { base: 0.96 }), prepPart(tor(0.76, 0.085, 4, 12), xform([0, 0, -0.06]), { base: 0.72, recess: 0.14 })]);
-  const cableCollar = merge([prepPart(cyl(0.72, 0.72, 0.56, 10), null, { base: 0.92 }), prepPart(cyl(0.84, 0.84, 0.16, 10), xform([0, 0.26, 0]), { base: 0.96 }), prepPart(box(1.9, 0.28, 0.24), null, { base: 0.86 })]);
+  const opticRing = merge([prepPart(tor(1.0, 0.105, 10, 32), null, { base: 0.96 }), prepPart(tor(0.79, 0.058, 8, 28), xform([0, 0, -0.06]), { base: 0.72, recess: 0.14 })]);
+  const cableCollar = merge([prepPart(cyl(0.72, 0.72, 0.56, 16), null, { base: 0.92 }), prepPart(cyl(0.84, 0.84, 0.16, 16), xform([0, 0.26, 0]), { base: 0.96 }), prepPart(box(1.9, 0.28, 0.24), null, { base: 0.86 })]);
   const vernierPin = merge([prepPart(cyl(0.62, 0.85, 0.65, 6), xform([0, 0.32, 0]), { base: 0.96 }), prepPart(new THREE.ConeGeometry(0.62, 0.5, 6), xform([0, 0.9, 0]), { base: 1 })]);
   return [
     { name: 'hexBolt', geo: hexBolt }, { name: 'gearTooth', geo: gearTooth }, { name: 'microFin', geo: microFin },
@@ -461,8 +533,8 @@ class RigBuilder {
 
 function buildPlinth(b) {
   const hi = b.hi, cr = [-2.92, -2.6, -2.3];
-  b.add('root', 'carbon', hi ? cBox(3.6, 0.32, 3.6, 0.055) : box(3.6, 0.32, 3.6), xform([0, -2.76, 0]), { base: 0.9, creaseYs: cr });
-  b.add('root', 'steel', hi ? cBox(2.5, 0.3, 2.5, 0.05) : box(2.5, 0.3, 2.5), xform([0, -2.45, 0]), { base: 0.94, creaseYs: cr });
+  b.add('root', 'carbon', hi ? cBox(3.6, 0.32, 3.6, 0.055, 2) : box(3.6, 0.32, 3.6), xform([0, -2.76, 0]), { base: 0.9, creaseYs: cr });
+  b.add('root', 'steel', hi ? cBox(2.5, 0.3, 2.5, 0.05, 2) : box(2.5, 0.3, 2.5), xform([0, -2.45, 0]), { base: 0.94, creaseYs: cr });
   b.add('root', 'accent', box(2.54, 0.025, 2.54), xform([0, -2.29, 0]), { base: 1 });
   if (!hi) {
     for (let i = 0; i < 4; i += 1) b.add('root', 'steel', box(0.18, 0.24, 0.42), xform([Math.sin(i * HPI) * 1.48, -2.52, Math.cos(i * HPI) * 1.48], [0, i * HPI, 0]));
@@ -520,7 +592,7 @@ function buildPlinth(b) {
 
 function buildSpineAndClockwork(b) {
   const hi = b.hi, collarYs = [-1.65, 0.35, CRAFT_LO, CRAFT_HI, 4.72], collarGlow = ['rimTick', 'accent', 'rimTick', 'accent', 'rimTick'];
-  const faceR = 0.43 * Math.cos(22.5 * DEG) + 0.012, sleeveR = 0.54 * Math.cos(22.5 * DEG) + 0.014;
+  const faceR = hi ? 0.452 : 0.43 * Math.cos(22.5 * DEG) + 0.012, sleeveR = hi ? 0.552 : 0.54 * Math.cos(22.5 * DEG) + 0.014;
   const viewports = [
     { y: -0.1, h: 0.54, r: 0.44, sleeve: false },
     { y: 1.02, h: 0.24, r: 0.43, sleeve: false },
@@ -533,14 +605,14 @@ function buildSpineAndClockwork(b) {
     b.add('spine', 'carbon', cyl(0.54, 0.54, CRAFT_HI - CRAFT_LO, 8), xform([0, 2.1, 0]));
   } else {
     for (const [y0, y1] of [[-2.2, -0.37], [0.17, 0.9], [1.14, 1.74], [2.16, 3.45], [3.87, 4.8]]) {
-      b.add('spine', 'steelFacet', cyl(0.46 - 0.06 * ((y1 + 2.2) / 7), 0.46 - 0.06 * ((y0 + 2.2) / 7), y1 - y0, 8), xform([0, (y0 + y1) / 2, 0]), { base: 0.9, creaseYs: collarYs });
+      b.add('spine', 'steel', cyl(0.46 - 0.06 * ((y1 + 2.2) / 7), 0.46 - 0.06 * ((y0 + 2.2) / 7), y1 - y0, 24), xform([0, (y0 + y1) / 2, 0]), { base: 0.9, creaseYs: collarYs });
     }
     for (const [y0, y1] of [[CRAFT_LO, 1.74], [2.16, CRAFT_HI]]) {
-      b.add('spine', 'carbon', cyl(0.54, 0.54, y1 - y0, 8), xform([0, (y0 + y1) / 2, 0]), { base: 0.88, creaseYs: [CRAFT_LO, CRAFT_HI] });
+      b.add('spine', 'carbon', cyl(0.54, 0.54, y1 - y0, 24), xform([0, (y0 + y1) / 2, 0]), { base: 0.88, creaseYs: [CRAFT_LO, CRAFT_HI] });
     }
     // Recessed sapphire-glass clockwork chambers + live counter-rotating planetary gear stages (gear_0 & gear_1)
     for (const { y, h, r, sleeve } of viewports) {
-      const zF = r * Math.cos(22.5 * DEG), bw = sleeve ? 0.38 : 0.32, bm = xform([0, y, zF + 0.018]);
+      const zF = r * Math.cos(7.5 * DEG), bw = sleeve ? 0.38 : 0.32, bm = xform([0, y, zF + 0.018]);
       b.add('spine', 'obsidian', cyl(0.15, 0.15, h + 0.04, 12), xform([0, y, 0]), { base: 0.5, recess: 0.25 });
       b.add('spine', 'obsidian', cyl(r * 0.94, r * 0.94, h + 0.02, 12, true, PI * 0.35, PI * 1.3), xform([0, y, 0]), { base: 0.46, recess: 0.28 });
       for (const ang of [-38, 38, 125, -125]) {
@@ -593,7 +665,7 @@ function buildSpineAndClockwork(b) {
       for (const [y0, y1] of [[-1.4, 0.1], [0.52, 1.02], [3.22, 4.48]]) {
         const bays = Math.max(2, Math.round((y1 - y0) / 0.36)), step = (y1 - y0) / bays;
         for (let k = 0; k < bays; k += 1) {
-          const ym = y0 + (k + 0.5) * step, ry = (0.46 - 0.06 * ((ym + 2.2) / 7)) * Math.cos(22.5 * DEG);
+          const ym = y0 + (k + 0.5) * step, ry = (0.46 - 0.06 * ((ym + 2.2) / 7)) * Math.cos(7.5 * DEG);
           const pm = xform([Math.sin(a) * ry, ym, Math.cos(a) * ry], [0, a, 0]);
           b.add('spine', 'obsidian', box(0.22, step * 0.72, 0.018), xform([0, 0, 0.002]).premultiply(pm), { base: 0.5, recess: 0.22 });
           for (let f = -2; f <= 2; f += 1) b.instM('spine', 'microFin', 'carbon', xform([0, f * step * 0.14, 0.014], [0, 0, HPI]).premultiply(pm), [0.014, 0.22, 0.022]);
@@ -650,12 +722,12 @@ function buildSpineAndClockwork(b) {
     }
   }
   collarYs.forEach((cy, i) => {
-    const seg = hi ? 32 : 16;
+    const seg = hi ? 48 : 16;
     b.add('spine', 'steel', cyl(0.635, 0.635, 0.1, seg), xform([0, cy, 0]), { base: 0.92, creaseYs: [cy - 0.05, cy + 0.05] });
     b.add('spine', 'brass', cyl(0.6, 0.645, 0.03, seg), xform([0, cy + 0.065, 0]), { base: 0.95 });
     b.add('spine', collarGlow[i], cyl(0.648, 0.648, 0.013, seg, true), xform([0, cy - 0.018, 0]), { base: 1 });
     if (hi) {
-      b.add('spine', 'carbon', cyl(0.66, 0.615, 0.032, 32), xform([0, cy - 0.066, 0]), { base: 0.84 });
+      b.add('spine', 'carbon', cyl(0.66, 0.615, 0.032, 48), xform([0, cy - 0.066, 0]), { base: 0.84 });
       b.boltRing('spine', 'steel', 36, 0.56, cy + 0.078, 0.0072, 0.01);
       b.boltRing('spine', 'carbon', 36, 0.56, cy - 0.08, 0.0072, 0.01, null, PI);
       b.gearRing('spine', 'steel', 64, 0.642, cy + 0.02, 0.02, 0.036, 0.024);
@@ -665,7 +737,7 @@ function buildSpineAndClockwork(b) {
   if (hi) {
     const pa = -45 * DEG;
     for (const py of [-1.35, 0.62, 1.45, 3.25]) {
-      const r = py > CRAFT_LO && py < CRAFT_HI ? 0.53 : 0.42, pm = xform([Math.sin(pa) * r, py, Math.cos(pa) * r], [0, pa, 0]);
+      const r = py > CRAFT_LO && py < CRAFT_HI ? 0.556 : 0.468 - 0.06 * ((py + 2.2) / 7), pm = xform([Math.sin(pa) * r, py, Math.cos(pa) * r], [0, pa, 0]);
       b.add('spine', 'steel', cBox(0.41, 0.185, 0.022, 0.006), xform([0, 0, -0.006]).premultiply(pm), { base: 0.86 });
       for (const sy of [-0.08, 0.08]) b.add('spine', 'brass', cBox(0.415, 0.024, 0.03, 0.005), xform([0, sy, 0.002]).premultiply(pm), { base: 0.95 });
       for (const sx of [-0.194, 0.194]) b.add('spine', 'brass', cBox(0.026, 0.14, 0.03, 0.005), xform([sx, 0, 0.002]).premultiply(pm), { base: 0.95 });
@@ -681,11 +753,11 @@ function buildSpineAndClockwork(b) {
   for (const spec of ARM_SPECS) {
     const sc = Math.max(0.62, Math.min(1.24, spec.segments[0].r0 / 0.22));
     const am = xform([0, spec.y, 0], [0, spec.yaw * DEG, 0]), cm = xform([0, 0, 0], [0, -spec.yaw * DEG, 0]).premultiply(am);
-    b.add('spine', 'carbon', cyl(0.58, 0.58, 0.18 * sc, hi ? 16 : 12), cm, { base: 0.86 });
-    b.add('spine', 'steel', hi ? cBox(0.5, 0.38 * sc, 0.38 * sc, 0.042 * sc) : box(0.5, 0.38 * sc, 0.38 * sc), xform([0.6, 0, 0]).premultiply(am), { base: 0.92 });
+    b.add('spine', 'carbon', cyl(0.58, 0.58, 0.18 * sc, hi ? 32 : 12), cm, { base: 0.86 });
+    b.add('spine', 'steel', hi ? cBox(0.5, 0.38 * sc, 0.38 * sc, 0.042 * sc, 2) : box(0.5, 0.38 * sc, 0.38 * sc), xform([0.6, 0, 0]).premultiply(am), { base: 0.92 });
     b.add('spine', spec.role === 'accent' ? 'accent' : 'rimTick', box(0.06, 0.055 * sc, 0.022), xform([0.85, 0.2 * sc, 0.18 * sc]).premultiply(am), { base: 1 });
     if (hi) {
-      for (const sy of [-0.095 * sc, 0.095 * sc]) b.add('spine', 'steel', cyl(0.6, 0.6, 0.024, 16), xform([0, sy, 0]).premultiply(cm), { base: 0.9 });
+      for (const sy of [-0.095 * sc, 0.095 * sc]) b.add('spine', 'steel', cyl(0.6, 0.6, 0.024, 32), xform([0, sy, 0]).premultiply(cm), { base: 0.9 });
       for (let k = 0; k < 16; k += 1) b.bolt('spine', 'steel', xform([0.845, Math.sin((k / 16) * PI * 2) * 0.145 * sc, Math.cos((k / 16) * PI * 2) * 0.145 * sc], [0, 0, -HPI]).premultiply(am), 0.0058 * sc, 0.008 * sc);
       b.boltRing('spine', 'carbon', 20, 0.54, 0.108 * sc, 0.0056, 0.0078, cm);
       for (let f = 0; f < 20; f += 1) {
@@ -712,13 +784,14 @@ function addHarmonicJointDrum(b, bone, r, segIdx, hi, pMat, sMat) {
   const br = Math.max(0.0022, Math.min(0.0058, r * 0.032)), vr = Math.max(0.0016, Math.min(0.0038, r * 0.022));
   const tw = Math.max(0.0032, ((2 * PI * rad * 1.12) / teeth) * 0.42);
   if (segIdx === 0) {
-    b.add(bone, sMat, cyl(rad, rad, w, hi ? 20 : 12), xform([0, 0, 0], [HPI, 0, 0]), { base: 0.84 });
+    b.add(bone, sMat, cyl(rad, rad, w, hi ? 36 : 12), xform([0, 0, 0], [HPI, 0, 0]), { base: 0.84 });
     if (!hi) return;
     const zRot = xform([0, 0, 0], [HPI, 0, 0]);
     b.gearRing(bone, 'brass', teeth, rad * 1.06, w * 0.16, tw, w * 0.18, r * 0.12, zRot);
     b.gearRing(bone, 'steel', teeth, rad * 1.06, -w * 0.16, tw, w * 0.18, r * 0.12, zRot, PI / teeth);
     for (const sz of [-w * 0.52, w * 0.52]) {
-      b.add(bone, pMat, cyl(rad * 0.84, rad * 0.92, r * 0.22, 18), xform([0, 0, sz], [HPI, 0, 0]), { base: 0.94 });
+      b.add(bone, pMat, cyl(rad * 0.84, rad * 0.92, r * 0.22, 32), xform([0, 0, sz], [HPI, 0, 0]), { base: 0.94 });
+      b.add(bone, pMat, tor(rad * 1.04, r * 0.045, 8, 32), xform([0, 0, sz - Math.sign(sz) * r * 0.04]), { base: 0.96 });
       for (const sc of [rad * 0.86, rad * 0.54]) b.instM(bone, 'opticRing', 'brass', xform([0, 0, sz + Math.sign(sz) * r * 0.13]), [sc, sc, r * 0.18]);
       const bn = Math.max(8, Math.round(r * 78));
       for (let k = 0; k < bn; k += 1) {
@@ -733,12 +806,13 @@ function addHarmonicJointDrum(b, bone, r, segIdx, hi, pMat, sMat) {
     }
     return;
   }
-  b.add(bone, pMat, cyl(rad, rad, w, hi ? 22 : 12), null, { base: 0.92 });
-  b.add(bone, sMat, cyl(rad * 0.78, rad * 0.78, w * 0.95, hi ? 16 : 8), xform([0, 0, 0], [HPI, 0, 0]), { base: 0.8 });
+  b.add(bone, pMat, cyl(rad, rad, w, hi ? 36 : 12), null, { base: 0.92 });
+  b.add(bone, sMat, cyl(rad * 0.78, rad * 0.78, w * 0.95, hi ? 32 : 8), xform([0, 0, 0], [HPI, 0, 0]), { base: 0.8 });
   if (!hi) return;
-  b.add(bone, sMat, cyl(rad * 1.08, rad * 1.08, w * 0.36, 20), null, { base: 0.72, recess: 0.12 });
+  b.add(bone, sMat, cyl(rad * 1.08, rad * 1.08, w * 0.36, 36), null, { base: 0.72, recess: 0.12 });
   for (const sy of [-w * 0.52, w * 0.52]) {
-    b.add(bone, sMat, cyl(rad * 0.58, rad * 0.64, r * 0.22, 16), xform([0, sy + Math.sign(sy) * r * 0.05, 0]), { base: 0.72 });
+    b.add(bone, sMat, cyl(rad * 0.58, rad * 0.64, r * 0.22, 32), xform([0, sy + Math.sign(sy) * r * 0.05, 0]), { base: 0.72 });
+    b.add(bone, pMat, tor(rad * 1.04, r * 0.045, 8, 32), xform([0, sy, 0], [HPI, 0, 0]), { base: 0.95 });
     for (const sc of [rad * 0.9, rad * 0.58]) b.instM(bone, 'opticRing', 'brass', xform([0, sy + Math.sign(sy) * r * 0.05, 0], [HPI, 0, 0]), [sc, sc, r * 0.2]);
     b.boltRing(bone, 'steel', Math.max(8, Math.round(r * 100)), rad * 0.72, sy + Math.sign(sy) * r * 0.09, br, br * 1.38, null, sy > 0 ? 0 : PI);
   }
@@ -757,14 +831,14 @@ function addCounterweightYoke(b, bone, cw, seg, hi, pMat, sMat) {
   const oy = sgnY * (r0 * 1.18 + 0.14 * cw), ox = -(0.08 + 0.14 * cw);
   const bw = 0.26 + 0.22 * cw, bh = r0 * 1.48, bd = r0 * 1.85;
   for (const sz of [-r0 * 0.84, r0 * 0.84]) {
-    b.add(bone, pMat, rodBetween(v3(0.05, 0, sz), v3(ox, oy, sz * 0.88), r0 * 0.24, hi ? 8 : 5), null, { base: 0.94 });
-    b.add(bone, pMat, rodBetween(v3(r0 * 0.55, sgnY * r0 * 0.35, sz * 0.88), v3(ox + bw * 0.26, oy, sz * 0.84), r0 * 0.16, hi ? 6 : 4), null, { base: 0.9 });
+    b.add(bone, pMat, rodBetween(v3(0.05, 0, sz), v3(ox, oy, sz * 0.88), r0 * 0.24, hi ? 12 : 5), null, { base: 0.94 });
+    b.add(bone, pMat, rodBetween(v3(r0 * 0.55, sgnY * r0 * 0.35, sz * 0.88), v3(ox + bw * 0.26, oy, sz * 0.84), r0 * 0.16, hi ? 10 : 4), null, { base: 0.9 });
   }
   const tilt = sgnY * 0.26;
   const bm = xform([ox, oy, 0], [0, 0, tilt]);
-  b.add(bone, sMat, hi ? cBox(bw, bh, bd, Math.min(0.04, r0 * 0.16)) : box(bw, bh, bd), bm, { base: 0.48, recess: 0.24 });
-  b.add(bone, sMat, hi ? cBox(bw * 0.54, bh * 0.72, bd * 0.82, Math.min(0.028, r0 * 0.12)) : box(bw * 0.54, bh * 0.72, bd * 0.82), xform([-bw * 0.62, sgnY * bh * 0.08, 0]).premultiply(bm), { base: 0.46, recess: 0.25 });
-  b.add(bone, pMat, hi ? cBox(bw * 0.24, bh * 1.1, bd * 1.1, 0.014) : box(bw * 0.24, bh * 1.1, bd * 1.1), xform([bw * 0.22, 0, 0]).premultiply(bm), { base: 0.95 });
+  b.add(bone, sMat, hi ? cBox(bw, bh, bd, Math.min(0.04, r0 * 0.16), 2) : box(bw, bh, bd), bm, { base: 0.48, recess: 0.24 });
+  b.add(bone, sMat, hi ? cBox(bw * 0.54, bh * 0.72, bd * 0.82, Math.min(0.028, r0 * 0.12), 2) : box(bw * 0.54, bh * 0.72, bd * 0.82), xform([-bw * 0.62, sgnY * bh * 0.08, 0]).premultiply(bm), { base: 0.46, recess: 0.25 });
+  b.add(bone, pMat, hi ? cBox(bw * 0.24, bh * 1.1, bd * 1.1, 0.014, 2) : box(bw * 0.24, bh * 1.1, bd * 1.1), xform([bw * 0.22, 0, 0]).premultiply(bm), { base: 0.95 });
   if (!hi) return;
   for (let f = 0; f < 12; f += 1) {
     const fx = -bw * 0.4 + f * ((bw * 0.8) / 11);
@@ -781,29 +855,30 @@ function addCounterweightYoke(b, bone, cw, seg, hi, pMat, sMat) {
 }
 
 function addOrganicHull(b, bone, seg, hi, pMat, sMat) {
-  const N = hi ? 6 : 3, { len, style, r0, r1 } = seg;
+  const N = hi ? 6 : 3, { len, style, r0 } = seg;
   if (style === 'boom' || style === 'crank' || style === 'whip') {
     const zScale = style === 'whip' ? 0.72 : 0.84;
-    for (let i = 0; i < N; i += 1) {
-      const t0 = i / N, t1 = (i + 1) / N, tm = (t0 + t1) * 0.5;
-      const ra = segR(seg, t0), rb = segR(seg, t1), rm = segR(seg, tm);
-      const pA = v3(t0 * len, segY(seg, t0), 0), pB = v3(t1 * len, segY(seg, t1), 0);
-      b.add(bone, pMat, taperedLimb(pA, pB, ra, rb, hi ? 8 : 6, zScale), null, { base: 0.94 });
-      b.add(bone, pMat, taperedLimb(v3(pA.x, pA.y + ra * 0.86, 0), v3(pB.x, pB.y + rb * 0.86, 0), ra * 0.24, rb * 0.22, hi ? 6 : 4, 0.9), null, { base: 0.97 });
-      b.add(bone, sMat, taperedLimb(v3(pA.x, pA.y - ra * 0.44, 0), v3(pB.x, pB.y - rb * 0.44, 0), ra * 0.48, rb * 0.44, hi ? 6 : 4, 0.72), null, { base: 0.58, recess: 0.22 });
-      if (hi && i > 0) {
-        const ribR = ra;
-        b.add(bone, pMat, cBox(Math.max(0.014, ribR * 0.16), ribR * 2.08, ribR * zScale * 2.08, Math.max(0.003, ribR * 0.04)), xform([pA.x, pA.y, 0]), { base: 0.9 });
+    const st = hi ? 16 : 5, rSeg = hi ? 20 : 10, subSeg = hi ? 14 : 8;
+    const rFn = (t) => segR(seg, t), yFn = (t) => segY(seg, t);
+    b.add(bone, pMat, smoothLoftLimb(len, rFn, yFn, st, rSeg, zScale, 0, 1.0), null, { base: 0.94 });
+    b.add(bone, pMat, smoothLoftLimb(len, rFn, yFn, st, subSeg, 0.9, 0.86, 0.24), null, { base: 0.97 });
+    b.add(bone, sMat, smoothLoftLimb(len, rFn, yFn, st, subSeg, 0.72, -0.44, 0.48), null, { base: 0.58, recess: 0.22 });
+    if (hi) {
+      for (let i = 1; i < N; i += 1) {
+        const t0 = i / N, tm = (i - 0.5) / N;
+        const ribR = segR(seg, t0), rm = segR(seg, tm);
+        const px = t0 * len, py = segY(seg, t0);
+        b.add(bone, pMat, cBox(Math.max(0.014, ribR * 0.16), ribR * 2.08, ribR * zScale * 2.08, Math.max(0.003, ribR * 0.04)), xform([px, py, 0]), { base: 0.9 });
         const br = Math.max(0.0024, Math.min(0.005, ribR * 0.032));
         for (const sz of [-ribR * zScale * 1.04, ribR * zScale * 1.04]) {
-          for (const sy of [-ribR * 0.65, 0, ribR * 0.65]) b.bolt(bone, 'steel', xform([pA.x, pA.y + sy, sz], [sz > 0 ? HPI : -HPI, 0, 0]), br, br * 1.35);
-          b.instM(bone, 'microFin', 'carbon', xform([pA.x - (len / N) * 0.45, pA.y, sz * 0.86], [0, 0, 0.58]), [Math.max(0.006, rm * 0.06), rm * 1.35, rm * 0.32]);
+          for (const sy of [-ribR * 0.65, 0, ribR * 0.65]) b.bolt(bone, 'steel', xform([px, py + sy, sz], [sz > 0 ? HPI : -HPI, 0, 0]), br, br * 1.35);
+          b.instM(bone, 'microFin', 'carbon', xform([px - (len / N) * 0.45, py, sz * 0.86], [0, 0, 0.58]), [Math.max(0.006, rm * 0.06), rm * 1.35, rm * 0.32]);
         }
       }
     }
     if (style === 'crank') {
       const kx = len * 0.46, ky = segY(seg, 0.46), kr = segR(seg, 0.46);
-      b.add(bone, sMat, hi ? cBox(kr * 1.45, kr * 2.45, kr * 1.55, kr * 0.1) : box(kr * 1.45, kr * 2.45, kr * 1.55), xform([kx, ky + kr * 0.28, 0], [0, 0, 0.22]), { base: 0.8 });
+      b.add(bone, sMat, hi ? cBox(kr * 1.45, kr * 2.45, kr * 1.55, kr * 0.1, 2) : box(kr * 1.45, kr * 2.45, kr * 1.55), xform([kx, ky + kr * 0.28, 0], [0, 0, 0.22]), { base: 0.8 });
       if (hi) {
         for (const sz of [-kr * 0.84, kr * 0.84]) b.instM(bone, 'opticRing', 'brass', xform([kx, ky + kr * 0.28, sz]), [kr * 0.72, kr * 0.72, kr * 0.16]);
       }
@@ -826,14 +901,14 @@ function addOrganicHull(b, bone, seg, hi, pMat, sMat) {
       const t0 = i / bays, t1 = (i + 1) / bays, rm = segR(seg, (t0 + t1) * 0.5), fl = i % 2 === 0;
       const lr = Math.max(0.0055, rm * 0.21), dr = Math.max(0.0038, rm * 0.11);
       sgnC.forEach(([sy, sz], c) => {
-        b.add(bone, c % 2 === 0 ? pMat : sMat, rodBetween(cPt(t0, sy, sz), cPt(t1, sy, sz), lr, hi ? 6 : 4), null, { base: c % 2 === 0 ? 0.95 : 0.78 });
+        b.add(bone, c % 2 === 0 ? pMat : sMat, rodBetween(cPt(t0, sy, sz), cPt(t1, sy, sz), lr, hi ? 10 : 4), null, { base: c % 2 === 0 ? 0.95 : 0.78 });
       });
       const fA = cPt(t0, fl ? -1 : 1, 1), fB = cPt(t1, fl ? 1 : -1, 1);
-      b.add(bone, pMat, rodBetween(fA, fB, dr, 5), null, { base: 0.9 });
-      b.add(bone, pMat, rodBetween(cPt(t0, fl ? 1 : -1, -1), cPt(t1, fl ? -1 : 1, -1), dr, 5), null, { base: 0.82 });
+      b.add(bone, pMat, rodBetween(fA, fB, dr, hi ? 8 : 5), null, { base: 0.9 });
+      b.add(bone, pMat, rodBetween(cPt(t0, fl ? 1 : -1, -1), cPt(t1, fl ? -1 : 1, -1), dr, hi ? 8 : 5), null, { base: 0.82 });
       if (hi) {
-        b.add(bone, sMat, rodBetween(cPt(t0, 1, fl ? -1 : 1), cPt(t1, 1, fl ? 1 : -1), dr * 0.9, 5), null, { base: 0.72, recess: 0.12 });
-        b.add(bone, sMat, rodBetween(cPt(t0, -1, fl ? 1 : -1), cPt(t1, -1, fl ? -1 : 1), dr * 0.9, 5), null, { base: 0.66, recess: 0.15 });
+        b.add(bone, sMat, rodBetween(cPt(t0, 1, fl ? -1 : 1), cPt(t1, 1, fl ? 1 : -1), dr * 0.9, 8), null, { base: 0.72, recess: 0.12 });
+        b.add(bone, sMat, rodBetween(cPt(t0, -1, fl ? 1 : -1), cPt(t1, -1, fl ? -1 : 1), dr * 0.9, 8), null, { base: 0.66, recess: 0.15 });
         b.collarLine(bone, 'steel', fA, fB, 3, dr * 1.15, dr * 1.6);
         if (i > 0) {
           const r = segR(seg, t0), y = segY(seg, t0);
@@ -870,11 +945,11 @@ function addPantographAndCrank(b, bone, seg, hi, pMat, sMat) {
     [v3(len * 0.09, -r0 * 1.06, -r0 * 0.36), v3(len * 0.91, -r1 * 1.06, -r1 * 0.36), v3(0, 0, -r0 * 0.36), v3(len, 0, -r1 * 0.36)],
   ];
   for (const [a, c, piv0, piv1] of pairs) {
-    b.add(bone, pMat, rodBetween(a, c, rodR, hi ? 8 : 5), null, { base: 0.95 });
-    b.add(bone, pMat, rodBetween(piv0, a, rodR * 1.35, 6), null, { base: 0.92 });
-    b.add(bone, pMat, rodBetween(piv1, c, rodR * 1.25, 6), null, { base: 0.92 });
+    b.add(bone, pMat, rodBetween(a, c, rodR, hi ? 12 : 5), null, { base: 0.95 });
+    b.add(bone, pMat, rodBetween(piv0, a, rodR * 1.35, hi ? 10 : 6), null, { base: 0.92 });
+    b.add(bone, pMat, rodBetween(piv1, c, rodR * 1.25, hi ? 10 : 6), null, { base: 0.92 });
     const mid0 = v3(0, 0, 0).lerpVectors(a, c, 0.42), mid1 = v3(0, 0, 0).lerpVectors(a, c, 0.58);
-    b.add(bone, sMat, rodBetween(mid0, mid1, rodR * 1.85, hi ? 10 : 6), null, { base: 0.72, recess: 0.12 });
+    b.add(bone, sMat, rodBetween(mid0, mid1, rodR * 1.85, hi ? 12 : 6), null, { base: 0.72, recess: 0.12 });
     if (hi) {
       const qAxis = new THREE.Quaternion().setFromUnitVectors(v3(0, 0, 1), v3(0, 0, 0).subVectors(c, a).normalize());
       for (const ep of [a, c]) {
@@ -892,9 +967,9 @@ function addHydraulicActuator(b, bone, p0, p1, r, hi, pMat, sMat) {
   const dir = v3(0, 0, 0).subVectors(p1, p0), len = Math.max(0.06, dir.length()), u = dir.clone().divideScalar(len);
   const pEnd = p0.clone().addScaledVector(u, len * 0.56);
   const rodR = Math.max(0.008, r * 0.14), barR = Math.max(0.015, r * 0.27);
-  b.add(bone, pMat, rodBetween(p0, p1, rodR, hi ? 10 : 6), null, { base: 0.96 });
+  b.add(bone, pMat, rodBetween(p0, p1, rodR, hi ? 12 : 6), null, { base: 0.96 });
   b.add(bone, sMat, rodBetween(p0, pEnd, barR, hi ? 12 : 8), null, { base: 0.78 });
-  for (const ep of [p0, p1]) b.add(bone, pMat, cyl(barR * 0.85, barR * 0.85, barR * 1.9, 8), xform([ep.x, ep.y, ep.z], [HPI, 0, 0]), { base: 0.9 });
+  for (const ep of [p0, p1]) b.add(bone, pMat, cyl(barR * 0.85, barR * 0.85, barR * 1.9, hi ? 14 : 8), xform([ep.x, ep.y, ep.z], [HPI, 0, 0]), { base: 0.9 });
   if (!hi) return;
   const qRing = new THREE.Quaternion().setFromUnitVectors(v3(0, 0, 1), u);
   for (const frac of [0.05, 0.54]) {
@@ -911,7 +986,7 @@ function addCatenaryTendon(b, bone, len, r0, r1, arch, hi, mat) {
     v3(-r0 * 0.25, -r0 * 0.55, zOff), v3(len * 0.34, -sag + arch * 0.25, zOff * 1.18),
     v3(len * 0.72, -sag * 0.72 + arch * 0.2, zOff * 1.06), v3(len, -r1 * 0.55, -Math.max(0.024, r1 * 0.6)),
   ]);
-  b.add(bone, mat, new THREE.TubeGeometry(c1, hi ? 24 : 10, tubeR, hi ? 7 : 5), null, { base: 0.66, recess: 0.14 });
+  b.add(bone, mat, new THREE.TubeGeometry(c1, hi ? 32 : 10, tubeR, hi ? 10 : 5), null, { base: 0.66, recess: 0.14 });
   if (!hi) return;
   b.collarCurve(bone, 'conduitB', c1, Math.max(18, Math.round(len * 28)), tubeR * 0.9, tubeR * 0.72);
   if (r0 >= 0.14) {
@@ -919,7 +994,7 @@ function addCatenaryTendon(b, bone, len, r0, r1, arch, hi, mat) {
       v3(-r0 * 0.18, -r0 * 0.66, zOff * 0.7), v3(len * 0.32, -sag * 0.82 + arch * 0.2, zOff * 0.88),
       v3(len * 0.7, -sag * 0.56 + arch * 0.15, zOff * 0.78), v3(len, -r1 * 0.62, -Math.max(0.018, r1 * 0.45)),
     ]);
-    b.add(bone, mat, new THREE.TubeGeometry(c2, 18, tubeR * 0.6, 5), null, { base: 0.74 });
+    b.add(bone, mat, new THREE.TubeGeometry(c2, 24, tubeR * 0.6, 8), null, { base: 0.74 });
     b.collarCurve(bone, 'steel', c2, Math.max(14, Math.round(len * 22)), tubeR * 0.58, tubeR * 0.54);
   }
 }
@@ -999,7 +1074,7 @@ function buildArmHead(b, spec, idx) {
 
   switch (spec.payload) {
     case 'projector':
-      b.add(bone, 'steel', hi ? cBox(0.42, 0.4, 0.86, 0.05) : box(0.42, 0.4, 0.86), xform([hx + 0.32, 0, 0], [0, HPI, 0]), { base: 0.93 });
+      b.add(bone, 'steel', hi ? cBox(0.42, 0.4, 0.86, 0.05, 2) : box(0.42, 0.4, 0.86), xform([hx + 0.32, 0, 0], [0, HPI, 0]), { base: 0.93 });
       addLens(b, bone, hx + 0.74, 0, 0, 0.155, 0.24, accentMat, 9, 72);
       if (hi) {
         for (let f = 0; f < 36; f += 1) b.instM(bone, 'microFin', 'carbon', xform([hx - 0.05 + f * (0.72 / 35), 0.23, 0]), [0.01, 0.075, 0.36]);
@@ -1052,7 +1127,7 @@ function buildArmHead(b, spec, idx) {
     case 'twin':
       b.add(bone, 'carbon', hi ? cBox(0.11, 0.8, 0.52, 0.022) : box(0.11, 0.8, 0.52), xform([hx + 0.08, 0, 0]), { base: 0.85 });
       for (const yy of [-0.21, 0.21]) {
-        b.add(bone, 'steel', hi ? cBox(0.3, 0.31, 0.72, 0.04) : box(0.3, 0.31, 0.72), xform([hx + 0.42, yy, 0], [0, HPI, 0]), { base: 0.93 });
+        b.add(bone, 'steel', hi ? cBox(0.3, 0.31, 0.72, 0.04, 2) : box(0.3, 0.31, 0.72), xform([hx + 0.42, yy, 0], [0, HPI, 0]), { base: 0.93 });
         addLens(b, bone, hx + 0.77, yy, 0, 0.112, 0.17, accentMat, 7, 48);
         if (hi) {
           for (const sz of [-0.155, 0.155]) for (let f = 0; f < 16; f += 1) b.instM(bone, 'microFin', 'carbon', xform([hx + 0.12 + f * 0.038, yy, sz], [HPI, 0, 0]), [0.01, 0.035, 0.18]);
@@ -1125,7 +1200,7 @@ function buildArmHead(b, spec, idx) {
       break;
     }
     case 'flood':
-      b.add(bone, 'steel', hi ? cBox(0.34, 0.32, 1.32, 0.04) : box(0.34, 0.32, 1.32), xform([hx + 0.24, 0, 0]), { base: 0.92 });
+      b.add(bone, 'steel', hi ? cBox(0.34, 0.32, 1.32, 0.04, 2) : box(0.34, 0.32, 1.32), xform([hx + 0.24, 0, 0]), { base: 0.92 });
       if (!hi) {
         b.add(bone, 'accent', box(0.024, 0.2, 1.18), xform([hx + 0.42, 0, 0]));
         break;
@@ -1158,7 +1233,7 @@ function buildArmHead(b, spec, idx) {
 
 function buildCrownAndHalo(b) {
   const hi = b.hi;
-  b.add('crown', 'steel', cyl(0.72, 0.5, 0.26, 8), xform([0, 0.1, 0]), { base: 0.92, creaseYs: [0, 0.24] });
+  b.add('crown', 'steel', cyl(0.72, 0.5, 0.26, hi ? 24 : 8), xform([0, 0.1, 0]), { base: 0.92, creaseYs: [0, 0.24] });
   b.add('crown', 'carbon', cyl(1.02, 0.86, 0.12, hi ? 36 : 20), xform([0, 0.3, 0]), { base: 0.88, creaseYs: [0.24, 0.36] });
   b.add('crown', 'accent', tor(1.02, 0.022, hi ? 8 : 5, hi ? 64 : 32), xform([0, 0.36, 0], [HPI, 0, 0]), { base: 1 });
   if (hi) {
@@ -1414,10 +1489,10 @@ function main() {
   console.log(`  totem-hi.bin       : ${kb(statSync(paths[1]).size)} (gz ${kb(hi.stats.gzipBytes)}) | base ${hi.stats.baseTriangles.toLocaleString()} + ${hi.stats.instances.toLocaleString()} inst = ${hi.stats.effectiveTriangles.toLocaleString()} eff tris | ${hi.stats.logicalParts.toLocaleString()} parts | ${hi.stats.drawCalls} draw calls`);
   console.log(`  metal-normal.png   : ${kb(statSync(paths[2]).size)} (2048x2048 RGB 3x3 Sobel)`);
   console.log(`  metal-roughness.png: ${kb(statSync(paths[3]).size)} (2048x2048 Gray)`);
-  if (hi.stats.logicalParts < 5000 || hi.stats.instances < 12000 || hi.stats.effectiveTriangles < 1200000 || hi.stats.drawCalls > 98 || hi.stats.bytes > 3600 * 1024) {
-    throw new Error(`Validation failed: ${JSON.stringify(hi.stats)}`);
+  if (l0.stats.bytes > 520 * 1024 || hi.stats.logicalParts < 5000 || hi.stats.instances < 12000 || hi.stats.effectiveTriangles < 1400000 || hi.stats.drawCalls > 104 || hi.stats.bytes > 4800 * 1024) {
+    throw new Error(`Validation failed: l0=${JSON.stringify(l0.stats)} hi=${JSON.stringify(hi.stats)}`);
   }
-  console.log('[bake-totem] ALL WAVE 8.14 VALIDATION GATES PASSED.');
+  console.log('[bake-totem] ALL WAVE 8.16 VALIDATION GATES PASSED.');
 }
 
 main();

@@ -646,22 +646,22 @@ a { color: inherit; }
   .hud-status, .hud-scrubber, .hud-sound, .hud-menu, .graphic-margin, .callout[data-live='false'] { display: none; }
   .hud-mactions {
     position: fixed; top: calc(12px + env(safe-area-inset-top, 0px)); right: 14px; z-index: 28;
-    display: inline-flex; align-items: center; gap: 4px; height: 38px; padding: 0 6px; border-radius: 999px;
+    display: inline-flex; align-items: center; gap: 3px; height: 34px; padding: 0 5px; border-radius: 999px;
     background: var(--pill-bg); border: 1px solid var(--pill-border); box-shadow: 0 8px 26px var(--shadow-color);
     backdrop-filter: blur(14px) saturate(130%); -webkit-backdrop-filter: blur(14px) saturate(130%);
   }
   .hud-mactions__pals { display: inline-flex; align-items: center; gap: 2px; }
   .hud-mactions__swatch {
-    display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid transparent;
+    display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid transparent;
     transition: border-color 0.16s, background 0.16s;
-    & .palette-seg__dot { width: 13px; height: 13px; border-width: 1.5px; }
+    & .palette-seg__dot { width: 12px; height: 12px; border-width: 1.5px; }
     &[aria-checked='true'] { border-color: var(--accent); background: var(--accent-hover); & .palette-seg__dot { border-color: var(--accent); } }
   }
-  .hud-mactions__sep { width: 1px; height: 16px; margin: 0 2px; background: var(--panel-border); }
+  .hud-mactions__sep { width: 1px; height: 14px; margin: 0 2px; background: var(--panel-border); }
   .hud-mactions__sound {
-    display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; transition: background 0.16s;
+    display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; transition: background 0.16s;
     & .bars {
-      display: flex; align-items: flex-end; gap: 2px; height: 12px;
+      display: flex; align-items: flex-end; gap: 2px; height: 11px;
       & i { width: 2.5px; background: var(--accent); height: 32%; border-radius: 1px; }
       & i:nth-child(2) { height: 64%; }
       & i:nth-child(3) { height: 90%; }
@@ -676,8 +676,8 @@ a { color: inherit; }
     }
   }
   .hud-mactions__menu {
-    display: grid; place-content: center; gap: 4.5px; width: 28px; height: 28px; border-radius: 50%;
-    & span { display: block; width: 13px; height: 1.8px; background: var(--cream); border-radius: 1px; transition: background 0.16s; }
+    display: grid; place-content: center; gap: 4px; width: 26px; height: 26px; border-radius: 50%;
+    & span { display: block; width: 12px; height: 1.7px; background: var(--cream); border-radius: 1px; transition: background 0.16s; }
     &[aria-expanded='true'] { background: var(--accent); & span { background: var(--on-accent); } }
   }
   .hud-mcams {

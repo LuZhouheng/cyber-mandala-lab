@@ -138,15 +138,18 @@ export class TypePlane {
 
       // Tier 3: Lower band (y ≈ 0.61H..0.73H) — "算龛" + accent-stroked "RIG" anchoring lower third above floor
       const s3 = Math.min(H * 0.118, W * 0.24);
-      setFont(`900 ${s3}px ${CANVAS_CJK_DISPLAY}`, `${-s3 * 0.02}px`, hexAlpha(pal.typeMain, lt ? 0.88 : 0.9));
+      setFont(`900 ${s3}px ${CANVAS_CJK_DISPLAY}`, `${-s3 * 0.02}px`, hexAlpha(pal.typeMain, lt ? 0.20 : 0.70));
       const wZh = ctx.measureText('算龛').width;
       setFont(`900 ${s3 * 1.12}px ${CANVAS_DISPLAY}`, `${-s3 * 0.03}px`);
       const wEn = ctx.measureText('RIG').width;
       const gap3 = s3 * 0.18;
       const x3 = Math.max(W * 0.11, (W - wZh - gap3 - wEn) * 0.54);
       const y3 = H * 0.722;
-      setFont(`900 ${s3}px ${CANVAS_CJK_DISPLAY}`, `${-s3 * 0.02}px`, hexAlpha(pal.typeMain, lt ? 0.88 : 0.9));
+      setFont(`900 ${s3}px ${CANVAS_CJK_DISPLAY}`, `${-s3 * 0.02}px`, hexAlpha(pal.typeMain, lt ? 0.20 : 0.70));
       ctx.fillText('算龛', x3, y3);
+      ctx.lineWidth = strokeW;
+      ctx.strokeStyle = hexAlpha(pal.accent, 0.52);
+      ctx.strokeText('算龛', x3, y3);
       setFont(`900 ${s3 * 1.12}px ${CANVAS_DISPLAY}`, `${-s3 * 0.03}px`);
       ctx.lineWidth = Math.max(2, s3 * (lt ? 0.024 : 0.022));
       ctx.strokeStyle = pal.accent;

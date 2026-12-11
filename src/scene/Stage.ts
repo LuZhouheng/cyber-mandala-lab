@@ -118,7 +118,7 @@ export class Stage {
     this.palette = opts.initialPalette ?? PALETTE_BY_ID.cobalt;
     const w = window.innerWidth || 1440;
     const h = window.innerHeight || 900;
-    const pr = Math.min(window.devicePixelRatio || 1, 2);
+    const pr = Math.min(window.devicePixelRatio || 1, w / Math.max(1, h) < 0.9 ? 2.5 : 2);
     const canvas = Object.assign(document.createElement('canvas'), { width: Math.max(1, Math.floor(w * pr)), height: Math.max(1, Math.floor(h * pr)), className: 'stage-canvas' });
     canvas.setAttribute('aria-hidden', 'true');
 
@@ -213,7 +213,7 @@ export class Stage {
     this.L.screen.position.copy(wall.center).addScaledVector(wall.normal, 2.4);
     this.pickables.push(...wall.pickables);
     const backdrop = buildBackdrop(this.palette);
-    const pr = Math.min(window.devicePixelRatio || 1, 2);
+    const pr = Math.min(window.devicePixelRatio || 1, this.aspect < 0.9 ? 2.5 : 2);
     const graphicField = buildGraphicField(this.palette, pr);
     const typePlane = new TypePlane(maxAniso, this.palette);
     const post = new OpticalPass(Math.min(4, this.renderer.capabilities.maxSamples));
@@ -456,7 +456,7 @@ export class Stage {
   private computeShot(id: ShotId): Shot {
     const p = this.params, a = this.aspect, port = a < 0.9, zm = a < 1.25 ? clamp(1 + (1.25 - a) * 0.62, 1, 1.55) : 1;
     if (id === 'hero') {
-      if (port) return { pos: new THREE.Vector3(2.15, 0.72, 22.2), target: new THREE.Vector3(-0.28, 1.94, 0), fov: 39 };
+      if (port) return { pos: new THREE.Vector3(1.65, 1.02, 26.5), target: new THREE.Vector3(-0.25, 1.98, 0), fov: 38 };
       return { pos: new THREE.Vector3(p.heroCamX, p.heroCamY, p.heroCamZ * zm), target: new THREE.Vector3(0.28, 2.74, 0), fov: p.fov };
     }
     if (id === 'works') {
@@ -477,11 +477,11 @@ export class Stage {
       };
     }
     if (id === 'detail') {
-      if (port) return { pos: new THREE.Vector3(-1.15, 0.82, 8.8), target: new THREE.Vector3(-0.15, 1.85, 0), fov: 42 };
+      if (port) return { pos: new THREE.Vector3(-1.35, 1.05, 11.4), target: new THREE.Vector3(-0.18, 1.92, 0), fov: 40 };
       return { pos: new THREE.Vector3(-1.75, 0.35, 5.6 * zm), target: new THREE.Vector3(0.25, 2.0, 0), fov: 42 };
     }
     if (id === 'nexus') {
-      if (port) return { pos: new THREE.Vector3(1.35, 4.15, 7.2), target: new THREE.Vector3(0, 5.75, 0), fov: 46 };
+      if (port) return { pos: new THREE.Vector3(1.45, 4.35, 9.0), target: new THREE.Vector3(0, 5.75, 0), fov: 44 };
       return { pos: new THREE.Vector3(1.7, 3.85, 4.9 * zm), target: new THREE.Vector3(0, 6.05, 0), fov: 46 };
     }
     return { pos: new THREE.Vector3(-1.8, 2.8, 24 * zm), target: new THREE.Vector3(0.4, 2.3, 0), fov: p.fov };
@@ -679,7 +679,7 @@ export class Stage {
     const w = this.container.clientWidth || window.innerWidth, h = this.container.clientHeight || window.innerHeight;
     if (w === this.st.w && h === this.st.h) return;
     this.st.w = w; this.st.h = h;
-    const pr = Math.min(window.devicePixelRatio || 1, 2);
+    const pr = Math.min(window.devicePixelRatio || 1, w / Math.max(1, h) < 0.9 ? 2.5 : 2);
     this.renderer.setPixelRatio(pr);
     this.renderer.setSize(w, h);
     this.camera.aspect = w / h;
