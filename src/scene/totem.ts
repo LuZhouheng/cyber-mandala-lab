@@ -17,11 +17,11 @@ export interface RigMaterials {
 }
 
 function injectBoneAndGlint(mat: THREE.MeshStandardMaterial, boneUniform: { value: THREE.Matrix4[] }, metallic: boolean) {
-  mat.customProgramCacheKey = () => (metallic ? 'totem-bone-glint-m' : 'totem-bone-glint-e');
+  mat.customProgramCacheKey = () => (metallic ? 'totem-bone48-glint-m' : 'totem-bone48-glint-e');
   mat.onBeforeCompile = (shader) => {
     shader.uniforms.uBoneMat = boneUniform;
     shader.vertexShader = shader.vertexShader
-      .replace('#include <common>', `#include <common>\n#ifdef USE_INSTANCING\nattribute float aBone;\nuniform mat4 uBoneMat[32];\n#endif`)
+      .replace('#include <common>', `#include <common>\n#ifdef USE_INSTANCING\nattribute float aBone;\nuniform mat4 uBoneMat[48];\n#endif`)
       .replace(
         '#include <defaultnormal_vertex>',
         `#ifdef USE_INSTANCING\nmat4 bMat = uBoneMat[int(aBone + 0.5)];\nmat3 bInstM = mat3(bMat) * mat3(instanceMatrix);\nvec3 transformedNormal = objectNormal / vec3(dot(bInstM[0], bInstM[0]), dot(bInstM[1], bInstM[1]), dot(bInstM[2], bInstM[2]));\ntransformedNormal = normalMatrix * (bInstM * transformedNormal);\n#else\n#include <defaultnormal_vertex>\n#endif`,
@@ -39,7 +39,7 @@ function injectBoneAndGlint(mat: THREE.MeshStandardMaterial, boneUniform: { valu
 
 export function createRigMaterials(initial: PaletteSpec = PALETTE_BY_ID.cobalt): RigMaterials {
   const all: THREE.Material[] = [];
-  const boneUniform = { value: Array.from({ length: 32 }, () => new THREE.Matrix4()) };
+  const boneUniform = { value: Array.from({ length: 48 }, () => new THREE.Matrix4()) };
   const mk = (params: THREE.MeshStandardMaterialParameters, metallic = false, instHook = false) => {
     const m = new THREE.MeshStandardMaterial(params);
     if (instHook) injectBoneAndGlint(m, boneUniform, metallic);
@@ -130,8 +130,18 @@ export function createRigMaterials(initial: PaletteSpec = PALETTE_BY_ID.cobalt):
   };
 }
 
-export interface ArmSpec { y: number; yaw: number; elev: number; bend: number; len1: number; len2: number; payload: 'projector' | 'niche' | 'twin' | 'ring' | 'reticle' | 'flood' }
-export interface ArmRig { index: number; shoulder: THREE.Group; yawPivot: THREE.Group; pitchPivot: THREE.Group; head: THREE.Group; restYaw: number; pickables: THREE.Mesh[]; outlineMeshes: THREE.Mesh[] }
+export type SegStyle = 'boom' | 'pantograph' | 'crank' | 'truss' | 'whip' | 'needle';
+export interface ArmSegmentSpec { len: number; r0: number; r1: number; pitch: number; yaw: number; style: SegStyle; arch: number }
+export interface ArmSpec {
+  y: number; yaw: number; counterweight: number; massFactor: number;
+  payload: 'projector' | 'niche' | 'twin' | 'ring' | 'reticle' | 'flood'; role: 'accent' | 'secondary';
+  segments: ArmSegmentSpec[];
+}
+export interface ArmRig {
+  index: number; segments: THREE.Group[]; restPitch: number[]; restYaw: number[];
+  lastSeg: THREE.Group; pitchPivot: THREE.Group; head: THREE.Group; massFactor: number;
+  pickables: THREE.Mesh[]; outlineMeshes: THREE.Mesh[];
+}
 export interface AppliedRigStats { lod: 'proxy' | 'l0' | 'hi'; baseTriangles: number; effectiveTriangles: number; triangles: number; instances: number; drawCalls: number; logicalParts: number }
 export interface TotemRig {
   root: THREE.Group; spine: THREE.Group; crown: THREE.Group; lotusCore: THREE.Group; lotusWire: THREE.LineSegments; halo: THREE.Group; gear0: THREE.Group; gear1: THREE.Group;
@@ -140,18 +150,70 @@ export interface TotemRig {
 }
 
 export const ARM_SPECS: ArmSpec[] = [
-  { y: 4.05, yaw: -14, elev: 15, bend: -32, len1: 2.55, len2: 1.85, payload: 'projector' },
-  { y: 3.45, yaw: 192, elev: 12, bend: 30, len1: 1.48, len2: 0.90, payload: 'niche' },
-  { y: 2.35, yaw: 18, elev: -4, bend: -36, len1: 1.08, len2: 0.70, payload: 'twin' },
-  { y: 1.05, yaw: 170, elev: 6, bend: 24, len1: 3.05, len2: 2.05, payload: 'ring' },
-  { y: 1.50, yaw: -46, elev: -10, bend: -18, len1: 0.90, len2: 0.64, payload: 'reticle' },
-  { y: -0.65, yaw: 212, elev: 22, bend: 28, len1: 2.05, len2: 1.35, payload: 'flood' },
+  {
+    y: 4.02, yaw: -14, counterweight: 1.15, massFactor: 1.15, payload: 'projector', role: 'accent',
+    segments: [
+      { len: 1.50, r0: 0.250, r1: 0.160, pitch: 26, yaw: 0, style: 'boom', arch: 0.14 },
+      { len: 1.38, r0: 0.155, r1: 0.100, pitch: -34, yaw: -18, style: 'pantograph', arch: -0.06 },
+      { len: 1.07, r0: 0.095, r1: 0.062, pitch: 20, yaw: -15, style: 'truss', arch: 0.05 },
+      { len: 0.58, r0: 0.056, r1: 0.044, pitch: -10, yaw: -8, style: 'needle', arch: 0.02 },
+    ],
+  },
+  {
+    y: 3.38, yaw: 192, counterweight: 1.35, massFactor: 1.40, payload: 'niche', role: 'secondary',
+    segments: [
+      { len: 1.04, r0: 0.300, r1: 0.220, pitch: -14, yaw: 0, style: 'boom', arch: -0.10 },
+      { len: 0.89, r0: 0.210, r1: 0.155, pitch: 42, yaw: 16, style: 'crank', arch: 0.12 },
+      { len: 0.62, r0: 0.150, r1: 0.120, pitch: -18, yaw: 14, style: 'boom', arch: 0.06 },
+    ],
+  },
+  {
+    y: 2.38, yaw: 18, counterweight: 0.45, massFactor: 0.82, payload: 'twin', role: 'accent',
+    segments: [
+      { len: 0.76, r0: 0.150, r1: 0.105, pitch: -28, yaw: 0, style: 'crank', arch: -0.06 },
+      { len: 0.62, r0: 0.100, r1: 0.072, pitch: 50, yaw: -24, style: 'pantograph', arch: 0.07 },
+      { len: 0.44, r0: 0.068, r1: 0.052, pitch: -22, yaw: -16, style: 'truss', arch: 0.02 },
+    ],
+  },
+  {
+    y: 1.05, yaw: 170, counterweight: 1.25, massFactor: 1.25, payload: 'ring', role: 'secondary',
+    segments: [
+      { len: 1.62, r0: 0.250, r1: 0.150, pitch: -16, yaw: 0, style: 'boom', arch: -0.14 },
+      { len: 1.48, r0: 0.145, r1: 0.092, pitch: 32, yaw: 14, style: 'pantograph', arch: 0.12 },
+      { len: 1.24, r0: 0.088, r1: 0.052, pitch: -16, yaw: 10, style: 'whip', arch: 0.08 },
+      { len: 0.82, r0: 0.048, r1: 0.035, pitch: 8, yaw: 6, style: 'needle', arch: 0.03 },
+    ],
+  },
+  {
+    y: 1.52, yaw: -46, counterweight: 0, massFactor: 0.60, payload: 'reticle', role: 'secondary',
+    segments: [
+      { len: 0.60, r0: 0.092, r1: 0.064, pitch: -18, yaw: 0, style: 'needle', arch: -0.04 },
+      { len: 0.50, r0: 0.060, r1: 0.044, pitch: 32, yaw: -12, style: 'pantograph', arch: 0.04 },
+      { len: 0.40, r0: 0.042, r1: 0.032, pitch: -14, yaw: -10, style: 'needle', arch: 0.02 },
+    ],
+  },
+  {
+    y: -0.62, yaw: 210, counterweight: 1.20, massFactor: 1.35, payload: 'flood', role: 'accent',
+    segments: [
+      { len: 1.38, r0: 0.280, r1: 0.200, pitch: -20, yaw: 0, style: 'boom', arch: -0.10 },
+      { len: 1.15, r0: 0.190, r1: 0.140, pitch: 46, yaw: 18, style: 'crank', arch: 0.12 },
+      { len: 0.85, r0: 0.135, r1: 0.105, pitch: -16, yaw: 12, style: 'truss', arch: 0.05 },
+    ],
+  },
 ];
 export const ARM_LENGTH_RATIO = (() => {
-  const spans = ARM_SPECS.map((s) => s.len1 + s.len2);
+  const spans = ARM_SPECS.map((s) => s.segments.reduce((a, seg) => a + seg.len, 0));
   return Math.round((Math.max(...spans) / Math.min(...spans)) * 100) / 100;
 })();
-const BONE_NAMES = ['root', 'spine', 'crown', 'lotusCore', 'halo', 'gear_0', 'gear_1', ...ARM_SPECS.flatMap((_, i) => [`arm_${i}_mount`, `arm_${i}_upper`, `arm_${i}_fore`, `arm_${i}_head`])];
+export const MAX_ARM_SEGMENTS = Math.max(...ARM_SPECS.map((s) => s.segments.length));
+export const CALIBER_CONTRAST_RATIO = (() => {
+  const radii = ARM_SPECS.flatMap((s) => s.segments.flatMap((seg) => [seg.r0, seg.r1]));
+  return Math.round((Math.max(...radii) / Math.min(...radii)) * 100) / 100;
+})();
+const BONE_NAMES = [
+  'root', 'spine', 'crown', 'lotusCore', 'halo', 'gear_0', 'gear_1',
+  ...ARM_SPECS.flatMap((spec, i) => [`arm_${i}_mount`, ...spec.segments.map((_, s) => `arm_${i}_seg${s}`), `arm_${i}_head`]),
+];
 const DEG = Math.PI / 180;
 const P_VERT = `varying vec3 vNrm; void main(){ vNrm=normalize(mat3(modelMatrix)*normal); gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }`;
 const P_FRAG = `uniform vec3 uColor,uEmissive; varying vec3 vNrm; void main(){ float ndl=max(dot(normalize(vNrm),normalize(vec3(-0.35,0.78,0.52))),0.0); gl_FragColor=vec4(uColor*(0.42+0.28*(vNrm.y*0.5+0.5)+0.65*ndl)+uEmissive,1.0);\n#include <colorspace_fragment>\n}`;
@@ -249,7 +311,8 @@ export function buildTotem(mats: RigMaterials, createOutline: (geo: THREE.Buffer
     });
   };
 
-  const sClamp = g(new THREE.CylinderGeometry(0.58, 0.58, 0.2, 10)), sBox = g(new THREE.BoxGeometry(0.5, 0.42, 0.42)), sElbow = g(new THREE.CylinderGeometry(0.15, 0.15, 0.4, 10));
+  const sClamp = g(new THREE.CylinderGeometry(0.58, 0.58, 0.2, 10)), sBox = g(new THREE.BoxGeometry(0.5, 0.38, 0.38));
+  const segMats = [pSteel, pCarbon, pSteel, pBrass];
   const arms: ArmRig[] = ARM_SPECS.map((spec, idx) => {
     const pickables: THREE.Mesh[] = [];
     const ap = (geo: THREE.BufferGeometry, mat: THREE.Material, par: THREE.Object3D) => {
@@ -262,19 +325,36 @@ export function buildTotem(mats: RigMaterials, createOutline: (geo: THREE.Buffer
     armG.position.y = spec.y; armG.rotation.y = spec.yaw * DEG;
     spine.add(armG); regBone(`arm_${idx}_mount`, armG);
     ap(sClamp, pCarbon, armG).rotation.y = -spec.yaw * DEG;
-    ap(sBox, pSteel, armG).position.x = 0.6;
-    const shoulder = new THREE.Group();
-    shoulder.position.x = 0.72; shoulder.rotation.z = spec.elev * DEG;
-    armG.add(shoulder); regBone(`arm_${idx}_upper`, shoulder);
-    ap(g(new THREE.BoxGeometry(spec.len1, 0.22, 0.2)), pSteel, shoulder).position.x = spec.len1 / 2;
-    const yawPivot = new THREE.Group();
-    yawPivot.position.x = spec.len1; yawPivot.rotation.y = spec.bend * DEG;
-    shoulder.add(yawPivot); regBone(`arm_${idx}_fore`, yawPivot);
-    ap(sElbow, pSteel, yawPivot);
-    ap(g(new THREE.BoxGeometry(spec.len2, 0.15, 0.14)), pCarbon, yawPivot).position.x = spec.len2 / 2;
+    const sc = Math.max(0.62, Math.min(1.24, spec.segments[0].r0 / 0.22));
+    const sb = ap(sBox, pSteel, armG);
+    sb.position.x = 0.6; sb.scale.set(1, sc, sc);
+
+    const segments: THREE.Group[] = [];
+    const restPitch: number[] = [];
+    const restYaw: number[] = [];
+    let parent: THREE.Object3D = armG;
+    let offsetX = 0.72;
+    spec.segments.forEach((seg, s) => {
+      const segGrp = new THREE.Group();
+      segGrp.position.x = offsetX;
+      segGrp.rotation.order = 'YZX';
+      const ry = seg.yaw * DEG, rp = seg.pitch * DEG;
+      segGrp.rotation.set(0, ry, rp);
+      parent.add(segGrp);
+      regBone(`arm_${idx}_seg${s}`, segGrp);
+      const cylGeo = g(new THREE.CylinderGeometry(seg.r1 * 1.05, seg.r0 * 1.05, seg.len, 8)).rotateZ(-Math.PI / 2);
+      ap(cylGeo, segMats[s] ?? pSteel, segGrp).position.x = seg.len / 2;
+      segments.push(segGrp);
+      restPitch.push(rp);
+      restYaw.push(ry);
+      parent = segGrp;
+      offsetX = seg.len;
+    });
+
+    const lastSeg = segments[segments.length - 1];
     const pitchPivot = new THREE.Group();
-    pitchPivot.position.x = spec.len2; pitchPivot.rotation.order = 'YZX';
-    yawPivot.add(pitchPivot); regBone(`arm_${idx}_head`, pitchPivot);
+    pitchPivot.position.x = offsetX; pitchPivot.rotation.order = 'YZX';
+    lastSeg.add(pitchPivot); regBone(`arm_${idx}_head`, pitchPivot);
     const head = new THREE.Group();
     head.position.x = 0.12;
     pitchPivot.add(head);
@@ -290,7 +370,7 @@ export function buildTotem(mats: RigMaterials, createOutline: (geo: THREE.Buffer
       const [bw, bh, bd, px, py, mat] = dims[spec.payload];
       ap(g(new THREE.BoxGeometry(bw, bh, bd)), mat, head).position.set(px, py, 0);
     }
-    return { index: idx, shoulder, yawPivot, pitchPivot, head, restYaw: spec.bend * DEG, pickables, outlineMeshes: pickables.map(makeHull) };
+    return { index: idx, segments, restPitch, restYaw, lastSeg, pitchPivot, head, massFactor: spec.massFactor, pickables, outlineMeshes: pickables.map(makeHull) };
   });
 
   const crown = new THREE.Group(), lotusCore = new THREE.Group(), halo = new THREE.Group(), beaconsGroup = new THREE.Group();

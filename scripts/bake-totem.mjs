@@ -18,17 +18,61 @@ const CRAFT_LO = 1.2;
 const CRAFT_HI = 3.0;
 
 const ARM_SPECS = [
-  { y: 4.05, yaw: -14, elev: 15, bend: -32, len1: 2.55, len2: 1.85, payload: 'projector', role: 'accent', truss: false },
-  { y: 3.45, yaw: 192, elev: 12, bend: 30, len1: 1.48, len2: 0.90, payload: 'niche', role: 'secondary', truss: true },
-  { y: 2.35, yaw: 18, elev: -4, bend: -36, len1: 1.08, len2: 0.70, payload: 'twin', role: 'accent', truss: true },
-  { y: 1.05, yaw: 170, elev: 6, bend: 24, len1: 3.05, len2: 2.05, payload: 'ring', role: 'secondary', truss: false },
-  { y: 1.50, yaw: -46, elev: -10, bend: -18, len1: 0.90, len2: 0.64, payload: 'reticle', role: 'secondary', truss: false },
-  { y: -0.65, yaw: 212, elev: 22, bend: 28, len1: 2.05, len2: 1.35, payload: 'flood', role: 'accent', truss: true },
+  {
+    y: 4.02, yaw: -14, counterweight: 1.15, massFactor: 1.15, payload: 'projector', role: 'accent',
+    segments: [
+      { len: 1.50, r0: 0.250, r1: 0.160, pitch: 26, yaw: 0, style: 'boom', arch: 0.14 },
+      { len: 1.38, r0: 0.155, r1: 0.100, pitch: -34, yaw: -18, style: 'pantograph', arch: -0.06 },
+      { len: 1.07, r0: 0.095, r1: 0.062, pitch: 20, yaw: -15, style: 'truss', arch: 0.05 },
+      { len: 0.58, r0: 0.056, r1: 0.044, pitch: -10, yaw: -8, style: 'needle', arch: 0.02 },
+    ],
+  },
+  {
+    y: 3.38, yaw: 192, counterweight: 1.35, massFactor: 1.40, payload: 'niche', role: 'secondary',
+    segments: [
+      { len: 1.04, r0: 0.300, r1: 0.220, pitch: -14, yaw: 0, style: 'boom', arch: -0.10 },
+      { len: 0.89, r0: 0.210, r1: 0.155, pitch: 42, yaw: 16, style: 'crank', arch: 0.12 },
+      { len: 0.62, r0: 0.150, r1: 0.120, pitch: -18, yaw: 14, style: 'boom', arch: 0.06 },
+    ],
+  },
+  {
+    y: 2.38, yaw: 18, counterweight: 0.45, massFactor: 0.82, payload: 'twin', role: 'accent',
+    segments: [
+      { len: 0.76, r0: 0.150, r1: 0.105, pitch: -28, yaw: 0, style: 'crank', arch: -0.06 },
+      { len: 0.62, r0: 0.100, r1: 0.072, pitch: 50, yaw: -24, style: 'pantograph', arch: 0.07 },
+      { len: 0.44, r0: 0.068, r1: 0.052, pitch: -22, yaw: -16, style: 'truss', arch: 0.02 },
+    ],
+  },
+  {
+    y: 1.05, yaw: 170, counterweight: 1.25, massFactor: 1.25, payload: 'ring', role: 'secondary',
+    segments: [
+      { len: 1.62, r0: 0.250, r1: 0.150, pitch: -16, yaw: 0, style: 'boom', arch: -0.14 },
+      { len: 1.48, r0: 0.145, r1: 0.092, pitch: 32, yaw: 14, style: 'pantograph', arch: 0.12 },
+      { len: 1.24, r0: 0.088, r1: 0.052, pitch: -16, yaw: 10, style: 'whip', arch: 0.08 },
+      { len: 0.82, r0: 0.048, r1: 0.035, pitch: 8, yaw: 6, style: 'needle', arch: 0.03 },
+    ],
+  },
+  {
+    y: 1.52, yaw: -46, counterweight: 0, massFactor: 0.60, payload: 'reticle', role: 'secondary',
+    segments: [
+      { len: 0.60, r0: 0.092, r1: 0.064, pitch: -18, yaw: 0, style: 'needle', arch: -0.04 },
+      { len: 0.50, r0: 0.060, r1: 0.044, pitch: 32, yaw: -12, style: 'pantograph', arch: 0.04 },
+      { len: 0.40, r0: 0.042, r1: 0.032, pitch: -14, yaw: -10, style: 'needle', arch: 0.02 },
+    ],
+  },
+  {
+    y: -0.62, yaw: 210, counterweight: 1.20, massFactor: 1.35, payload: 'flood', role: 'accent',
+    segments: [
+      { len: 1.38, r0: 0.280, r1: 0.200, pitch: -20, yaw: 0, style: 'boom', arch: -0.10 },
+      { len: 1.15, r0: 0.190, r1: 0.140, pitch: 46, yaw: 18, style: 'crank', arch: 0.12 },
+      { len: 0.85, r0: 0.135, r1: 0.105, pitch: -16, yaw: 12, style: 'truss', arch: 0.05 },
+    ],
+  },
 ];
 
 const BONE_NAMES = [
   'root', 'spine', 'crown', 'lotusCore', 'halo', 'gear_0', 'gear_1',
-  ...ARM_SPECS.flatMap((_, i) => [`arm_${i}_mount`, `arm_${i}_upper`, `arm_${i}_fore`, `arm_${i}_head`]),
+  ...ARM_SPECS.flatMap((spec, i) => [`arm_${i}_mount`, ...spec.segments.map((_, s) => `arm_${i}_seg${s}`), `arm_${i}_head`]),
 ];
 const BONE_INDEX = Object.fromEntries(BONE_NAMES.map((n, i) => [n, i]));
 const SHADOW_MATS = new Set(['steel', 'steelFacet', 'carbon', 'brass']);
@@ -224,6 +268,14 @@ function rodBetween(a, b, r, segs = 6) {
   );
 }
 
+function taperedLimb(a, b, ra, rb, segs = 8, zScale = 0.84) {
+  const dir = v3(0, 0, 0).subVectors(b, a);
+  const mid = v3(0, 0, 0).addVectors(a, b).multiplyScalar(0.5);
+  return cyl(rb, ra, Math.max(0.004, dir.length()), segs).scale(1, 1, zScale).applyMatrix4(
+    new THREE.Matrix4().compose(mid, new THREE.Quaternion().setFromUnitVectors(UP, dir.normalize()), v3(1, 1, 1)),
+  );
+}
+
 function nichePts(w, h, archH, seg = 11) {
   const x = w / 2;
   const pts = [new THREE.Vector2(-x, -h / 2), new THREE.Vector2(x, -h / 2), new THREE.Vector2(x, h / 2 - archH)];
@@ -334,8 +386,10 @@ class RigBuilder {
   add(bone, mat, rawGeo, matrix = null, ao = {}) {
     let eff = mat;
     if (!this.hi) {
-      if (bone.endsWith('_upper')) eff = 'steel';
-      else if (bone.endsWith('_fore')) eff = 'carbon';
+      if (bone.endsWith('_seg0')) eff = 'steel';
+      else if (bone.endsWith('_seg1')) eff = 'carbon';
+      else if (bone.endsWith('_seg2')) eff = 'steel';
+      else if (bone.endsWith('_seg3')) eff = 'brass';
       else if (bone.endsWith('_head')) eff = mat.startsWith('accent') || mat === 'secondaryGlow' ? 'accent' : 'steel';
       else if (mat === 'steelFacet' || mat.startsWith('conduit')) eff = 'steel';
       else if (['obsidian', 'rubber', 'glass', 'sapphire'].includes(mat)) eff = 'carbon';
@@ -625,135 +679,276 @@ function buildSpineAndClockwork(b) {
     if (hi) b.add('spine', 'steel', cBox(0.065, 0.12, 0.045, 0.008), xform([0, -0.44, 0]).premultiply(bm), { base: 0.88 });
   }
   for (const spec of ARM_SPECS) {
+    const sc = Math.max(0.62, Math.min(1.24, spec.segments[0].r0 / 0.22));
     const am = xform([0, spec.y, 0], [0, spec.yaw * DEG, 0]), cm = xform([0, 0, 0], [0, -spec.yaw * DEG, 0]).premultiply(am);
-    b.add('spine', 'carbon', cyl(0.58, 0.58, 0.2, hi ? 16 : 12), cm, { base: 0.86 });
-    b.add('spine', 'steel', hi ? cBox(0.5, 0.42, 0.42, 0.05) : box(0.5, 0.42, 0.42), xform([0.6, 0, 0]).premultiply(am), { base: 0.92 });
-    b.add('spine', spec.role === 'accent' ? 'accent' : 'rimTick', box(0.06, 0.06, 0.022), xform([0.85, 0.22, 0.2]).premultiply(am), { base: 1 });
+    b.add('spine', 'carbon', cyl(0.58, 0.58, 0.18 * sc, hi ? 16 : 12), cm, { base: 0.86 });
+    b.add('spine', 'steel', hi ? cBox(0.5, 0.38 * sc, 0.38 * sc, 0.042 * sc) : box(0.5, 0.38 * sc, 0.38 * sc), xform([0.6, 0, 0]).premultiply(am), { base: 0.92 });
+    b.add('spine', spec.role === 'accent' ? 'accent' : 'rimTick', box(0.06, 0.055 * sc, 0.022), xform([0.85, 0.2 * sc, 0.18 * sc]).premultiply(am), { base: 1 });
     if (hi) {
-      for (const sy of [-0.105, 0.105]) b.add('spine', 'steel', cyl(0.6, 0.6, 0.024, 16), xform([0, sy, 0]).premultiply(cm), { base: 0.9 });
-      for (let k = 0; k < 16; k += 1) b.bolt('spine', 'steel', xform([0.845, Math.sin((k / 16) * PI * 2) * 0.16, Math.cos((k / 16) * PI * 2) * 0.16], [0, 0, -HPI]).premultiply(am), 0.0062, 0.0085);
-      b.boltRing('spine', 'carbon', 20, 0.54, 0.118, 0.0058, 0.008, cm);
-      for (let f = 0; f < 24; f += 1) {
-        const fx = 0.39 + f * (0.42 / 23);
-        b.instM('spine', 'microFin', 'carbon', xform([fx, 0.23, 0]).premultiply(am), [0.01, 0.055, 0.34]);
-        b.instM('spine', 'microFin', 'carbon', xform([fx, -0.225, 0], [PI, 0, 0]).premultiply(am), [0.01, 0.048, 0.34]);
+      for (const sy of [-0.095 * sc, 0.095 * sc]) b.add('spine', 'steel', cyl(0.6, 0.6, 0.024, 16), xform([0, sy, 0]).premultiply(cm), { base: 0.9 });
+      for (let k = 0; k < 16; k += 1) b.bolt('spine', 'steel', xform([0.845, Math.sin((k / 16) * PI * 2) * 0.145 * sc, Math.cos((k / 16) * PI * 2) * 0.145 * sc], [0, 0, -HPI]).premultiply(am), 0.0058 * sc, 0.008 * sc);
+      b.boltRing('spine', 'carbon', 20, 0.54, 0.108 * sc, 0.0056, 0.0078, cm);
+      for (let f = 0; f < 20; f += 1) {
+        const fx = 0.39 + f * (0.42 / 19);
+        b.instM('spine', 'microFin', 'carbon', xform([fx, 0.21 * sc, 0]).premultiply(am), [0.01, 0.05 * sc, 0.31 * sc]);
+        b.instM('spine', 'microFin', 'carbon', xform([fx, -0.205 * sc, 0], [PI, 0, 0]).premultiply(am), [0.01, 0.044 * sc, 0.31 * sc]);
       }
-      for (let f = 0; f < 16; f += 1) b.instM('spine', 'microFin', 'carbon', xform([0.42 + f * (0.36 / 15), 0, 0.225], [HPI, 0, 0]).premultiply(am), [0.012, 0.04, 0.26]);
-      const jm = xform([0.56, -0.02, -0.24]).premultiply(am);
-      b.add('spine', 'carbon', cBox(0.28, 0.22, 0.09, 0.012), jm, { base: 0.84 });
-      for (const cx of [-0.075, 0, 0.075]) {
-        b.add('spine', 'brass', cyl(0.022, 0.022, 0.055, 10), xform([cx, -0.13, -0.01]).premultiply(jm), { base: 0.94 });
-        b.instM('spine', 'opticRing', 'brass', xform([cx, -0.155, -0.01], [HPI, 0, 0]).premultiply(jm), [0.026, 0.026, 0.018]);
+      for (let f = 0; f < 14; f += 1) b.instM('spine', 'microFin', 'carbon', xform([0.42 + f * (0.36 / 13), 0, 0.205 * sc], [HPI, 0, 0]).premultiply(am), [0.011, 0.036 * sc, 0.24 * sc]);
+      const jm = xform([0.56, -0.02, -0.215 * sc]).premultiply(am);
+      b.add('spine', 'carbon', cBox(0.26, 0.2 * sc, 0.08 * sc, 0.01), jm, { base: 0.84 });
+      for (const cx of [-0.07, 0, 0.07]) {
+        b.add('spine', 'brass', cyl(0.02 * sc, 0.02 * sc, 0.05 * sc, 10), xform([cx, -0.12 * sc, -0.01]).premultiply(jm), { base: 0.94 });
+        b.instM('spine', 'opticRing', 'brass', xform([cx, -0.145 * sc, -0.01], [HPI, 0, 0]).premultiply(jm), [0.024 * sc, 0.024 * sc, 0.016]);
       }
     }
   }
 }
 
-function buildArmUpperAndFore(b, spec, idx) {
-  const hi = b.hi, uBone = `arm_${idx}_upper`, fBone = `arm_${idx}_fore`;
-  b.add(uBone, 'carbon', cyl(0.17, 0.17, 0.5, hi ? 18 : 12), xform([0, 0, 0], [HPI, 0, 0]), { base: 0.88 });
-  if (hi) {
-    for (const sz of [-0.26, 0.26]) {
-      b.add(uBone, 'steel', cyl(0.138, 0.148, 0.036, 18), xform([0, 0, sz], [HPI, 0, 0]), { base: 0.94 });
-      for (const sc of [0.115, 0.068]) b.instM(uBone, 'opticRing', 'brass', xform([0, 0, sz + Math.sign(sz) * 0.022]), [sc, sc, 0.03]);
-      for (let k = 0; k < 16; k += 1) b.bolt(uBone, 'steel', xform([Math.cos((k / 16) * PI * 2) * 0.105, Math.sin((k / 16) * PI * 2) * 0.105, sz + Math.sign(sz) * 0.018], [sz > 0 ? HPI : -HPI, 0, 0]), 0.0048, 0.0068);
+const segR = (seg, t) => seg.r0 * Math.pow(seg.r1 / seg.r0, Math.pow(t, 0.85));
+const segY = (seg, t) => seg.arch * Math.sin(t * PI);
+
+function addHarmonicJointDrum(b, bone, r, segIdx, hi, pMat, sMat) {
+  const rad = r * 1.15, w = r * 2.1, teeth = Math.max(18, Math.round(r * 260));
+  const br = Math.max(0.0022, Math.min(0.0058, r * 0.032)), vr = Math.max(0.0016, Math.min(0.0038, r * 0.022));
+  const tw = Math.max(0.0032, ((2 * PI * rad * 1.12) / teeth) * 0.42);
+  if (segIdx === 0) {
+    b.add(bone, sMat, cyl(rad, rad, w, hi ? 20 : 12), xform([0, 0, 0], [HPI, 0, 0]), { base: 0.84 });
+    if (!hi) return;
+    const zRot = xform([0, 0, 0], [HPI, 0, 0]);
+    b.gearRing(bone, 'brass', teeth, rad * 1.06, w * 0.16, tw, w * 0.18, r * 0.12, zRot);
+    b.gearRing(bone, 'steel', teeth, rad * 1.06, -w * 0.16, tw, w * 0.18, r * 0.12, zRot, PI / teeth);
+    for (const sz of [-w * 0.52, w * 0.52]) {
+      b.add(bone, pMat, cyl(rad * 0.84, rad * 0.92, r * 0.22, 18), xform([0, 0, sz], [HPI, 0, 0]), { base: 0.94 });
+      for (const sc of [rad * 0.86, rad * 0.54]) b.instM(bone, 'opticRing', 'brass', xform([0, 0, sz + Math.sign(sz) * r * 0.13]), [sc, sc, r * 0.18]);
+      const bn = Math.max(8, Math.round(r * 78));
+      for (let k = 0; k < bn; k += 1) {
+        const a = (k / bn) * PI * 2;
+        b.bolt(bone, 'steel', xform([Math.cos(a) * rad * 0.68, Math.sin(a) * rad * 0.68, sz + Math.sign(sz) * r * 0.11], [sz > 0 ? HPI : -HPI, 0, 0]), br, br * 1.38);
+      }
+    }
+    const vn = Math.max(12, Math.round(r * 130));
+    for (let k = 0; k < vn; k += 1) {
+      const a = (k / vn) * PI * 2;
+      b.instM(bone, 'vernierPin', 'accent', xform([Math.cos(a) * rad * 1.09, Math.sin(a) * rad * 1.09, 0], [0, 0, a - HPI]), [vr, Math.max(0.0045, r * 0.055), vr]);
+    }
+    return;
+  }
+  b.add(bone, pMat, cyl(rad, rad, w, hi ? 22 : 12), null, { base: 0.92 });
+  b.add(bone, sMat, cyl(rad * 0.78, rad * 0.78, w * 0.95, hi ? 16 : 8), xform([0, 0, 0], [HPI, 0, 0]), { base: 0.8 });
+  if (!hi) return;
+  b.add(bone, sMat, cyl(rad * 1.08, rad * 1.08, w * 0.36, 20), null, { base: 0.72, recess: 0.12 });
+  for (const sy of [-w * 0.52, w * 0.52]) {
+    b.add(bone, sMat, cyl(rad * 0.58, rad * 0.64, r * 0.22, 16), xform([0, sy + Math.sign(sy) * r * 0.05, 0]), { base: 0.72 });
+    for (const sc of [rad * 0.9, rad * 0.58]) b.instM(bone, 'opticRing', 'brass', xform([0, sy + Math.sign(sy) * r * 0.05, 0], [HPI, 0, 0]), [sc, sc, r * 0.2]);
+    b.boltRing(bone, 'steel', Math.max(8, Math.round(r * 100)), rad * 0.72, sy + Math.sign(sy) * r * 0.09, br, br * 1.38, null, sy > 0 ? 0 : PI);
+  }
+  b.gearRing(bone, 'brass', teeth, rad * 1.11, w * 0.11, tw, w * 0.16, r * 0.11);
+  b.gearRing(bone, 'steel', teeth, rad * 1.11, -w * 0.11, tw, w * 0.16, r * 0.11, null, PI / teeth);
+  const vn = Math.max(12, Math.round(r * 150));
+  for (let k = 0; k < vn; k += 1) {
+    const a = (k / vn) * PI * 2;
+    b.instM(bone, 'vernierPin', 'accent', xform([Math.cos(a) * rad * 1.14, 0, Math.sin(a) * rad * 1.14], [0, -a, -HPI]), [vr, Math.max(0.0045, r * 0.062), vr]);
+  }
+}
+
+function addCounterweightYoke(b, bone, cw, seg, hi, pMat, sMat) {
+  if (cw <= 0) return;
+  const r0 = seg.r0, sgnY = seg.pitch >= 0 ? -1 : 1;
+  const oy = sgnY * (r0 * 1.18 + 0.14 * cw), ox = -(0.08 + 0.14 * cw);
+  const bw = 0.26 + 0.22 * cw, bh = r0 * 1.48, bd = r0 * 1.85;
+  for (const sz of [-r0 * 0.84, r0 * 0.84]) {
+    b.add(bone, pMat, rodBetween(v3(0.05, 0, sz), v3(ox, oy, sz * 0.88), r0 * 0.24, hi ? 8 : 5), null, { base: 0.94 });
+    b.add(bone, pMat, rodBetween(v3(r0 * 0.55, sgnY * r0 * 0.35, sz * 0.88), v3(ox + bw * 0.26, oy, sz * 0.84), r0 * 0.16, hi ? 6 : 4), null, { base: 0.9 });
+  }
+  const tilt = sgnY * 0.26;
+  const bm = xform([ox, oy, 0], [0, 0, tilt]);
+  b.add(bone, sMat, hi ? cBox(bw, bh, bd, Math.min(0.04, r0 * 0.16)) : box(bw, bh, bd), bm, { base: 0.48, recess: 0.24 });
+  b.add(bone, sMat, hi ? cBox(bw * 0.54, bh * 0.72, bd * 0.82, Math.min(0.028, r0 * 0.12)) : box(bw * 0.54, bh * 0.72, bd * 0.82), xform([-bw * 0.62, sgnY * bh * 0.08, 0]).premultiply(bm), { base: 0.46, recess: 0.25 });
+  b.add(bone, pMat, hi ? cBox(bw * 0.24, bh * 1.1, bd * 1.1, 0.014) : box(bw * 0.24, bh * 1.1, bd * 1.1), xform([bw * 0.22, 0, 0]).premultiply(bm), { base: 0.95 });
+  if (!hi) return;
+  for (let f = 0; f < 12; f += 1) {
+    const fx = -bw * 0.4 + f * ((bw * 0.8) / 11);
+    b.instM(bone, 'microFin', 'carbon', xform([fx, sgnY * bh * 0.56, 0], [sgnY > 0 ? 0 : PI, 0, 0]).premultiply(bm), [0.011, r0 * 0.26, bd * 0.84]);
+  }
+  for (const sz of [-bd * 0.52, bd * 0.52]) {
+    b.instM(bone, 'opticRing', 'brass', xform([0, 0, sz]).premultiply(bm), [bh * 0.36, bh * 0.36, 0.036]);
+    b.instM(bone, 'opticRing', 'brass', xform([0, 0, sz]).premultiply(bm), [bh * 0.2, bh * 0.2, 0.042]);
+    for (let g = 0; g < 6; g += 1) b.instM(bone, 'gearTooth', 'brass', xform([-bw * 0.32 + g * (bw * 0.13), sgnY * bh * 0.34, sz], [sz > 0 ? 0 : PI, 0, 0]).premultiply(bm), [bw * 0.09, 0.018, bh * 0.2]);
+    for (const bx of [-bw * 0.34, 0, bw * 0.34]) for (const by of [-bh * 0.34, bh * 0.34]) {
+      b.bolt(bone, 'steel', xform([bx, by, sz + Math.sign(sz) * 0.012], [sz > 0 ? HPI : -HPI, 0, 0]).premultiply(bm), 0.0054, 0.0076);
     }
   }
-  if (spec.truss) {
-    const yh = 0.115, zh = 0.095, cr = hi ? 0.028 : 0.034, corners = [[yh, zh], [yh, -zh], [-yh, zh], [-yh, -zh]];
-    corners.forEach(([cy, cz], c) => b.add(uBone, c % 2 === 0 ? 'steel' : 'carbon', beam(spec.len1, cr * 2, cr * 2, 0.008), xform([0, cy, cz]), { base: 0.93 }));
-    const bays = Math.max(4, Math.round(spec.len1 / 0.28)), dx = spec.len1 / bays;
-    for (let i = 0; i < bays; i += 1) {
-      const x0 = i * dx, x1 = (i + 1) * dx, fl = i % 2 === 0;
-      const fA = v3(x0, fl ? -yh : yh, zh), fB = v3(x1, fl ? yh : -yh, zh);
-      b.add(uBone, 'steel', rodBetween(fA, fB, 0.011, 6), null, { base: 0.88 });
-      if (hi) {
-        b.add(uBone, 'steel', rodBetween(v3(x0, fl ? yh : -yh, -zh), v3(x1, fl ? -yh : yh, -zh), 0.011, 6), null, { base: 0.84 });
-        b.add(uBone, 'carbon', rodBetween(v3(x0, yh, fl ? -zh : zh), v3(x1, yh, fl ? zh : -zh), 0.01, 6), null, { base: 0.86 });
-        b.add(uBone, 'carbon', rodBetween(v3(x0, -yh, fl ? zh : -zh), v3(x1, -yh, fl ? -zh : zh), 0.01, 6), null, { base: 0.78 });
-        b.collarLine(uBone, 'steel', fA, fB, 4, 0.011, 0.018);
-        if (i > 0) {
-          for (const [cy, cz] of corners) {
-            b.add(uBone, 'steel', cBox(0.056, 0.062, 0.026, 0.005), xform([x0, cy, cz]), { base: 0.92 });
-            for (const bx of [-0.016, 0.016]) b.bolt(uBone, 'steel', xform([x0 + bx, cy, cz + Math.sign(cz) * 0.016], [cz > 0 ? HPI : -HPI, 0, 0]), 0.0045, 0.006);
-          }
-          for (let r = 0; r < 6; r += 1) b.instM(uBone, 'microFin', 'carbon', xform([x0, -yh + (r / 5) * yh * 2, 0], [HPI, 0, 0]), [0.016, zh * 1.9, 0.018]);
+}
+
+function addOrganicHull(b, bone, seg, hi, pMat, sMat) {
+  const N = hi ? 6 : 3, { len, style, r0, r1 } = seg;
+  if (style === 'boom' || style === 'crank' || style === 'whip') {
+    const zScale = style === 'whip' ? 0.72 : 0.84;
+    for (let i = 0; i < N; i += 1) {
+      const t0 = i / N, t1 = (i + 1) / N, tm = (t0 + t1) * 0.5;
+      const ra = segR(seg, t0), rb = segR(seg, t1), rm = segR(seg, tm);
+      const pA = v3(t0 * len, segY(seg, t0), 0), pB = v3(t1 * len, segY(seg, t1), 0);
+      b.add(bone, pMat, taperedLimb(pA, pB, ra, rb, hi ? 8 : 6, zScale), null, { base: 0.94 });
+      b.add(bone, pMat, taperedLimb(v3(pA.x, pA.y + ra * 0.86, 0), v3(pB.x, pB.y + rb * 0.86, 0), ra * 0.24, rb * 0.22, hi ? 6 : 4, 0.9), null, { base: 0.97 });
+      b.add(bone, sMat, taperedLimb(v3(pA.x, pA.y - ra * 0.44, 0), v3(pB.x, pB.y - rb * 0.44, 0), ra * 0.48, rb * 0.44, hi ? 6 : 4, 0.72), null, { base: 0.58, recess: 0.22 });
+      if (hi && i > 0) {
+        const ribR = ra;
+        b.add(bone, pMat, cBox(Math.max(0.014, ribR * 0.16), ribR * 2.08, ribR * zScale * 2.08, Math.max(0.003, ribR * 0.04)), xform([pA.x, pA.y, 0]), { base: 0.9 });
+        const br = Math.max(0.0024, Math.min(0.005, ribR * 0.032));
+        for (const sz of [-ribR * zScale * 1.04, ribR * zScale * 1.04]) {
+          for (const sy of [-ribR * 0.65, 0, ribR * 0.65]) b.bolt(bone, 'steel', xform([pA.x, pA.y + sy, sz], [sz > 0 ? HPI : -HPI, 0, 0]), br, br * 1.35);
+          b.instM(bone, 'microFin', 'carbon', xform([pA.x - (len / N) * 0.45, pA.y, sz * 0.86], [0, 0, 0.58]), [Math.max(0.006, rm * 0.06), rm * 1.35, rm * 0.32]);
         }
       }
     }
-  } else if (hi) {
-    for (const sy of [-0.09, 0.09]) b.add(uBone, 'steel', beam(spec.len1, 0.21, 0.044, 0.01), xform([0, sy, 0]), { base: sy > 0 ? 0.95 : 0.84 });
-    b.add(uBone, 'carbon', beam(spec.len1 - 0.06, 0.068, 0.145, 0.006), xform([0.03, 0, 0]), { base: 0.62, recess: 0.2 });
-    const bays = Math.max(6, Math.round(spec.len1 / 0.22));
-    for (let i = 1; i < bays; i += 1) {
-      const bx = (i / bays) * spec.len1;
-      b.add(uBone, 'steel', cBox(0.03, 0.165, 0.195, 0.006), xform([bx, 0, 0]), { base: 0.9 });
-      for (const sz of [-0.1, 0.1]) {
-        for (const sy of [-0.09, 0, 0.09]) b.bolt(uBone, 'steel', xform([bx, sy, sz], [sz > 0 ? HPI : -HPI, 0, 0]), 0.0045, 0.006);
-        for (const sgn of [-1, 1]) b.instM(uBone, 'microFin', 'carbon', xform([bx - 0.08, 0, sz * 0.72], [0, 0, sgn * 0.78]), [0.012, 0.16, 0.04]);
+    if (style === 'crank') {
+      const kx = len * 0.46, ky = segY(seg, 0.46), kr = segR(seg, 0.46);
+      b.add(bone, sMat, hi ? cBox(kr * 1.45, kr * 2.45, kr * 1.55, kr * 0.1) : box(kr * 1.45, kr * 2.45, kr * 1.55), xform([kx, ky + kr * 0.28, 0], [0, 0, 0.22]), { base: 0.8 });
+      if (hi) {
+        for (const sz of [-kr * 0.84, kr * 0.84]) b.instM(bone, 'opticRing', 'brass', xform([kx, ky + kr * 0.28, sz]), [kr * 0.72, kr * 0.72, kr * 0.16]);
       }
     }
-    b.add(uBone, 'steel', beam(spec.len1 * 0.82, 0.042, 0.022, 0.005), xform([spec.len1 * 0.09, 0.122, 0]), { base: 0.95 });
-    b.add(uBone, 'carbon', cBox(0.16, 0.042, 0.075, 0.008), xform([spec.len1 * 0.42, 0.132, 0]), { base: 0.9 });
-    for (const sz of [-0.118, 0.118]) {
-      b.add(uBone, 'steel', cyl(0.015, 0.015, spec.len1 * 0.68, 8), xform([spec.len1 * 0.48, 0.025, sz], [0, 0, HPI]), { base: 0.9 });
-      b.collarLine(uBone, 'conduitB', v3(spec.len1 * 0.18, 0.025, sz), v3(spec.len1 * 0.78, 0.025, sz), 16, 0.014, 0.014);
+    if (hi && style === 'whip') {
+      const fins = 26;
+      for (let f = 0; f < fins; f += 1) {
+        const t = 0.06 + (f / (fins - 1)) * 0.88, r = segR(seg, t), y = segY(seg, t);
+        b.instM(bone, 'microFin', 'carbon', xform([t * len, y + r * 1.05, 0]), [0.008, r * 0.65, r * 1.1]);
+        b.instM(bone, 'vernierPin', 'accent', xform([t * len, y + r * 1.38, 0]), [0.0022, Math.max(0.005, r * 0.14), 0.0022]);
+      }
     }
-  } else b.add(uBone, 'steel', beam(spec.len1, 0.22, 0.2, 0.024));
-
-  const hy = -0.195, hz = 0.065, x0 = spec.len1 * 0.12, x1 = spec.len1 * 0.78, cLen = (x1 - x0) * 0.54;
-  b.add(uBone, 'steel', cyl(0.032, 0.032, x1 - x0, hi ? 12 : 8), xform([(x0 + x1) / 2, hy, hz], [0, 0, HPI]), { base: 0.95 });
-  b.add(uBone, 'carbon', cyl(0.058, 0.058, cLen, hi ? 14 : 10), xform([x0 + cLen / 2, hy, hz], [0, 0, HPI]), { base: 0.84 });
-  if (hi) {
-    for (const gx of [x0 + 0.02, x0 + cLen - 0.02]) {
-      b.instM(uBone, 'opticRing', 'brass', xform([gx, hy, hz], [0, HPI, 0]), [0.068, 0.068, 0.04]);
-      for (let k = 0; k < 8; k += 1) b.bolt(uBone, 'steel', xform([gx, hy + Math.cos((k / 8) * PI * 2) * 0.055, hz + Math.sin((k / 8) * PI * 2) * 0.055], [0, 0, -HPI]), 0.0045, 0.0065);
-    }
-    b.collarLine(uBone, 'steel', v3(x0 + 0.06, hy, hz), v3(x0 + cLen - 0.06, hy, hz), 16, 0.044, 0.011);
+    return;
   }
-  const c1 = new THREE.CatmullRomCurve3([v3(-0.08, -0.12, -0.13), v3(spec.len1 * 0.35, -0.39, -0.16), v3(spec.len1 * 0.74, -0.28, -0.14), v3(spec.len1, -0.08, -0.12)]);
-  b.add(uBone, 'carbon', new THREE.TubeGeometry(c1, hi ? 28 : 14, 0.022, hi ? 8 : 5), null, { base: 0.72, recess: 0.08 });
-  if (hi) {
-    const c2 = new THREE.CatmullRomCurve3([v3(-0.06, -0.15, -0.09), v3(spec.len1 * 0.32, -0.33, -0.12), v3(spec.len1 * 0.72, -0.23, -0.1), v3(spec.len1, -0.1, -0.08)]);
-    b.add(uBone, 'carbon', new THREE.TubeGeometry(c2, 24, 0.013, 6), null, { base: 0.78 });
-    b.collarCurve(uBone, 'conduitB', c1, 56, 0.018, 0.014);
-    b.collarCurve(uBone, 'steel', c2, 48, 0.012, 0.011);
+  if (style === 'truss' || style === 'pantograph') {
+    const bays = Math.max(4, Math.round(len / Math.max(0.16, r0 * 1.75)));
+    const sgnC = [[1, 1], [1, -1], [-1, 1], [-1, -1]];
+    const cPt = (t, sy, sz) => { const r = segR(seg, t); return v3(t * len, segY(seg, t) + sy * r * 0.82, sz * r * 0.72); };
+    for (let i = 0; i < bays; i += 1) {
+      const t0 = i / bays, t1 = (i + 1) / bays, rm = segR(seg, (t0 + t1) * 0.5), fl = i % 2 === 0;
+      const lr = Math.max(0.0055, rm * 0.21), dr = Math.max(0.0038, rm * 0.11);
+      sgnC.forEach(([sy, sz], c) => {
+        b.add(bone, c % 2 === 0 ? pMat : sMat, rodBetween(cPt(t0, sy, sz), cPt(t1, sy, sz), lr, hi ? 6 : 4), null, { base: c % 2 === 0 ? 0.95 : 0.78 });
+      });
+      const fA = cPt(t0, fl ? -1 : 1, 1), fB = cPt(t1, fl ? 1 : -1, 1);
+      b.add(bone, pMat, rodBetween(fA, fB, dr, 5), null, { base: 0.9 });
+      b.add(bone, pMat, rodBetween(cPt(t0, fl ? 1 : -1, -1), cPt(t1, fl ? -1 : 1, -1), dr, 5), null, { base: 0.82 });
+      if (hi) {
+        b.add(bone, sMat, rodBetween(cPt(t0, 1, fl ? -1 : 1), cPt(t1, 1, fl ? 1 : -1), dr * 0.9, 5), null, { base: 0.72, recess: 0.12 });
+        b.add(bone, sMat, rodBetween(cPt(t0, -1, fl ? 1 : -1), cPt(t1, -1, fl ? -1 : 1), dr * 0.9, 5), null, { base: 0.66, recess: 0.15 });
+        b.collarLine(bone, 'steel', fA, fB, 3, dr * 1.15, dr * 1.6);
+        if (i > 0) {
+          const r = segR(seg, t0), y = segY(seg, t0);
+          b.add(bone, pMat, cBox(Math.max(0.012, r * 0.18), r * 1.76, r * 1.56, Math.max(0.0025, r * 0.04)), xform([t0 * len, y, 0]), { base: 0.88 });
+          const br = Math.max(0.002, Math.min(0.0044, r * 0.036));
+          for (const [sy, sz] of sgnC) b.bolt(bone, 'steel', xform([t0 * len, y + sy * r * 0.82, sz * r * 0.8], [sz > 0 ? HPI : -HPI, 0, 0]), br, br * 1.35);
+          b.instM(bone, 'microFin', 'carbon', xform([t0 * len, y, 0], [HPI, 0, 0]), [Math.max(0.007, r * 0.12), r * 1.38, r * 0.16]);
+        }
+      }
+    }
+    return;
   }
+  // style === 'needle': ultra-delicate watchmaker dual/tri-quill parallel tapered wires + jewelled micro-ferrules
+  const qN = hi ? 5 : 2;
+  for (let i = 0; i < qN; i += 1) {
+    const t0 = i / qN, t1 = (i + 1) / qN, rA = segR(seg, t0), rB = segR(seg, t1), y0 = segY(seg, t0), y1 = segY(seg, t1);
+    const wA = Math.max(0.006, rA * 0.24), wB = Math.max(0.005, rB * 0.24);
+    for (const sz of [-1, 1]) {
+      b.add(bone, pMat, taperedLimb(v3(t0 * len, y0, sz * rA * 0.72), v3(t1 * len, y1, sz * rB * 0.72), wA, wB, 6, 1), null, { base: 0.96 });
+    }
+    b.add(bone, pMat, taperedLimb(v3(t0 * len, y0 + rA * 0.68, 0), v3(t1 * len, y1 + rB * 0.68, 0), wA * 0.72, wB * 0.72, 5, 1), null, { base: 0.98 });
+    if (hi && i > 0) {
+      b.add(bone, sMat, cBox(Math.max(0.012, rA * 0.34), rA * 1.48, rA * 1.72, 0.003), xform([t0 * len, y0 + rA * 0.16, 0]), { base: 0.82 });
+      b.instM(bone, 'opticRing', 'brass', xform([t0 * len, y0, 0], [0, HPI, 0]), [rA * 1.05, rA * 1.05, Math.max(0.014, rA * 0.32)]);
+      b.instM(bone, 'vernierPin', 'accent', xform([t0 * len, y0 + rA * 0.95, 0]), [0.002, Math.max(0.006, rA * 0.26), 0.002]);
+    }
+  }
+}
 
-  // Forearm & Harmonic-Drive Elbow
-  b.add(fBone, 'steel', cyl(0.155, 0.155, 0.4, hi ? 24 : 12), null, { base: 0.92 });
-  if (hi) {
-    b.add(fBone, 'carbon', cyl(0.172, 0.172, 0.14, 24), null, { base: 0.84 });
-    for (const sy of [-0.205, 0.205]) {
-      b.add(fBone, 'carbon', cyl(0.085, 0.085, 0.044, 18), xform([0, sy + Math.sign(sy) * 0.01, 0]), { base: 0.72 });
-      for (const sc of [0.142, 0.092]) b.instM(fBone, 'opticRing', 'brass', xform([0, sy + Math.sign(sy) * 0.008, 0], [HPI, 0, 0]), [sc, sc, 0.036]);
-      b.boltRing(fBone, 'steel', 24, 0.114, sy + Math.sign(sy) * 0.018, 0.0046, 0.0065, null, sy > 0 ? 0 : PI);
+function addPantographAndCrank(b, bone, seg, hi, pMat, sMat) {
+  const { len, r0, r1 } = seg, rodR = Math.max(0.0048, (r0 + r1) * 0.078);
+  const pairs = [
+    [v3(len * 0.07, r0 * 1.22, r0 * 0.36), v3(len * 0.93, r1 * 1.22, r1 * 0.36), v3(0, 0, r0 * 0.36), v3(len, 0, r1 * 0.36)],
+    [v3(len * 0.09, -r0 * 1.06, -r0 * 0.36), v3(len * 0.91, -r1 * 1.06, -r1 * 0.36), v3(0, 0, -r0 * 0.36), v3(len, 0, -r1 * 0.36)],
+  ];
+  for (const [a, c, piv0, piv1] of pairs) {
+    b.add(bone, pMat, rodBetween(a, c, rodR, hi ? 8 : 5), null, { base: 0.95 });
+    b.add(bone, pMat, rodBetween(piv0, a, rodR * 1.35, 6), null, { base: 0.92 });
+    b.add(bone, pMat, rodBetween(piv1, c, rodR * 1.25, 6), null, { base: 0.92 });
+    const mid0 = v3(0, 0, 0).lerpVectors(a, c, 0.42), mid1 = v3(0, 0, 0).lerpVectors(a, c, 0.58);
+    b.add(bone, sMat, rodBetween(mid0, mid1, rodR * 1.85, hi ? 10 : 6), null, { base: 0.72, recess: 0.12 });
+    if (hi) {
+      const qAxis = new THREE.Quaternion().setFromUnitVectors(v3(0, 0, 1), v3(0, 0, 0).subVectors(c, a).normalize());
+      for (const ep of [a, c]) {
+        b.add(bone, sMat, cyl(rodR * 2.1, rodR * 2.1, rodR * 2.8, 10), xform([ep.x, ep.y, ep.z], [HPI, 0, 0]), { base: 0.82 });
+        b.instM(bone, 'opticRing', 'brass', xform([ep.x, ep.y, ep.z]), [rodR * 2.3, rodR * 2.3, rodR * 2.6]);
+      }
+      for (const mp of [mid0, mid1]) b.inst(bone, 'opticRing', 'brass', [mp.x, mp.y, mp.z], [qAxis.x, qAxis.y, qAxis.z, qAxis.w], [rodR * 2.15, rodR * 2.15, rodR * 2.4]);
+      b.collarLine(bone, 'steel', a, mid0, Math.max(3, Math.round(len * 5)), rodR * 1.3, rodR * 1.2);
+      b.collarLine(bone, 'steel', mid1, c, Math.max(3, Math.round(len * 5)), rodR * 1.3, rodR * 1.2);
     }
-    b.gearRing(fBone, 'brass', 48, 0.176, 0.038, 0.01, 0.046, 0.016);
-    b.gearRing(fBone, 'steel', 48, 0.176, -0.038, 0.01, 0.046, 0.016, null, PI / 48);
-    for (let t = 0; t < 36; t += 1) b.instM(fBone, 'vernierPin', 'accent', xform([Math.cos((t / 36) * PI * 2) * 0.18, 0, Math.sin((t / 36) * PI * 2) * 0.18], [0, -(t / 36) * PI * 2, -HPI]), [0.0034, 0.0095, 0.0034]);
-    for (const sz of [-0.052, 0.052]) b.add(fBone, 'carbon', beam(spec.len2, 0.054, 0.12, 0.01), xform([0, 0, sz]), { base: 0.86 });
-    const ribs = Math.max(5, Math.round(spec.len2 / 0.2));
-    for (let i = 1; i < ribs; i += 1) {
-      const rx = (i / ribs) * spec.len2;
-      b.add(fBone, 'steel', cBox(0.026, 0.125, 0.155, 0.006), xform([rx, 0, 0]), { base: 0.9 });
-      for (const sz of [-0.082, 0.082]) for (const sy of [-0.045, 0.045]) b.bolt(fBone, 'steel', xform([rx, sy, sz], [sz > 0 ? HPI : -HPI, 0, 0]), 0.0042, 0.0058);
+  }
+}
+
+function addHydraulicActuator(b, bone, p0, p1, r, hi, pMat, sMat) {
+  const dir = v3(0, 0, 0).subVectors(p1, p0), len = Math.max(0.06, dir.length()), u = dir.clone().divideScalar(len);
+  const pEnd = p0.clone().addScaledVector(u, len * 0.56);
+  const rodR = Math.max(0.008, r * 0.14), barR = Math.max(0.015, r * 0.27);
+  b.add(bone, pMat, rodBetween(p0, p1, rodR, hi ? 10 : 6), null, { base: 0.96 });
+  b.add(bone, sMat, rodBetween(p0, pEnd, barR, hi ? 12 : 8), null, { base: 0.78 });
+  for (const ep of [p0, p1]) b.add(bone, pMat, cyl(barR * 0.85, barR * 0.85, barR * 1.9, 8), xform([ep.x, ep.y, ep.z], [HPI, 0, 0]), { base: 0.9 });
+  if (!hi) return;
+  const qRing = new THREE.Quaternion().setFromUnitVectors(v3(0, 0, 1), u);
+  for (const frac of [0.05, 0.54]) {
+    const gp = p0.clone().addScaledVector(u, len * frac);
+    b.inst(bone, 'opticRing', 'brass', [gp.x, gp.y, gp.z], [qRing.x, qRing.y, qRing.z, qRing.w], [barR * 1.18, barR * 1.18, barR * 0.65]);
+  }
+  b.collarLine(bone, 'steel', p0.clone().addScaledVector(u, len * 0.08), p0.clone().addScaledVector(u, len * 0.51), Math.max(6, Math.round(len * 14)), barR * 0.82, barR * 0.24);
+}
+
+function addCatenaryTendon(b, bone, len, r0, r1, arch, hi, mat) {
+  const sag = Math.max(0.08, r0 * 1.15 + Math.abs(arch) * 0.95), tubeR = Math.max(0.006, Math.min(0.022, r0 * 0.105));
+  const zOff = -Math.max(0.032, r0 * 0.62);
+  const c1 = new THREE.CatmullRomCurve3([
+    v3(-r0 * 0.25, -r0 * 0.55, zOff), v3(len * 0.34, -sag + arch * 0.25, zOff * 1.18),
+    v3(len * 0.72, -sag * 0.72 + arch * 0.2, zOff * 1.06), v3(len, -r1 * 0.55, -Math.max(0.024, r1 * 0.6)),
+  ]);
+  b.add(bone, mat, new THREE.TubeGeometry(c1, hi ? 24 : 10, tubeR, hi ? 7 : 5), null, { base: 0.66, recess: 0.14 });
+  if (!hi) return;
+  b.collarCurve(bone, 'conduitB', c1, Math.max(18, Math.round(len * 28)), tubeR * 0.9, tubeR * 0.72);
+  if (r0 >= 0.14) {
+    const c2 = new THREE.CatmullRomCurve3([
+      v3(-r0 * 0.18, -r0 * 0.66, zOff * 0.7), v3(len * 0.32, -sag * 0.82 + arch * 0.2, zOff * 0.88),
+      v3(len * 0.7, -sag * 0.56 + arch * 0.15, zOff * 0.78), v3(len, -r1 * 0.62, -Math.max(0.018, r1 * 0.45)),
+    ]);
+    b.add(bone, mat, new THREE.TubeGeometry(c2, 18, tubeR * 0.6, 5), null, { base: 0.74 });
+    b.collarCurve(bone, 'steel', c2, Math.max(14, Math.round(len * 22)), tubeR * 0.58, tubeR * 0.54);
+  }
+}
+
+function buildArmSegments(b, spec, idx) {
+  const hi = b.hi;
+  spec.segments.forEach((seg, s) => {
+    const bone = `arm_${idx}_seg${s}`;
+    // Material budget: dual steel+carbon on heavy proximal/elbow bones, single primary + rich multi-material GPU instances on distal/micro bones (keeps total drawCalls <= 102)
+    const dual = (s === 0 && spec.segments[0].r0 >= 0.14) || (s === 1 && seg.r0 >= 0.14);
+    const pMat = s === 3 ? 'brass' : (s === 1 && !dual) ? 'carbon' : 'steel';
+    const sMat = dual ? 'carbon' : pMat;
+
+    addHarmonicJointDrum(b, bone, seg.r0, s, hi, pMat, sMat);
+    if (s === 0 && spec.counterweight > 0) addCounterweightYoke(b, bone, spec.counterweight, seg, hi, pMat, sMat);
+    addOrganicHull(b, bone, seg, hi, pMat, sMat);
+
+    if (seg.style === 'pantograph' || seg.style === 'crank' || (seg.style === 'boom' && seg.r0 >= 0.15 && s === 0)) {
+      addPantographAndCrank(b, bone, seg, hi, pMat, sMat);
     }
-    b.add(fBone, 'steel', beam(spec.len2 * 0.88, 0.056, 0.024, 0.005), xform([spec.len2 * 0.06, 0.074, 0]), { base: 0.95 });
-    for (let k = 0; k < 32; k += 1) {
-      const px = spec.len2 * (0.08 + (k / 31) * 0.84);
-      b.instM(fBone, 'vernierPin', 'accent', xform([px, 0.088, 0]), [0.0032, 0.0085, 0.0032]);
-      b.instM(fBone, 'microFin', 'carbon', xform([px, -0.068, 0], [PI, 0, 0]), [0.009, 0.036, 0.12]);
+    if ((s === 0 && seg.r0 >= 0.15) || (s === 1 && seg.style === 'crank')) {
+      const hz = seg.r0 * 0.54;
+      addHydraulicActuator(b, bone, v3(seg.len * 0.08, -seg.r0 * 1.18, hz), v3(seg.len * 0.74, segY(seg, 0.74) - segR(seg, 0.74) * 1.06, hz * 0.8), seg.r0, hi, pMat, sMat);
+      if (s === 0 && seg.r0 >= 0.24) {
+        addHydraulicActuator(b, bone, v3(-seg.r0 * 0.18, seg.r0 * 1.16, -hz * 0.85), v3(seg.len * 0.56, segY(seg, 0.56) + segR(seg, 0.56) * 1.15, -hz * 0.7), seg.r0 * 0.86, hi, pMat, sMat);
+      }
     }
-    b.add(fBone, 'carbon', cBox(0.22, 0.11, 0.175, 0.014), xform([spec.len2 * 0.24, -0.095, 0]), { base: 0.82 });
-    for (const ly of [0.036, -0.024]) {
-      b.add(fBone, 'steel', cyl(0.01, 0.01, spec.len2 * 0.9, 8), xform([spec.len2 * 0.5, ly, 0.098], [0, 0, HPI]), { base: 0.94 });
-      b.collarLine(fBone, 'conduitB', v3(0.08, ly, 0.098), v3(spec.len2 * 0.92, ly, 0.098), 32, 0.0095, 0.01);
-    }
-  } else b.add(fBone, 'carbon', beam(spec.len2, 0.15, 0.13, 0.02));
-  const fc = new THREE.CatmullRomCurve3([v3(0.04, -0.1, 0.09), v3(spec.len2 * 0.5, -0.29, 0.11), v3(spec.len2, -0.1, 0.07)]);
-  b.add(fBone, 'carbon', new THREE.TubeGeometry(fc, hi ? 20 : 12, 0.017, hi ? 7 : 5), null, { base: 0.74 });
-  if (hi) b.collarCurve(fBone, 'conduitB', fc, 42, 0.015, 0.012);
+    if (seg.style !== 'needle' || s === 0) addCatenaryTendon(b, bone, seg.len, seg.r0, seg.r1, seg.arch, hi, sMat);
+  });
 }
 
 function addLens(b, bone, x, y, z, r, depth, accentMat, blades = 9, teeth = 48) {
@@ -774,31 +969,32 @@ function addLens(b, bone, x, y, z, r, depth, accentMat, blades = 9, teeth = 48) 
 
 function buildArmHead(b, spec, idx) {
   const hi = b.hi, bone = `arm_${idx}_head`, accentMat = spec.role === 'accent' ? 'accent' : 'secondaryGlow', hx = 0.12;
-  if (!hi) b.add(bone, 'brass', cBox(0.18, 0.18, 0.18, 0.025));
+  const lastR = spec.segments[spec.segments.length - 1].r1, ws = Math.max(0.42, Math.min(1.12, lastR / 0.11));
+  if (!hi) b.add(bone, 'brass', cBox(0.16 * ws, 0.16 * ws, 0.16 * ws, 0.02 * ws));
   else {
-    b.add(bone, 'steel', cBox(0.06, 0.24, 0.24, 0.01), xform([-0.04, 0, 0]), { base: 0.92 });
-    b.add(bone, 'carbon', tor(0.088, 0.018, 8, 20), xform([0.075, 0, 0], [0, HPI, 0]), { base: 0.84 });
+    b.add(bone, 'steel', cBox(0.055 * ws, 0.22 * ws, 0.22 * ws, 0.009 * ws), xform([-0.035 * ws, 0, 0]), { base: 0.92 });
+    b.add(bone, 'carbon', tor(0.082 * ws, 0.017 * ws, 8, 20), xform([0.072 * ws, 0, 0], [0, HPI, 0]), { base: 0.84 });
     for (let k = 0; k < 24; k += 1) {
       const ga = (k / 24) * PI * 2;
-      b.instM(bone, 'vernierPin', 'accent', xform([0.075, Math.cos(ga) * 0.104, Math.sin(ga) * 0.104], [-ga, 0, 0]), [0.0026, k % 6 === 0 ? 0.009 : 0.005, 0.0026]);
+      b.instM(bone, 'vernierPin', 'accent', xform([0.072 * ws, Math.cos(ga) * 0.098 * ws, Math.sin(ga) * 0.098 * ws], [-ga, 0, 0]), [0.0024 * ws, (k % 6 === 0 ? 0.0085 : 0.0048) * ws, 0.0024 * ws]);
     }
-    for (const sz of [-0.11, 0.11]) {
-      b.add(bone, 'steel', cBox(0.2, 0.075, 0.036, 0.008), xform([0.04, 0, sz]), { base: 0.92 });
-      b.instM(bone, 'opticRing', 'brass', xform([0.08, 0, sz + Math.sign(sz) * 0.022]), [0.052, 0.052, 0.03]);
-      for (let k = 0; k < 12; k += 1) b.bolt(bone, 'steel', xform([0.08 + Math.cos((k / 12) * PI * 2) * 0.038, Math.sin((k / 12) * PI * 2) * 0.038, sz + Math.sign(sz) * 0.032], [sz > 0 ? HPI : -HPI, 0, 0]), 0.0034, 0.005);
+    for (const sz of [-0.105 * ws, 0.105 * ws]) {
+      b.add(bone, 'steel', cBox(0.18 * ws, 0.072 * ws, 0.034 * ws, 0.007 * ws), xform([0.04 * ws, 0, sz]), { base: 0.92 });
+      b.instM(bone, 'opticRing', 'brass', xform([0.075 * ws, 0, sz + Math.sign(sz) * 0.02 * ws]), [0.048 * ws, 0.048 * ws, 0.028 * ws]);
+      for (let k = 0; k < 10; k += 1) b.bolt(bone, 'steel', xform([0.075 * ws + Math.cos((k / 10) * PI * 2) * 0.035 * ws, Math.sin((k / 10) * PI * 2) * 0.035 * ws, sz + Math.sign(sz) * 0.03 * ws], [sz > 0 ? HPI : -HPI, 0, 0]), Math.max(0.0022, 0.0034 * ws), Math.max(0.0032, 0.005 * ws));
     }
-    for (const [pos, rot] of [[[0.06, 0, 0.175], [HPI, 0, 0]], [[0.06, 0.155, 0], [0, 0, 0]]]) {
+    for (const [pos, rot] of [[[0.055 * ws, 0, 0.16 * ws], [HPI, 0, 0]], [[0.055 * ws, 0.145 * ws, 0], [0, 0, 0]]]) {
       const sm = xform(pos, rot);
-      b.add(bone, 'carbon', cyl(0.044, 0.044, 0.075, 14), sm, { base: 0.84 });
-      for (let k = 0; k < 12; k += 1) {
-        const a = (k / 12) * PI * 2;
-        b.instM(bone, 'microFin', 'carbon', xform([Math.cos(a) * 0.048, 0, Math.sin(a) * 0.048], [0, -a, 0]).premultiply(sm), [0.008, 0.065, 0.016]);
-        b.instM(bone, 'vernierPin', 'accent', xform([Math.cos(a) * 0.032, 0.042, Math.sin(a) * 0.032]).premultiply(sm), [0.0026, 0.007, 0.0026]);
+      b.add(bone, 'carbon', cyl(0.04 * ws, 0.04 * ws, 0.07 * ws, 12), sm, { base: 0.84 });
+      for (let k = 0; k < 10; k += 1) {
+        const a = (k / 10) * PI * 2;
+        b.instM(bone, 'microFin', 'carbon', xform([Math.cos(a) * 0.044 * ws, 0, Math.sin(a) * 0.044 * ws], [0, -a, 0]).premultiply(sm), [0.007 * ws, 0.06 * ws, 0.015 * ws]);
+        b.instM(bone, 'vernierPin', 'accent', xform([Math.cos(a) * 0.03 * ws, 0.038 * ws, Math.sin(a) * 0.03 * ws]).premultiply(sm), [0.0022 * ws, 0.0065 * ws, 0.0022 * ws]);
       }
     }
-    const whip = new THREE.CatmullRomCurve3([v3(-0.04, -0.08, 0.08), v3(0.03, -0.15, 0.14), v3(0.11, -0.07, 0.09)]);
-    b.add(bone, 'carbon', new THREE.TubeGeometry(whip, 14, 0.01, 6), null, { base: 0.72 });
-    b.collarCurve(bone, 'conduitB', whip, 22, 0.009, 0.0085);
+    const whip = new THREE.CatmullRomCurve3([v3(-0.04 * ws, -0.075 * ws, 0.075 * ws), v3(0.03 * ws, -0.14 * ws, 0.13 * ws), v3(0.11, -0.065 * ws, 0.08 * ws)]);
+    b.add(bone, 'carbon', new THREE.TubeGeometry(whip, 14, Math.max(0.006, 0.01 * ws), 6), null, { base: 0.72 });
+    b.collarCurve(bone, 'conduitB', whip, 20, Math.max(0.0055, 0.009 * ws), Math.max(0.0055, 0.0085 * ws));
   }
 
   switch (spec.payload) {
@@ -1102,7 +1298,7 @@ function packTHB2(lod, archetypes) {
   buildPlinth(b);
   buildSpineAndClockwork(b);
   ARM_SPECS.forEach((spec, i) => {
-    buildArmUpperAndFore(b, spec, i);
+    buildArmSegments(b, spec, i);
     buildArmHead(b, spec, i);
   });
   buildCrownAndHalo(b);
@@ -1218,10 +1414,10 @@ function main() {
   console.log(`  totem-hi.bin       : ${kb(statSync(paths[1]).size)} (gz ${kb(hi.stats.gzipBytes)}) | base ${hi.stats.baseTriangles.toLocaleString()} + ${hi.stats.instances.toLocaleString()} inst = ${hi.stats.effectiveTriangles.toLocaleString()} eff tris | ${hi.stats.logicalParts.toLocaleString()} parts | ${hi.stats.drawCalls} draw calls`);
   console.log(`  metal-normal.png   : ${kb(statSync(paths[2]).size)} (2048x2048 RGB 3x3 Sobel)`);
   console.log(`  metal-roughness.png: ${kb(statSync(paths[3]).size)} (2048x2048 Gray)`);
-  if (hi.stats.logicalParts < 5000 || hi.stats.instances < 12000 || hi.stats.effectiveTriangles < 900000 || hi.stats.drawCalls > 100 || hi.stats.bytes > 3600 * 1024) {
+  if (hi.stats.logicalParts < 5000 || hi.stats.instances < 12000 || hi.stats.effectiveTriangles < 1200000 || hi.stats.drawCalls > 98 || hi.stats.bytes > 3600 * 1024) {
     throw new Error(`Validation failed: ${JSON.stringify(hi.stats)}`);
   }
-  console.log('[bake-totem] ALL WAVE 8.9 VALIDATION GATES PASSED.');
+  console.log('[bake-totem] ALL WAVE 8.14 VALIDATION GATES PASSED.');
 }
 
 main();

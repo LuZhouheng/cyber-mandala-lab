@@ -7,7 +7,7 @@ import { loadMetalMaps, loadRigPack } from './bakedRig';
 import { buildGraphicField, type GraphicField } from './graphicField';
 import { OpticalPass, createOutlineMaterial, fisheyeForward, fisheyeInverse } from './post';
 import { WorkTextures, buildScreenWall, type ScreenWall, type SliceMaterial } from './screens';
-import { ARM_LENGTH_RATIO, buildTotem, createRigMaterials, type RigMaterials, type TotemRig } from './totem';
+import { ARM_LENGTH_RATIO, CALIBER_CONTRAST_RATIO, MAX_ARM_SEGMENTS, buildTotem, createRigMaterials, type RigMaterials, type TotemRig } from './totem';
 import { TypePlane } from './typography';
 
 export type ViewId = 'watch' | 'works' | 'about';
@@ -33,6 +33,8 @@ export interface TotemPerfTelemetry {
   hiKb: number | null;
   fps: number;
   armLengthRatio: number;
+  maxArmSegments: number;
+  caliberContrastRatio: number;
   tvHighlightCount: number;
 }
 declare global { interface Window { __TOTEM_PERF__?: TotemPerfTelemetry } }
@@ -76,7 +78,7 @@ export class Stage {
   } | null = null;
   private envRT: Partial<Record<'light' | 'dark', THREE.WebGLRenderTarget>> = {};
   private L: { key: THREE.DirectionalLight; rim: THREE.DirectionalLight; cool: THREE.DirectionalLight; mint: THREE.PointLight; hemi: THREE.HemisphereLight; base: THREE.PointLight; screen: THREE.PointLight };
-  private armStates: { yaw: Spring; elev: Spring; headYaw: Spring; headPitch: Spring; baseElev: number }[];
+  private armStates: { segments: { pitch: Spring; yaw: Spring }[]; headYaw: Spring; headPitch: Spring; massFactor: number; phase: number }[];
   private spineYaw = new Spring(0);
   private crownTilt = new Spring(0);
 
@@ -162,9 +164,9 @@ export class Stage {
 
     this.raycaster.layers.set(1);
     this.pickables = [...this.totem.arms.flatMap((a) => a.pickables), ...this.totem.lotusPickables];
-    this.armStates = this.totem.arms.map((arm) => ({
-      yaw: new Spring(arm.restYaw), elev: new Spring(arm.shoulder.rotation.z),
-      headYaw: new Spring(0), headPitch: new Spring(0), baseElev: arm.shoulder.rotation.z,
+    this.armStates = this.totem.arms.map((arm, i) => ({
+      segments: arm.segments.map((_, k) => ({ pitch: new Spring(arm.restPitch[k]), yaw: new Spring(arm.restYaw[k]) })),
+      headYaw: new Spring(0), headPitch: new Spring(0), massFactor: arm.massFactor, phase: i * 1.15,
     }));
     this.initHeadRest();
 
@@ -183,7 +185,7 @@ export class Stage {
     this.perf = {
       firstFrameMs: r2(tDone - this.st.boot),
       bootBreakdown: { glMs: r2(tGl - this.st.boot), buildMs: r2(tR0 - tGl), render0Ms: r2(tDone - tR0) },
-      hyperSwapMs: null, pmremMs: null, ...this.totem.proxyStats, microPoints: 0, microPointCount: 0, hairlineSegments: 0, hairlineSegmentCount: 0, l0Kb: null, hiKb: null, fps: 60, armLengthRatio: ARM_LENGTH_RATIO, tvHighlightCount: HIGHLIGHT_REEL.length,
+      hyperSwapMs: null, pmremMs: null, ...this.totem.proxyStats, microPoints: 0, microPointCount: 0, hairlineSegments: 0, hairlineSegmentCount: 0, l0Kb: null, hiKb: null, fps: 60, armLengthRatio: ARM_LENGTH_RATIO, maxArmSegments: MAX_ARM_SEGMENTS, caliberContrastRatio: CALIBER_CONTRAST_RATIO, tvHighlightCount: HIGHLIGHT_REEL.length,
     };
     this.publishPerf();
     this.startProgressiveLoad(Math.min(8, renderer.capabilities.getMaxAnisotropy()));
@@ -357,7 +359,13 @@ export class Stage {
     this.ensureFullScene();
     this.st.view = view;
     this.st.reelTimer = 0;
-    if (fromKey) { this.st.frozen = true; this.armStates.forEach((s) => (s.yaw.v = s.headYaw.v = s.headPitch.v = 0)); }
+    if (fromKey) {
+      this.st.frozen = true;
+      this.armStates.forEach((s) => {
+        s.headYaw.v = s.headPitch.v = 0;
+        s.segments.forEach((seg) => (seg.pitch.v = seg.yaw.v = 0));
+      });
+    }
     if (view !== 'watch') this.st.focusArm = null;
     this.goTo(shot);
   }
@@ -434,7 +442,7 @@ export class Stage {
 
   private computeShot(id: ShotId): Shot {
     const p = this.params, a = this.aspect, port = a < 0.9, zm = a < 1.25 ? clamp(1 + (1.25 - a) * 0.62, 1, 1.55) : 1;
-    if (id === 'hero') return { pos: new THREE.Vector3(port ? -0.35 : p.heroCamX, port ? 1.7 : p.heroCamY, port ? 37.5 : p.heroCamZ * zm), target: new THREE.Vector3(port ? -0.35 : 0.28, port ? 2.2 : 2.74, 0), fov: port ? 36 : p.fov };
+    if (id === 'hero') return { pos: new THREE.Vector3(port ? -0.52 : p.heroCamX, port ? 1.7 : p.heroCamY, port ? 40.0 : p.heroCamZ * zm), target: new THREE.Vector3(port ? -0.52 : 0.28, port ? 2.2 : 2.74, 0), fov: port ? 36 : p.fov };
     if (id === 'works') {
       this.ensureFullScene();
       const { center, normal } = this.full!.wall;
@@ -616,7 +624,7 @@ export class Stage {
     this.totem.root.updateMatrixWorld(true);
     const rest = new THREE.Vector3(0, 2, 12);
     this.totem.arms.forEach((arm, i) => {
-      const [hy, hp] = this.headAngles(arm.yawPivot, arm.pitchPivot, rest);
+      const [hy, hp] = this.headAngles(arm.lastSeg, arm.pitchPivot, rest);
       arm.pitchPivot.rotation.y = this.armStates[i].headYaw.x = hy;
       arm.pitchPivot.rotation.z = this.armStates[i].headPitch.x = hp;
     });
@@ -635,29 +643,46 @@ export class Stage {
 
     const nx = clamp(this.aimT.x / 6, -1, 1), ny = clamp((this.aimT.y - 2) / 4, -1, 1);
     const steps = Math.max(1, Math.ceil(dt * 120)), h = dt / steps, z = p.damping;
+    const waveOn = !this.opts.reducedMotion && !this.st.frozen;
     this.totem.root.updateMatrixWorld(true);
     const tgts = this.totem.arms.map((arm, i) => {
-      const loc = arm.shoulder.worldToLocal(this.tmpV2.copy(this.aimT)).sub(arm.yawPivot.position);
-      return {
-        yaw: arm.restYaw + clamp(wrap(Math.atan2(-loc.z, loc.x) - arm.restYaw) * 0.4, -0.42, 0.42),
-        elev: this.armStates[i].baseElev + clamp(Math.atan2(loc.y, Math.hypot(loc.x, loc.z)) * 0.16, -0.14, 0.14),
-        head: this.headAngles(arm.yawPivot, arm.pitchPivot, this.aimT),
-      };
+      const s = this.armStates[i];
+      const mount = arm.segments[0].parent ?? this.totem.spine;
+      const loc = mount.worldToLocal(this.tmpV2.copy(this.aimT)).sub(arm.segments[0].position);
+      const rawYaw = clamp(wrap(Math.atan2(-loc.z, loc.x) - arm.restYaw[0]) * 0.24, -0.26, 0.26);
+      const rawPitch = clamp(Math.atan2(loc.y, Math.hypot(loc.x, loc.z)) * 0.18, -0.18, 0.18);
+      const segs = arm.segments.map((_, k) => {
+        const wave = waveOn ? Math.sin(t * (0.95 / s.massFactor) + s.phase + k * 0.85) * (0.025 + k * 0.012) : 0;
+        if (k === 0) return { pitch: arm.restPitch[0] + rawPitch + wave * 0.55, yaw: arm.restYaw[0] + rawYaw * 0.65, stiff: p.armStiffness / s.massFactor };
+        const counter = k % 2 === 1 ? -0.58 : 0.34;
+        return {
+          pitch: arm.restPitch[k] + rawPitch * counter + wave,
+          yaw: arm.restYaw[k] + rawYaw * (k % 2 === 1 ? 0.55 : -0.28) + wave * 0.45,
+          stiff: (p.armStiffness * (1 + k * 0.22)) / s.massFactor,
+        };
+      });
+      return { segs, head: this.headAngles(arm.lastSeg, arm.pitchPivot, this.aimT) };
     });
     for (let k = 0; k < steps; k += 1) {
       this.spineYaw.step(-nx * 0.16, p.spineStiffness, Math.min(1.2, z + 0.25), h);
       this.crownTilt.step(ny, p.headStiffness, z, h);
       this.armStates.forEach((s, i) => {
-        s.yaw.step(tgts[i].yaw, p.armStiffness, z, h);
-        s.elev.step(tgts[i].elev, p.armStiffness, z, h);
-        s.headYaw.step(tgts[i].head[0], p.headStiffness, z, h);
-        s.headPitch.step(tgts[i].head[1], p.headStiffness, z, h);
+        const tg = tgts[i];
+        s.segments.forEach((segS, j) => {
+          segS.pitch.step(tg.segs[j].pitch, tg.segs[j].stiff, z, h);
+          segS.yaw.step(tg.segs[j].yaw, tg.segs[j].stiff, z, h);
+        });
+        s.headYaw.step(tg.head[0], p.headStiffness, z, h);
+        s.headPitch.step(tg.head[1], p.headStiffness, z, h);
       });
     }
     this.totem.spine.rotation.y = this.spineYaw.x;
     this.totem.arms.forEach((arm, i) => {
       const s = this.armStates[i];
-      arm.yawPivot.rotation.y = s.yaw.x; arm.shoulder.rotation.z = s.elev.x;
+      arm.segments.forEach((grp, j) => {
+        grp.rotation.z = s.segments[j].pitch.x;
+        grp.rotation.y = s.segments[j].yaw.x;
+      });
       arm.pitchPivot.rotation.y = s.headYaw.x; arm.pitchPivot.rotation.z = s.headPitch.x;
     });
     this.totem.crown.rotation.set(-this.crownTilt.x * 0.05, 0, -nx * 0.03);

@@ -43,6 +43,8 @@ export function DebugPanel({ params, paletteId, onSelectPalette, onChange, onClo
     ['Hairlines', perf ? (perf.hairlineSegmentCount ?? perf.hairlineSegments).toLocaleString() : '—'],
     ['First Paint', perf ? `${perf.firstFrameMs.toFixed(1)} ms` : '—'],
     ['Hyper Swap', perf?.hyperSwapMs != null ? `${perf.hyperSwapMs.toFixed(1)} ms` : '…'],
+    ['Segments', perf ? `3–${perf.maxArmSegments} seg` : '—'],
+    ['Caliber×', perf ? `${perf.caliberContrastRatio.toFixed(2)}×` : '—'],
     ['Live FPS', perf ? String(perf.fps) : '—'],
   ];
 
