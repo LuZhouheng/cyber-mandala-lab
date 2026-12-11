@@ -83,7 +83,7 @@ export interface GraphicField {
   counts: { microPoints: number; hairlineSegments: number; drawCalls: number };
   setPalette: (spec: PaletteSpec) => void;
   setPixelRatio: (pr: number) => void;
-  update: (view: ViewId, shot: ShotId, elapsed: number, reduced: boolean, parallax: THREE.Vector2) => void;
+  update: (view: ViewId, shot: ShotId, elapsed: number, reduced: boolean, parallax: THREE.Vector2, portrait?: boolean) => void;
   dispose: () => void;
 }
 
@@ -252,6 +252,28 @@ export function buildGraphicField(initial: PaletteSpec = PALETTE_BY_ID.cobalt, p
     const x = -15.2 + (i / 119) * 31.2;
     const h = i % 10 === 0 ? 0.26 : i % 5 === 0 ? 0.15 : 0.08;
     pushLine(tier2Pts, x, 0.35, -2.4, x, 0.35 - h, -2.4);
+  }
+
+  // Floor architectural concentric radial compass hairlines at y = -2.89 (0 extra draw calls)
+  const floorY = -2.89;
+  const compassRadii = [2.4, 3.8, 5.4];
+  const ringSegs = 72;
+  for (const r of compassRadii) {
+    for (let i = 0; i < ringSegs; i += 1) {
+      const a0 = (i / ringSegs) * Math.PI * 2;
+      const a1 = ((i + 1) / ringSegs) * Math.PI * 2;
+      pushLine(tier1Pts, Math.cos(a0) * r, floorY, Math.sin(a0) * r, Math.cos(a1) * r, floorY, Math.sin(a1) * r);
+    }
+  }
+  for (let deg = 0; deg < 360; deg += 15) {
+    const a = (deg * Math.PI) / 180;
+    const ca = Math.cos(a), sa = Math.sin(a);
+    const maj = deg % 45 === 0;
+    for (const r of compassRadii) {
+      const half = maj ? 0.18 : 0.095;
+      pushLine(tier2Pts, ca * (r - half), floorY, sa * (r - half), ca * (r + half), floorY, sa * (r + half));
+    }
+    if (maj) pushLine(tier1Pts, ca * 2.4, floorY, sa * 2.4, ca * 5.4, floorY, sa * 5.4);
   }
 
   // Tier 3: EXACTLY 4 surgical palette-accent master sighting vectors (zero vertical center bar)
@@ -478,7 +500,7 @@ export function buildGraphicField(initial: PaletteSpec = PALETTE_BY_ID.cobalt, p
     counts: { microPoints: PT_COUNT + VERNIER_COUNT, hairlineSegments, drawCalls: 6 },
     setPalette,
     setPixelRatio: (pr: number) => { ptMat.uniforms.uPixelRatio.value = pr; },
-    update: (view, shot, elapsed, reduced, parallax) => {
+    update: (view, shot, elapsed, reduced, parallax, portrait = false) => {
       const tgtField = view === 'watch' ? (shot === 'hero' ? 1 : 0.78) : view === 'works' ? 0.34 : 0.16;
       const tgtVeil = view === 'watch' ? (shot === 'hero' ? 1 : 0.36) : 0;
       const k = reduced ? 1 : 0.12;
@@ -497,7 +519,7 @@ export function buildGraphicField(initial: PaletteSpec = PALETTE_BY_ID.cobalt, p
       linesGroup.position.set(parallax.x * -0.18, parallax.y * -0.1, 0);
       veilBlade.position.set(-4.68 + parallax.x * 0.22, -2.52 + parallax.y * 0.12, 3.95);
       veilMat.uniforms.uOpacity.value = veilFade;
-      veilBlade.visible = veilFade > 0.01;
+      veilBlade.visible = !portrait && veilFade > 0.01;
     },
     dispose: () => {
       geos.forEach((g) => g.dispose());

@@ -36,6 +36,7 @@ export interface TotemPerfTelemetry {
   maxArmSegments: number;
   caliberContrastRatio: number;
   tvHighlightCount: number;
+  orbitYaw: number;
 }
 declare global { interface Window { __TOTEM_PERF__?: TotemPerfTelemetry } }
 export interface StageCallbacks { onHover: (a: string | null) => void; onAnchorClick: (a: string) => void; onEmptyClick?: () => void; onReelChange?: (index: number) => void }
@@ -81,6 +82,8 @@ export class Stage {
   private armStates: { segments: { pitch: Spring; yaw: Spring }[]; headYaw: Spring; headPitch: Spring; massFactor: number; phase: number }[];
   private spineYaw = new Spring(0);
   private crownTilt = new Spring(0);
+  private orbitYaw = new Spring(0);
+  private orbitPitch = new Spring(0);
 
   private perf: TotemPerfTelemetry;
   private ro: ResizeObserver;
@@ -93,6 +96,8 @@ export class Stage {
     view: 'watch' as ViewId, shot: 'hero' as ShotId, theater: false,
     tween: null as { from: Shot; t: number; dur: number; start: number } | null, settleTimer: 0,
     inside: false, dirty: false, lastMove: -10, frozen: false, downAt: null as { x: number; y: number } | null,
+    dragging: false, dragMoved: false, lastDrag: null as { x: number; y: number } | null,
+    orbitTargetYaw: 0, orbitTargetPitch: 0, orbitReleaseAt: -10,
     hovered: null as string | null, focusArm: null as number | null,
     kNow: DEFAULT_PARAMS.baseK, dimNow: 0, typeOp: 1,
     index: 0, seq: 0, reelTimer: 0,
@@ -185,7 +190,7 @@ export class Stage {
     this.perf = {
       firstFrameMs: r2(tDone - this.st.boot),
       bootBreakdown: { glMs: r2(tGl - this.st.boot), buildMs: r2(tR0 - tGl), render0Ms: r2(tDone - tR0) },
-      hyperSwapMs: null, pmremMs: null, ...this.totem.proxyStats, microPoints: 0, microPointCount: 0, hairlineSegments: 0, hairlineSegmentCount: 0, l0Kb: null, hiKb: null, fps: 60, armLengthRatio: ARM_LENGTH_RATIO, maxArmSegments: MAX_ARM_SEGMENTS, caliberContrastRatio: CALIBER_CONTRAST_RATIO, tvHighlightCount: HIGHLIGHT_REEL.length,
+      hyperSwapMs: null, pmremMs: null, ...this.totem.proxyStats, microPoints: 0, microPointCount: 0, hairlineSegments: 0, hairlineSegmentCount: 0, l0Kb: null, hiKb: null, fps: 60, armLengthRatio: ARM_LENGTH_RATIO, maxArmSegments: MAX_ARM_SEGMENTS, caliberContrastRatio: CALIBER_CONTRAST_RATIO, tvHighlightCount: HIGHLIGHT_REEL.length, orbitYaw: 0,
     };
     this.publishPerf();
     this.startProgressiveLoad(Math.min(8, renderer.capabilities.getMaxAnisotropy()));
@@ -214,6 +219,7 @@ export class Stage {
     const post = new OpticalPass(Math.min(4, this.renderer.capabilities.maxSamples));
     post.setSize(this.st.w, this.st.h, pr);
     this.scene.add(wall.group, backdrop.group, graphicField.group, typePlane.mesh);
+    wall.group.visible = !(this.aspect < 0.9 && this.st.view === 'watch');
     this.full = { wall, backdrop, graphicField, typePlane, post, textures, screenMats: [fm, dm] };
     this.perf.microPoints = this.perf.microPointCount = graphicField.counts.microPoints;
     this.perf.hairlineSegments = this.perf.hairlineSegmentCount = graphicField.counts.hairlineSegments;
@@ -366,7 +372,12 @@ export class Stage {
         s.segments.forEach((seg) => (seg.pitch.v = seg.yaw.v = 0));
       });
     }
-    if (view !== 'watch') this.st.focusArm = null;
+    if (view !== 'watch') {
+      this.st.focusArm = null;
+      this.st.orbitTargetYaw = this.st.orbitTargetPitch = 0;
+      this.st.dragging = false;
+      this.st.lastDrag = null;
+    }
     this.goTo(shot);
   }
 
@@ -409,6 +420,7 @@ export class Stage {
       el.addEventListener('pointermove', this.onPtrMove);
       el.addEventListener('pointerdown', this.onPtrDown);
       el.addEventListener('pointerup', this.onPtrUp);
+      el.addEventListener('pointercancel', this.onPtrCancel);
       el.addEventListener('pointerleave', this.onPtrLeave);
       window.addEventListener('resize', this.onResize);
       window.addEventListener('pagehide', this.onPageHide);
@@ -417,6 +429,7 @@ export class Stage {
       el.removeEventListener('pointermove', this.onPtrMove);
       el.removeEventListener('pointerdown', this.onPtrDown);
       el.removeEventListener('pointerup', this.onPtrUp);
+      el.removeEventListener('pointercancel', this.onPtrCancel);
       el.removeEventListener('pointerleave', this.onPtrLeave);
       window.removeEventListener('resize', this.onResize);
       window.removeEventListener('pagehide', this.onPageHide);
@@ -442,19 +455,35 @@ export class Stage {
 
   private computeShot(id: ShotId): Shot {
     const p = this.params, a = this.aspect, port = a < 0.9, zm = a < 1.25 ? clamp(1 + (1.25 - a) * 0.62, 1, 1.55) : 1;
-    if (id === 'hero') return { pos: new THREE.Vector3(port ? -0.52 : p.heroCamX, port ? 1.7 : p.heroCamY, port ? 40.0 : p.heroCamZ * zm), target: new THREE.Vector3(port ? -0.52 : 0.28, port ? 2.2 : 2.74, 0), fov: port ? 36 : p.fov };
+    if (id === 'hero') {
+      if (port) return { pos: new THREE.Vector3(2.15, 0.72, 22.2), target: new THREE.Vector3(-0.28, 1.94, 0), fov: 39 };
+      return { pos: new THREE.Vector3(p.heroCamX, p.heroCamY, p.heroCamZ * zm), target: new THREE.Vector3(0.28, 2.74, 0), fov: p.fov };
+    }
     if (id === 'works') {
       this.ensureFullScene();
       const { center, normal } = this.full!.wall;
       const up = new THREE.Vector3(0, 1, 0), right = up.clone().cross(normal).normalize();
+      if (port) {
+        return {
+          pos: center.clone().addScaledVector(up, 0.75).addScaledVector(normal, 26.8),
+          target: center.clone().addScaledVector(up, -4.45),
+          fov: 44,
+        };
+      }
       return {
-        pos: center.clone().addScaledVector(right, port ? 0 : p.worksCamX + (this.st.theater ? 1.6 : 0)).addScaledVector(up, p.worksCamY + (port ? 1.2 : 0)).addScaledVector(normal, port ? p.worksCamZ * 2.05 : p.worksCamZ * zm),
-        target: center.clone().addScaledVector(right, port ? 0 : this.st.theater ? 2.7 : -2.2).addScaledVector(up, port ? -1.4 : 0.05),
+        pos: center.clone().addScaledVector(right, p.worksCamX + (this.st.theater ? 1.6 : 0)).addScaledVector(up, p.worksCamY).addScaledVector(normal, p.worksCamZ * zm),
+        target: center.clone().addScaledVector(right, this.st.theater ? 2.7 : -2.2).addScaledVector(up, 0.05),
         fov: p.fov,
       };
     }
-    if (id === 'detail') return { pos: new THREE.Vector3(-1.75, 0.35, 5.6 * zm), target: new THREE.Vector3(0.25, 2.0, 0), fov: 42 };
-    if (id === 'nexus') return { pos: new THREE.Vector3(1.7, 3.85, 4.9 * zm), target: new THREE.Vector3(0, 6.05, 0), fov: 46 };
+    if (id === 'detail') {
+      if (port) return { pos: new THREE.Vector3(-1.15, 0.82, 8.8), target: new THREE.Vector3(-0.15, 1.85, 0), fov: 42 };
+      return { pos: new THREE.Vector3(-1.75, 0.35, 5.6 * zm), target: new THREE.Vector3(0.25, 2.0, 0), fov: 42 };
+    }
+    if (id === 'nexus') {
+      if (port) return { pos: new THREE.Vector3(1.35, 4.15, 7.2), target: new THREE.Vector3(0, 5.75, 0), fov: 46 };
+      return { pos: new THREE.Vector3(1.7, 3.85, 4.9 * zm), target: new THREE.Vector3(0, 6.05, 0), fov: 46 };
+    }
     return { pos: new THREE.Vector3(-1.8, 2.8, 24 * zm), target: new THREE.Vector3(0.4, 2.3, 0), fov: p.fov };
   }
 
@@ -560,31 +589,77 @@ export class Stage {
     }
   }
 
-  private onPtrMove = (e: PointerEvent) => {
+  private updatePtr(e: PointerEvent) {
     const r = this.renderer.domElement.getBoundingClientRect();
-    this.ptr.set((e.clientX - r.left) / r.width, 1 - (e.clientY - r.top) / r.height);
+    this.ptr.set((e.clientX - r.left) / Math.max(1, r.width), 1 - (e.clientY - r.top) / Math.max(1, r.height));
     this.st.inside = this.st.dirty = true;
     this.st.lastMove = this.st.time;
     this.st.frozen = false;
+  }
+  private onPtrMove = (e: PointerEvent) => {
+    this.updatePtr(e);
+    const S = this.st;
+    if (S.dragging && S.lastDrag && S.view === 'watch') {
+      const dx = e.clientX - S.lastDrag.x;
+      const dy = e.clientY - S.lastDrag.y;
+      S.lastDrag = { x: e.clientX, y: e.clientY };
+      if (S.downAt && Math.hypot(e.clientX - S.downAt.x, e.clientY - S.downAt.y) >= 6) S.dragMoved = true;
+      if (S.dragMoved) {
+        const inv = 1 / Math.max(this.aspect < 0.9 ? 220 : 420, S.w);
+        S.orbitTargetYaw = clamp(S.orbitTargetYaw - dx * inv * 2.35, -0.62, 0.62);
+        S.orbitTargetPitch = clamp(S.orbitTargetPitch + dy * inv * 1.15, -0.22, 0.22);
+        S.orbitReleaseAt = S.time;
+      }
+    }
   };
-  private onPtrDown = (e: PointerEvent) => { this.st.downAt = { x: e.clientX, y: e.clientY }; };
+  private onPtrDown = (e: PointerEvent) => {
+    this.updatePtr(e);
+    this.st.downAt = { x: e.clientX, y: e.clientY };
+    this.st.dragMoved = false;
+    if (this.st.view === 'watch') {
+      this.st.dragging = true;
+      this.st.lastDrag = { x: e.clientX, y: e.clientY };
+      try { this.renderer.domElement.setPointerCapture(e.pointerId); } catch { /* ignore */ }
+    }
+  };
   private onPtrUp = (e: PointerEvent) => {
-    if (!this.st.downAt) return;
-    const d = Math.hypot(e.clientX - this.st.downAt.x, e.clientY - this.st.downAt.y);
-    this.st.downAt = null;
-    if (d >= 6) return;
-    this.onPtrMove(e);
+    const S = this.st;
+    const wasDrag = S.dragMoved;
+    if (S.dragging) {
+      S.dragging = false;
+      S.lastDrag = null;
+      S.orbitReleaseAt = S.time;
+      try { this.renderer.domElement.releasePointerCapture(e.pointerId); } catch { /* ignore */ }
+    }
+    if (!S.downAt) return;
+    const d = Math.hypot(e.clientX - S.downAt.x, e.clientY - S.downAt.y);
+    S.downAt = null;
+    S.dragMoved = false;
+    if (wasDrag || d >= 6) return;
+    this.updatePtr(e);
     const a = this.pick();
     if (a) this.cbs.onAnchorClick(a);
     else this.cbs.onEmptyClick?.();
   };
-  private onPtrLeave = () => { this.st.inside = false; this.applyHover(null); };
+  private onPtrCancel = () => {
+    this.st.dragging = false;
+    this.st.lastDrag = null;
+    this.st.downAt = null;
+    this.st.dragMoved = false;
+    this.st.orbitReleaseAt = this.st.time;
+  };
+  private onPtrLeave = () => {
+    if (!this.st.dragging) this.st.inside = false;
+    this.applyHover(null);
+  };
 
   private pick(): string | null {
     const [ux, uy] = fisheyeForward(this.ptr.x, this.ptr.y, this.st.kNow, this.aspect);
     this.raycaster.setFromCamera(this.ndc.set(ux * 2 - 1, uy * 2 - 1), this.camera);
     for (const hit of this.raycaster.intersectObjects(this.pickables, false)) {
-      if (hit.object.userData.anchor) return hit.object.userData.anchor as string;
+      const anchor = hit.object.userData.anchor as string | undefined;
+      if (anchor === 'screen' && this.full && !this.full.wall.group.visible) continue;
+      if (anchor) return anchor;
     }
     return null;
   }
@@ -725,6 +800,36 @@ export class Stage {
       this.camera.fov = shot.fov;
     }
 
+    const isWatch = S.view === 'watch';
+    if (!isWatch) {
+      S.orbitTargetYaw = S.orbitTargetPitch = 0;
+    } else if (!S.dragging && S.time - S.orbitReleaseAt > 2.2) {
+      const decay = 1 - Math.exp(-wall * 2.2);
+      S.orbitTargetYaw = lerp(S.orbitTargetYaw, 0, decay);
+      S.orbitTargetPitch = lerp(S.orbitTargetPitch, 0, decay);
+    }
+    const orbK = this.opts.reducedMotion ? 160 : 38;
+    this.orbitYaw.step(S.orbitTargetYaw, orbK, 0.88, dt);
+    this.orbitPitch.step(S.orbitTargetPitch, orbK, 0.88, dt);
+    this.perf.orbitYaw = r2(this.orbitYaw.x);
+    if (window.__TOTEM_PERF__) window.__TOTEM_PERF__.orbitYaw = this.perf.orbitYaw;
+
+    if (Math.abs(this.orbitYaw.x) > 1e-4 || Math.abs(this.orbitPitch.x) > 1e-4) {
+      const off = this.tmpV.copy(this.camera.position).sub(this.camTarget);
+      const cy = Math.cos(this.orbitYaw.x), sy = Math.sin(this.orbitYaw.x);
+      const rx = off.x * cy + off.z * sy;
+      const rz = -off.x * sy + off.z * cy;
+      const horiz = Math.hypot(rx, rz);
+      const pitch = clamp(Math.atan2(off.y, horiz) + this.orbitPitch.x, -0.52, 0.72);
+      const rad = off.length();
+      const scaleH = horiz > 1e-4 ? (Math.cos(pitch) * rad) / horiz : 1;
+      this.camera.position.set(
+        this.camTarget.x + rx * scaleH,
+        Math.max(-2.2, this.camTarget.y + Math.sin(pitch) * rad),
+        this.camTarget.z + rz * scaleH,
+      );
+    }
+
     const activePtr = S.inside && !S.frozen && !this.opts.reducedMotion;
     this.parallax.x = lerp(this.parallax.x, activePtr ? (this.ptr.x - 0.5) * 2 : 0, 1 - Math.exp(-wall * 3));
     this.parallax.y = lerp(this.parallax.y, activePtr ? (this.ptr.y - 0.5) * 2 : 0, 1 - Math.exp(-wall * 3));
@@ -739,8 +844,10 @@ export class Stage {
 
     if (this.full) {
       const { backdrop, graphicField, post, typePlane, wall: W } = this.full;
+      const isPortrait = this.aspect < 0.9;
+      W.group.visible = !(isPortrait && S.view === 'watch');
       backdrop.group.position.set(this.parallax.x * -0.9, this.parallax.y * -0.4, 0);
-      graphicField.update(S.view, S.shot, t, this.opts.reducedMotion, this.parallax);
+      graphicField.update(S.view, S.shot, t, this.opts.reducedMotion, this.parallax, isPortrait);
       post.material.uniforms.uK.value = S.kNow;
       post.material.uniforms.uTime.value = this.opts.reducedMotion ? 0 : t;
       S.dimNow = lerp(S.dimNow, S.view === 'about' ? 1 : S.theater ? 0.28 : 0, 1 - Math.exp(-wall * (this.opts.reducedMotion ? 60 : 3.2)));

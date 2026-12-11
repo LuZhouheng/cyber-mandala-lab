@@ -16,6 +16,9 @@ const SHOT_KEYS: { key: string; view: ViewId; shot: ShotId }[] = [
   { key: '1', view: 'watch', shot: 'hero' }, { key: '2', view: 'works', shot: 'works' },
   { key: '3', view: 'watch', shot: 'detail' }, { key: '4', view: 'watch', shot: 'nexus' },
 ];
+const MOBILE_SHOTS: { shot: ShotId; label: string }[] = [
+  { shot: 'hero', label: '01 TOTEM' }, { shot: 'detail', label: '02 JOINTS' }, { shot: 'nexus', label: '03 CROWN' },
+];
 const NAV: { id: string; view: ViewId; en: string; zh: string; label: string }[] = [
   { id: 'campus', view: 'watch', en: 'WATCH', zh: '观', label: 'WATCH / 3D 展场' },
   { id: 'archive', view: 'works', en: 'WORKS', zh: '展', label: 'WORKS / 全部作品' },
@@ -378,6 +381,25 @@ export default function App() {
         </div>
       </div>
       <button type="button" className="hud-menu" data-hud-zone="menu" aria-label="菜单" aria-expanded={menu} onClick={() => setMenu((m) => !m)}><span /><span /></button>
+      <div className="hud-mactions" data-hud-zone="mobile-actions" aria-label="快捷控制">
+        <div className="hud-mactions__pals" role="radiogroup" aria-label="配色主题">
+          {PALETTES.map((p) => (
+            <button key={p.id} type="button" role="radio" data-mobile-palette={p.id} aria-checked={p.id === paletteId} aria-label={`${p.nameZh} · ${p.subtitleEn}`} className="hud-mactions__swatch" onClick={() => selectPalette(p.id)}>
+              <span className="palette-seg__dot" aria-hidden="true" style={{ background: `linear-gradient(135deg, ${p.swatchBase} 45%, ${p.accent} 45%)` }} />
+            </button>
+          ))}
+        </div>
+        <span className="hud-mactions__sep" aria-hidden="true" />
+        <button type="button" className="hud-mactions__sound" data-mobile-sound="true" data-playing={sound ? 'true' : 'false'} aria-pressed={sound} aria-label={sound ? '关闭声音' : '开启声音'} onClick={toggleSound}>
+          <span className="bars" aria-hidden="true"><i /><i /><i /><i /></span>
+        </button>
+        <button type="button" className="hud-mactions__menu" aria-label="菜单" aria-expanded={menu} onClick={() => setMenu((m) => !m)}><span /><span /></button>
+      </div>
+      <div className="hud-mcams" data-hud-zone="mobile-cams" data-active={view === 'watch' && !theater ? 'true' : 'false'} role="group" aria-label="快捷机位">
+        {MOBILE_SHOTS.map((m) => (
+          <button key={m.shot} type="button" data-mobile-shot={m.shot} aria-pressed={shot === m.shot} onClick={() => go('watch', m.shot, true)}>{m.label}</button>
+        ))}
+      </div>
       <div className="hud-scrubber" data-hud-zone="scrubber" role="group" aria-label="机位 1–4">
         <span className="ticks" aria-hidden="true"><i /><i /><i /></span>
         {SHOT_KEYS.map((k) => (
