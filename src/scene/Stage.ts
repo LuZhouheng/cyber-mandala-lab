@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { ENTRIES } from '../data';
+import { ENTRIES, HIGHLIGHT_REEL } from '../data';
 import { PALETTE_BY_ID, type PaletteSpec } from '../palettes';
 import { DEFAULT_PARAMS, type StageParams } from '../params';
 import { buildBackdrop, type Backdrop } from './backdrop';
@@ -7,7 +7,7 @@ import { loadMetalMaps, loadRigPack } from './bakedRig';
 import { buildGraphicField, type GraphicField } from './graphicField';
 import { OpticalPass, createOutlineMaterial, fisheyeForward, fisheyeInverse } from './post';
 import { WorkTextures, buildScreenWall, type ScreenWall, type SliceMaterial } from './screens';
-import { buildTotem, createRigMaterials, type RigMaterials, type TotemRig } from './totem';
+import { ARM_LENGTH_RATIO, buildTotem, createRigMaterials, type RigMaterials, type TotemRig } from './totem';
 import { TypePlane } from './typography';
 
 export type ViewId = 'watch' | 'works' | 'about';
@@ -32,10 +32,13 @@ export interface TotemPerfTelemetry {
   l0Kb: number | null;
   hiKb: number | null;
   fps: number;
+  armLengthRatio: number;
+  tvHighlightCount: number;
 }
 declare global { interface Window { __TOTEM_PERF__?: TotemPerfTelemetry } }
-export interface StageCallbacks { onHover: (a: string | null) => void; onAnchorClick: (a: string) => void; onEmptyClick?: () => void }
+export interface StageCallbacks { onHover: (a: string | null) => void; onAnchorClick: (a: string) => void; onEmptyClick?: () => void; onReelChange?: (index: number) => void }
 export interface StageOptions { reducedMotion: boolean; initialIndex: number; initialPalette?: PaletteSpec }
+const TV_REEL_INTERVAL = 8.0;
 
 class Spring {
   v = 0;
@@ -90,7 +93,7 @@ export class Stage {
     inside: false, dirty: false, lastMove: -10, frozen: false, downAt: null as { x: number; y: number } | null,
     hovered: null as string | null, focusArm: null as number | null,
     kNow: DEFAULT_PARAMS.baseK, dimNow: 0, typeOp: 1,
-    index: 0, seq: 0,
+    index: 0, seq: 0, reelTimer: 0,
     trans: null as { t: number; dur: number } | null, wingTrans: null as { t: number; dur: number } | null,
     video: null as HTMLVideoElement | null, videoTex: null as THREE.VideoTexture | null,
   };
@@ -180,7 +183,7 @@ export class Stage {
     this.perf = {
       firstFrameMs: r2(tDone - this.st.boot),
       bootBreakdown: { glMs: r2(tGl - this.st.boot), buildMs: r2(tR0 - tGl), render0Ms: r2(tDone - tR0) },
-      hyperSwapMs: null, pmremMs: null, ...this.totem.proxyStats, microPoints: 0, microPointCount: 0, hairlineSegments: 0, hairlineSegmentCount: 0, l0Kb: null, hiKb: null, fps: 60,
+      hyperSwapMs: null, pmremMs: null, ...this.totem.proxyStats, microPoints: 0, microPointCount: 0, hairlineSegments: 0, hairlineSegmentCount: 0, l0Kb: null, hiKb: null, fps: 60, armLengthRatio: ARM_LENGTH_RATIO, tvHighlightCount: HIGHLIGHT_REEL.length,
     };
     this.publishPerf();
     this.startProgressiveLoad(Math.min(8, renderer.capabilities.getMaxAnisotropy()));
@@ -189,6 +192,7 @@ export class Stage {
   }
 
   private onPageHide = () => this.dispose();
+  private onVisibilityChange = () => { if (document.hidden) this.st.reelTimer = 0; };
   private publishPerf() { window.__TOTEM_PERF__ = { ...this.perf }; }
 
   private ensureFullScene() {
@@ -352,6 +356,7 @@ export class Stage {
   setView(view: ViewId, shot: ShotId, fromKey = false) {
     this.ensureFullScene();
     this.st.view = view;
+    this.st.reelTimer = 0;
     if (fromKey) { this.st.frozen = true; this.armStates.forEach((s) => (s.yaw.v = s.headYaw.v = s.headPitch.v = 0)); }
     if (view !== 'watch') this.st.focusArm = null;
     this.goTo(shot);
@@ -360,6 +365,7 @@ export class Stage {
   setTheater(open: boolean) {
     if (this.st.theater === open) return;
     this.st.theater = open;
+    if (open) this.st.reelTimer = 0;
     this.goTo(this.st.shot);
   }
 
@@ -370,6 +376,7 @@ export class Stage {
 
   setWork(index: number, force = false) {
     this.ensureFullScene();
+    this.st.reelTimer = 0;
     if ((!force && index === this.st.index && !this.st.trans) || !this.full) return;
     const { textures, wall } = this.full;
     this.st.index = index;
@@ -397,6 +404,7 @@ export class Stage {
       el.addEventListener('pointerleave', this.onPtrLeave);
       window.addEventListener('resize', this.onResize);
       window.addEventListener('pagehide', this.onPageHide);
+      document.addEventListener('visibilitychange', this.onVisibilityChange);
     } else {
       el.removeEventListener('pointermove', this.onPtrMove);
       el.removeEventListener('pointerdown', this.onPtrDown);
@@ -404,6 +412,7 @@ export class Stage {
       el.removeEventListener('pointerleave', this.onPtrLeave);
       window.removeEventListener('resize', this.onResize);
       window.removeEventListener('pagehide', this.onPageHide);
+      document.removeEventListener('visibilitychange', this.onVisibilityChange);
     }
   }
 
@@ -425,7 +434,7 @@ export class Stage {
 
   private computeShot(id: ShotId): Shot {
     const p = this.params, a = this.aspect, port = a < 0.9, zm = a < 1.25 ? clamp(1 + (1.25 - a) * 0.62, 1, 1.55) : 1;
-    if (id === 'hero') return { pos: new THREE.Vector3(port ? 0 : p.heroCamX, port ? 1.55 : p.heroCamY, port ? 23.8 : p.heroCamZ * zm), target: new THREE.Vector3(port ? 0 : 0.28, port ? 2.38 : 2.74, 0), fov: p.fov };
+    if (id === 'hero') return { pos: new THREE.Vector3(port ? -0.35 : p.heroCamX, port ? 1.7 : p.heroCamY, port ? 37.5 : p.heroCamZ * zm), target: new THREE.Vector3(port ? -0.35 : 0.28, port ? 2.2 : 2.74, 0), fov: port ? 36 : p.fov };
     if (id === 'works') {
       this.ensureFullScene();
       const { center, normal } = this.full!.wall;
@@ -503,21 +512,29 @@ export class Stage {
     m.uniforms.uSeed.value = Math.floor(Math.random() * 997);
   }
 
+  private attachVideoTex(video: HTMLVideoElement, index: number) {
+    if (this.st.disposed || this.st.video !== video || this.st.index !== index || this.st.trans || !this.full || this.st.videoTex) return;
+    const tex = new THREE.VideoTexture(video);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    this.st.videoTex = tex;
+    const m = this.full.wall.mainMat;
+    m.uniforms.uTexA.value = m.uniforms.uTexB.value = tex;
+    m.uniforms.uAspA.value = m.uniforms.uAspB.value = video.videoWidth / Math.max(1, video.videoHeight) || m.uniforms.uAspB.value;
+    m.uniforms.uProgress.value = 1;
+  }
+
   private startVideo(index: number) {
     this.stopVideo();
     const clip = !this.opts.reducedMotion ? ENTRIES[index]?.media.clip : null;
     if (!clip) return;
     const video = Object.assign(document.createElement('video'), { muted: true, loop: true, playsInline: true, preload: 'auto', src: clip.mp4 });
     this.st.video = video;
-    video.addEventListener('loadeddata', () => {
-      if (this.st.disposed || this.st.video !== video || this.st.index !== index || this.st.trans || !this.full) return;
-      const tex = new THREE.VideoTexture(video);
-      tex.colorSpace = THREE.SRGBColorSpace;
-      this.st.videoTex = tex;
-      const m = this.full.wall.mainMat;
-      m.uniforms.uTexA.value = m.uniforms.uTexB.value = tex;
-      m.uniforms.uAspA.value = m.uniforms.uAspB.value = video.videoWidth / Math.max(1, video.videoHeight) || m.uniforms.uAspB.value;
-    }, { once: true });
+    const onReady = () => this.attachVideoTex(video, index);
+    if (video.readyState >= 2) onReady();
+    else {
+      video.addEventListener('loadeddata', onReady, { once: true });
+      video.addEventListener('canplay', onReady, { once: true });
+    }
     video.play().catch(() => {});
   }
 
@@ -718,6 +735,18 @@ export class Stage {
       const ez = 1 - Math.exp(-wall * 3);
       W.mainMat.uniforms.uGain.value = lerp(W.mainMat.uniforms.uGain.value, S.view === 'works' ? 1.12 : 0.92, ez);
       W.wingLMat.uniforms.uGain.value = lerp(W.wingLMat.uniforms.uGain.value, S.view === 'works' ? 0.5 : 0.82, ez);
+      if (S.view === 'watch' && !S.theater && !this.opts.reducedMotion && !document.hidden && HIGHLIGHT_REEL.length > 1) {
+        S.reelTimer += wall;
+        if (S.reelTimer >= TV_REEL_INTERVAL) {
+          S.reelTimer = 0;
+          const curPos = HIGHLIGHT_REEL.indexOf(S.index);
+          const nextIdx = HIGHLIGHT_REEL[(curPos + 1) % HIGHLIGHT_REEL.length];
+          if (nextIdx !== undefined && nextIdx !== S.index) {
+            this.setWork(nextIdx);
+            this.cbs.onReelChange?.(nextIdx);
+          }
+        }
+      }
     }
 
     if (S.frames === 2 && !S.pmrem) {
@@ -754,6 +783,6 @@ export class Stage {
     el.dataset.visible = 'true';
     el.dataset.arm = String(idx);
     el.dataset.side = sx > 0.78 ? 'left' : 'right';
-    el.dataset.vert = y < 235 ? 'below' : 'above';
+    el.dataset.vert = y < 250 ? 'below' : 'above';
   }
 }

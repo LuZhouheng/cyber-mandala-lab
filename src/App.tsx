@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ShrineAudio } from './audio';
-import { ARMS, ENTRIES, PLATFORMS, TAGLINE, WORK_COUNT, indexOfWork, pad2 } from './data';
+import { PALETTE_BPM, ShrineAudio } from './audio';
+import { ARMS, ENTRIES, HIGHLIGHT_REEL, PLATFORMS, TAGLINE, WORK_COUNT, indexOfWork, pad2 } from './data';
 import { PALETTES, PALETTE_BY_ID, applyPaletteToDocument, nextPaletteId, resolveInitialPalette, savePalettePreference, type PaletteId } from './palettes';
 import { DEFAULT_PARAMS, type StageParams } from './params';
 import { Stage, type ShotId, type ViewId } from './scene/Stage';
@@ -21,7 +21,7 @@ const NAV: { id: string; view: ViewId; en: string; zh: string; label: string }[]
   { id: 'archive', view: 'works', en: 'WORKS', zh: '展', label: 'WORKS / 全部作品' },
   { id: 'self', view: 'about', en: 'ABOUT', zh: '思', label: 'ABOUT / 自述演进' },
 ];
-const INITIAL_INDEX = ENTRIES.filter((e) => e.media.clip).sort((a, b) => b.weight.score - a.weight.score)[0]?.index ?? 0;
+const INITIAL_INDEX = HIGHLIGHT_REEL[0] ?? 0;
 
 export default function App() {
   const stageHost = useRef<HTMLDivElement>(null);
@@ -63,6 +63,8 @@ export default function App() {
     setPaletteId(id);
     applyPaletteToDocument(spec);
     stageRef.current?.setPalette(spec);
+    audioRef.current?.setPalette(id);
+    audioRef.current?.paletteShift(id);
     setParams((prev) => (prev.outlineColor === spec.marker ? prev : { ...prev, outlineColor: spec.marker }));
     try {
       const url = new URL(window.location.href);
@@ -81,18 +83,28 @@ export default function App() {
     if (nextView !== 'watch') setFocusArm(null);
     if (nextView !== 'works') stageRef.current?.setTheater(false);
     stageRef.current?.setView(nextView, nextShot, fromKey);
-    audioRef.current?.setUnderwater(nextView === 'about');
+    audioRef.current?.setViewMode(nextView);
+    audioRef.current?.camWhoosh();
+  }, []);
+
+  const openTheater = useCallback(() => {
+    setTheater(true);
+    stageRef.current?.setTheater(true);
+    audioRef.current?.theaterToggle(true);
   }, []);
 
   const selectWork = useCallback(
-    (i: number, openTheater: boolean) => {
+    (i: number, shouldOpenTheater: boolean) => {
       const next = ((i % WORK_COUNT) + WORK_COUNT) % WORK_COUNT;
+      const wasTheater = stateRef.current.theater;
       setIndex(next);
       stageRef.current?.setWork(next);
+      audioRef.current?.screenSlice();
       if (stateRef.current.view !== 'works') go('works', 'works');
-      if (openTheater) {
+      if (shouldOpenTheater) {
         setTheater(true);
         stageRef.current?.setTheater(true);
+        if (!wasTheater) audioRef.current?.theaterToggle(true);
       }
     },
     [go],
@@ -112,6 +124,7 @@ export default function App() {
   );
   const handleFilter = useCallback(
     (next: StrandFilter) => {
+      audioRef.current?.uiTick();
       setStrandFilter(next);
       if (next !== 'all' && ENTRIES[stateRef.current.index]?.derivedStrand !== next) {
         const first = ENTRIES.find((e) => e.derivedStrand === next);
@@ -123,6 +136,7 @@ export default function App() {
   const closeTheater = useCallback(() => {
     setTheater(false);
     stageRef.current?.setTheater(false);
+    audioRef.current?.theaterToggle(false);
   }, []);
   const jumpTo = useCallback((id: string) => {
     const i = indexOfWork(id);
@@ -148,10 +162,8 @@ export default function App() {
           onAnchorClick: (a) => {
             if (a === 'lotus') go('about', 'about');
             else if (a === 'screen') {
-              if (stateRef.current.view === 'works') {
-                setTheater(true);
-                stageRef.current?.setTheater(true);
-              } else go('works', 'works');
+              if (stateRef.current.view === 'works') openTheater();
+              else go('works', 'works');
             } else if (a.startsWith('arm:')) {
               const arm = ARMS[Number(a.slice(4))];
               if (arm) selectWork(arm.flagship.index, false);
@@ -159,6 +171,11 @@ export default function App() {
           },
           onEmptyClick: () => {
             if (stateRef.current.theater) closeTheater();
+          },
+          onReelChange: (nextIdx) => {
+            if (stateRef.current.view !== 'watch') return;
+            setIndex(nextIdx);
+            audioRef.current?.screenSlice();
           },
         },
         { reducedMotion: reduced, initialIndex: INITIAL_INDEX, initialPalette: initPalRef.current },
@@ -172,13 +189,15 @@ export default function App() {
     stage.setParams({ ...DEFAULT_PARAMS, outlineColor: initPalRef.current.marker });
     stage.setPalette(PALETTE_BY_ID[stateRef.current.paletteId]);
     const audio = new ShrineAudio();
+    audio.setPalette(stateRef.current.paletteId);
+    audio.setViewMode(stateRef.current.view);
     audioRef.current = audio;
     return () => {
       stage.dispose();
       audio.dispose();
       stageRef.current = audioRef.current = null;
     };
-  }, [closeTheater, go, reduced, selectWork]);
+  }, [closeTheater, go, openTheater, reduced, selectWork]);
 
   useEffect(() => { stageRef.current?.setParams(params); }, [params]);
   useEffect(() => { stageRef.current?.setFocusArm(focusArm); }, [focusArm]);
@@ -207,8 +226,7 @@ export default function App() {
         selectWork(ARMS[s.focusArm].flagship.index, false);
       } else if ((e.key === 'Enter' || e.key === ' ') && s.view === 'works' && !s.theater && !s.menu && !s.debug && !['BUTTON', 'A', 'INPUT', 'TEXTAREA', 'VIDEO', 'SELECT'].includes(el?.tagName ?? '')) {
         e.preventDefault();
-        setTheater(true);
-        stageRef.current?.setTheater(true);
+        openTheater();
       } else if (e.key === 'Escape') {
         e.preventDefault();
         if (s.theater) closeTheater();
@@ -219,7 +237,7 @@ export default function App() {
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [closeTheater, go, selectPalette, selectWork, step]);
+  }, [closeTheater, go, openTheater, selectPalette, selectWork, step]);
 
   useEffect(() => {
     const onWheel = (e: WheelEvent) => {
@@ -267,7 +285,7 @@ export default function App() {
     const a = audioRef.current;
     if (!a) return;
     if (sound) a.disable();
-    else { a.enable(); a.setUnderwater(view === 'about'); }
+    else { a.setPalette(paletteId); a.setViewMode(view); a.enable(); }
     setSound(!sound);
   };
 
@@ -313,7 +331,7 @@ export default function App() {
         )}
       </div>
 
-      <WorksPanel active={view === 'works'} index={index} reduced={reduced} theaterOpen={theater} palette={palette} filter={strandFilter} filteredPos={filteredPos} filteredTotal={filteredTotal} onClearFilter={() => handleFilter('all')} onPrev={() => step(-1)} onNext={() => step(1)} onInfos={() => { setTheater(true); stageRef.current?.setTheater(true); }} />
+      <WorksPanel active={view === 'works'} index={index} reduced={reduced} theaterOpen={theater} palette={palette} filter={strandFilter} filteredPos={filteredPos} filteredTotal={filteredTotal} onClearFilter={() => handleFilter('all')} onPrev={() => step(-1)} onNext={() => step(1)} onInfos={openTheater} />
       <WorkRail active={view === 'works'} index={index} open={railOpen} palette={palette} filter={strandFilter} visibleCount={filteredIndices.length} onFilter={handleFilter} onToggle={() => setRailOpen((o) => !o)} onPick={(i) => selectWork(i, true)} />
       <About active={view === 'about'} palette={palette} onJump={jumpTo} />
       {theater && (
@@ -368,9 +386,9 @@ export default function App() {
           </button>
         ))}
       </div>
-      <button type="button" className="hud-sound" data-hud-zone="sound" aria-pressed={sound} aria-label={sound ? '关闭声音' : '开启声音'} onClick={toggleSound}>
+      <button type="button" className="hud-sound" data-hud-zone="sound" data-playing={sound ? 'true' : 'false'} aria-pressed={sound} aria-label={sound ? '关闭声音' : '开启声音'} onClick={toggleSound}>
         <span className="bars" aria-hidden="true"><i /><i /><i /><i /></span>
-        <span className="hud-sound__txt">{sound ? 'SOUND ON · 420Hz' : 'SOUND OFF'}</span>
+        <span className="hud-sound__txt">{sound ? (view === 'about' ? 'BGM ON · 420Hz' : `BGM ON · ${PALETTE_BPM[paletteId]}`) : 'SOUND OFF'}</span>
       </button>
 
       {menu && (

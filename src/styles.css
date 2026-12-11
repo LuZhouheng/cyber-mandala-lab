@@ -242,7 +242,7 @@ a { color: inherit; }
     & i:nth-child(3) { height: 85%; }
     & i:nth-child(4) { height: 45%; }
   }
-  &[aria-pressed='true'] {
+  &[aria-pressed='true'], &[data-playing='true'] {
     background: var(--accent);
     border-color: var(--accent);
     color: var(--on-accent);
@@ -684,4 +684,5 @@ a { color: inherit; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.001s !important; transition-duration: 0.001s !important; }
+  .hud-sound .bars i { animation: none !important; }
 }

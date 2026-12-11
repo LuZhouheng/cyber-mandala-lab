@@ -18,12 +18,12 @@ const CRAFT_LO = 1.2;
 const CRAFT_HI = 3.0;
 
 const ARM_SPECS = [
-  { y: 4.0, yaw: -16, elev: 14, bend: -38, len1: 1.85, len2: 1.3, payload: 'projector', role: 'accent', truss: false },
-  { y: 3.3, yaw: 194, elev: 9, bend: 34, len1: 2.25, len2: 1.45, payload: 'niche', role: 'secondary', truss: true },
-  { y: 2.3, yaw: 12, elev: -5, bend: -44, len1: 2.45, len2: 1.55, payload: 'twin', role: 'accent', truss: true },
-  { y: 0.75, yaw: 162, elev: 5, bend: 40, len1: 1.95, len2: 1.3, payload: 'ring', role: 'secondary', truss: false },
-  { y: 1.6, yaw: -42, elev: -12, bend: -20, len1: 1.45, len2: 1.1, payload: 'reticle', role: 'secondary', truss: false },
-  { y: -0.6, yaw: 214, elev: 24, bend: 30, len1: 2.15, len2: 1.6, payload: 'flood', role: 'accent', truss: true },
+  { y: 4.05, yaw: -14, elev: 15, bend: -32, len1: 2.55, len2: 1.85, payload: 'projector', role: 'accent', truss: false },
+  { y: 3.45, yaw: 192, elev: 12, bend: 30, len1: 1.48, len2: 0.90, payload: 'niche', role: 'secondary', truss: true },
+  { y: 2.35, yaw: 18, elev: -4, bend: -36, len1: 1.08, len2: 0.70, payload: 'twin', role: 'accent', truss: true },
+  { y: 1.05, yaw: 170, elev: 6, bend: 24, len1: 3.05, len2: 2.05, payload: 'ring', role: 'secondary', truss: false },
+  { y: 1.50, yaw: -46, elev: -10, bend: -18, len1: 0.90, len2: 0.64, payload: 'reticle', role: 'secondary', truss: false },
+  { y: -0.65, yaw: 212, elev: 22, bend: 28, len1: 2.05, len2: 1.35, payload: 'flood', role: 'accent', truss: true },
 ];
 
 const BONE_NAMES = [

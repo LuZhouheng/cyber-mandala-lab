@@ -52,6 +52,11 @@ export const ENTRIES: WorkEntry[] = graph.worksSorted.map((work, index) => {
 });
 
 export const WORK_COUNT = ENTRIES.length;
+export const HIGHLIGHT_REEL: number[] = [...ENTRIES]
+  .filter((e) => Boolean(e.media.clip))
+  .sort((a, b) => (b.weight.tier === 'flagship' ? 1 : 0) - (a.weight.tier === 'flagship' ? 1 : 0) || b.weight.score - a.weight.score)
+  .slice(0, 8)
+  .map((e) => e.index);
 const INDEX_BY_ID = new Map(ENTRIES.map((e) => [e.work.id, e.index]));
 export const indexOfWork = (id: string) => INDEX_BY_ID.get(id) ?? -1;
 export const pad2 = (n: number) => String(n).padStart(2, '0');
