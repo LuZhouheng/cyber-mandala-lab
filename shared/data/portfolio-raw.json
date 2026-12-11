@@ -1,0 +1,1986 @@
+{
+  "WORKS": [
+    {
+      "id": "trip",
+      "t": 2014.7,
+      "date": "2014.09",
+      "title": "佛教艺术考察",
+      "short": "考察",
+      "kind": "art",
+      "med": "田野考察",
+      "img": "trip",
+      "meta": [
+        [
+          "Time",
+          "09 – 10 / 2014"
+        ],
+        [
+          "Type",
+          "田野考察"
+        ],
+        [
+          "Route",
+          "近两个月 · 几千公里"
+        ]
+      ],
+      "ins": "从 2014 年 9 月到 10 月中旬，我们进行了一次长期的、远距离的艺术考察。我们深入考察了中国大部分佛教艺术景点。",
+      "sta": "整个旅程花了近两个月的时间，几乎穿越了整个中国大陆，这是一个超过几千公里的旅程。",
+      "see": "因为这次深刻的旅程，佛教艺术的美学开始进入我的生活。出乎意料的是，这样的艺术探索成了我本科期间艺术创作的灵感来源。",
+      "i": [
+        "buddh",
+        "walk"
+      ]
+    },
+    {
+      "id": "kan",
+      "t": 2014.86,
+      "date": "2014.11",
+      "title": "龛",
+      "short": "龛",
+      "kind": "art",
+      "med": "绘画",
+      "img": "kan",
+      "meta": [
+        [
+          "Time",
+          "11 / 2014"
+        ],
+        [
+          "Type",
+          "绘画作品"
+        ],
+        [
+          "展览",
+          "中国美术学院绘画展「仿佛之间」"
+        ]
+      ],
+      "ins": "带着这些想法，我在路上体验了中国佛教艺术的美学，拍了很多照片，大部分是关于佛教相关的雕像、绘画等艺术类型。",
+      "sta": "传统佛画的形式是一种固定的风格。我不能改变图片的结构，但我可以在内容上提出一些新的想法。我画了释迦牟尼和他的两个徒弟。除了使用传统的图案风格，我尝试在里面使用现代的元素，比如 WiFi，乐器，电子产品等。",
+      "see": "在看了很多佛教艺术之后，我发现大部分内容都是关于佛和各种神……最罕见的是对地狱的描述。地狱里最常见的东西就是怪物。我开始用绘画来探索这个主题。",
+      "i": [
+        "buddh",
+        "guji",
+        "monster",
+        "ink"
+      ],
+      "t2": [
+        "paint"
+      ],
+      "s": [
+        "cafa"
+      ]
+    },
+    {
+      "id": "qitu",
+      "t": 2015.37,
+      "date": "2015.05",
+      "title": "歧途",
+      "short": "歧途",
+      "kind": "art",
+      "med": "摄影",
+      "img": "qitu",
+      "meta": [
+        [
+          "Time",
+          "05 / 2015"
+        ],
+        [
+          "Type",
+          "摄影作品 · 二十七幅"
+        ],
+        [
+          "展览",
+          "丽水国际摄影节"
+        ],
+        [
+          "收藏",
+          "中国美术学院"
+        ],
+        [
+          "群展",
+          "Breath（中国美术学院，据 2017 版英文简历）"
+        ]
+      ],
+      "ins": "作品灵感来源于贝克特剧本《呼吸》。",
+      "sta": "拍摄于杭州废弃工厂：杭州氧气制造厂，拍摄了大量历史遗留的标语，口号，与人曾经活动的标记，印记……用饱有人文深情的标记与冰冷的建筑对比，透视社会变迁的呼吸，透视人类发展的呼吸，透视宇宙的呼吸。",
+      "see": "使得我乐于去探索废弃工厂中，那些人的味道，足迹，痕迹。看看自然如何把人为环境侵蚀，融合，交互。正如呼吸。",
+      "i": [
+        "trace",
+        "walk"
+      ],
+      "p": [
+        "beckett"
+      ],
+      "t2": [
+        "longexp"
+      ],
+      "s": [
+        "lishui",
+        "cafa"
+      ],
+      "ext": [
+        {
+          "label": "2017 版英文简历（GitHub）",
+          "url": "https://github.com/LuZhouheng/luzhouheng.github.io/blob/master/cv.md",
+          "note": "《歧途》参加国美群展 Breath，另展于丽水国际摄影节"
+        }
+      ],
+      "web": [
+        "github"
+      ]
+    },
+    {
+      "id": "yanbai",
+      "t": 2015.53,
+      "date": "2015.07",
+      "title": "演白",
+      "short": "演白",
+      "kind": "art",
+      "med": "实验戏剧",
+      "img": "yan",
+      "meta": [
+        [
+          "Time",
+          "07 / 2015"
+        ],
+        [
+          "Type",
+          "实验戏剧"
+        ],
+        [
+          "场地",
+          "中国美术学院实验剧场"
+        ]
+      ],
+      "i": [
+        "live"
+      ],
+      "s": [
+        "cafa"
+      ]
+    },
+    {
+      "id": "jiyi",
+      "t": 2015.97,
+      "date": "2015.12",
+      "title": "迹忆",
+      "short": "迹忆",
+      "kind": "art",
+      "med": "Android 应用",
+      "meta": [
+        [
+          "Time",
+          "12 / 2015（26–27 日）"
+        ],
+        [
+          "Type",
+          "Android 手机应用"
+        ],
+        [
+          "团队",
+          "Alt_Man"
+        ],
+        [
+          "荣誉",
+          "中国文艺黑客松（杭州）二等奖（原站）"
+        ]
+      ],
+      "i": [
+        "code"
+      ],
+      "s": [
+        "hack"
+      ],
+      "ext": [
+        {
+          "label": "凤凰艺术 · 首届中国文艺黑客松报道",
+          "url": "http://art.ifeng.com/2015/1229/2672585.shtml",
+          "note": "写到 Alt_Man 团队以「迹忆」为题；二等奖两组，未写明是哪两组"
+        },
+        {
+          "label": "GitHub · Alt-Man_Website",
+          "url": "https://github.com/LuZhouheng/Alt-Man_Website",
+          "note": "2016-05 自建仓库"
+        }
+      ],
+      "web": [
+        "github"
+      ]
+    },
+    {
+      "id": "qiji",
+      "t": 2015.85,
+      "date": "2015.11",
+      "title": "起即观音",
+      "short": "起即观音",
+      "kind": "art",
+      "med": "动态视听",
+      "img": "qiji",
+      "meta": [
+        [
+          "Time",
+          "11 / 2015"
+        ],
+        [
+          "Type",
+          "Audio-Visual Art"
+        ],
+        [
+          "形式",
+          "双屏投影 · 四声道 · 现场实时渲染与调控"
+        ],
+        [
+          "演出",
+          "中国美术学院「社交故障」"
+        ]
+      ],
+      "ins": "由于绘画艺术的形式限制，年轻一代对这种佛教艺术风格并不怎么感兴趣。尽管如此，我认为如此令人惊叹的艺术值得更多的人去观赏和体验……由此，我想知道我是否可以用这些新媒体来创作佛教艺术品？",
+      "sta": "作品起始出现类游戏操作与起始登陆介面，点线交织成的运动画面……强行渗透的低频唱经声与调变后缓慢低沉富有变化的採样声音交织成强大的音景。",
+      "i": [
+        "buddh",
+        "sound",
+        "live",
+        "code",
+        "guji",
+        "game"
+      ],
+      "t2": [
+        "qc",
+        "max",
+        "ableton"
+      ],
+      "s": [
+        "cafa"
+      ]
+    },
+    {
+      "id": "aval",
+      "t": 2015.95,
+      "date": "2015.12",
+      "title": "Avalokiteśvara@qq.com",
+      "short": "Avalokiteśvara",
+      "kind": "art",
+      "med": "动态视听",
+      "img": "aval",
+      "meta": [
+        [
+          "Time",
+          "12 / 2015"
+        ],
+        [
+          "Type",
+          "Audio-Visual Art"
+        ],
+        [
+          "Visual",
+          "卢周亨"
+        ],
+        [
+          "Audio",
+          "王长存"
+        ],
+        [
+          "演出",
+          "杭州「迷因城市」圣诞夜"
+        ]
+      ],
+      "ins": "在作品《起即观音》演出结束后，现场观众的反馈非常热烈，这也激发了我对这种艺术表达的更深入的探索。同时，我开始接触三维渲染。",
+      "sta": "我增加了一个新的立体人物作为主角。这是一个来自网络空间的想象建造的八臂十一面观音。",
+      "see": "我清楚地记得，当这个偶像出现在屏幕上时，近 3000 名观众在现场大声惊呼。因此，我更加坚定了，相信佛教艺术的新形式可能是正确的道路。",
+      "i": [
+        "buddh",
+        "sound",
+        "live",
+        "three",
+        "guji",
+        "xushi"
+      ],
+      "p": [
+        "wang"
+      ],
+      "s": [
+        "meme"
+      ],
+      "ext": [
+        {
+          "label": "Vimeo · Avalokiteśvara@qq.com_20151224 @ Meme City",
+          "url": "https://vimeo.com/232212667",
+          "note": "演出全程 13 分钟 · 225 次播放"
+        },
+        {
+          "label": "中国美术学院美术馆 ·「迷因城市」首届跨媒体艺术节",
+          "url": "https://caam.caa.edu.cn/info/1044/2464.htm",
+          "note": "活动介绍，页面未列作者"
+        },
+        {
+          "label": "王长存个人主页 · 履历",
+          "url": "https://sequencer.wtf/ayrtbh/",
+          "note": "列有「2015 年 12 月：迷因城市，杭州」"
+        }
+      ],
+      "web": [
+        "vimeo"
+      ]
+    },
+    {
+      "id": "cyber",
+      "t": 2015.99,
+      "date": "2015.12",
+      "title": "Cyber Buddha",
+      "short": "Cyber Buddha",
+      "kind": "art",
+      "med": "AR",
+      "img": "cyber",
+      "meta": [
+        [
+          "Time",
+          "12 / 2015"
+        ],
+        [
+          "Type",
+          "AR 编程"
+        ],
+        [
+          "Concept & 3D",
+          "卢周亨"
+        ],
+        [
+          "Unity AR",
+          "黄颖雯"
+        ],
+        [
+          "活动",
+          "迷因城市：骇进现实媒体艺术节"
+        ]
+      ],
+      "sta": "利用三维建模，在计算机的虚拟空间中生成了网络空间中的八臂十一面观音菩萨，模拟了雕像在三维空间内的手势和动作。并且利用 AR 技术将想象中的众神与杭州的著名景点相结合。",
+      "i": [
+        "buddh",
+        "three",
+        "code",
+        "guji",
+        "xushi"
+      ],
+      "p": [
+        "huang"
+      ],
+      "t2": [
+        "unity"
+      ],
+      "s": [
+        "meme"
+      ],
+      "ext": [
+        {
+          "label": "Vimeo · www.Cyber-Buddha.com_20151224 @ Meme City",
+          "url": "https://vimeo.com/232220051",
+          "note": "AR 记录 3 分 40 秒"
+        }
+      ],
+      "web": [
+        "vimeo"
+      ]
+    },
+    {
+      "id": "land1",
+      "t": 2016.29,
+      "date": "2016.04",
+      "title": "Landscape_No.4qso43l v1",
+      "short": "Landscape v1",
+      "kind": "art",
+      "med": "动态视听",
+      "img": "land1",
+      "meta": [
+        [
+          "Time",
+          "04 / 2016（MEME SONIC 1.1 活动日为 4 月 17 日；Vimeo 标题写 0426）"
+        ],
+        [
+          "Type",
+          "Audio-Visual Art"
+        ],
+        [
+          "Visual & Music",
+          "卢周亨"
+        ],
+        [
+          "Python",
+          "麻文博"
+        ],
+        [
+          "演出",
+          "杭州「迷迷之音」MEME SONIC 1.1 · 三尚当代艺术馆"
+        ]
+      ],
+      "ins": "我看到今年（2016 年）人工智能技术已经开始在艺术方向上有了应用，比如艺术风格转移……如果人工智能能够学习和重新创造图像，它是否能够以同样的方式创造音乐？",
+      "sta": "它从社交媒体演讲开始，最后定位到基于网络的佛经数据库，然后我们使用 Python 进行元数据收集、数据清理和生成……我使用 TTS 处理引擎将文本数据转换为语音。最后，我在机器学习部分使用了神经网络技术。经过上百次的迭代，就可以输出最终的声音作品。",
+      "see": "在探索编程和计算的过程中，我接近了心中的宗教体验。",
+      "i": [
+        "buddh",
+        "ai",
+        "sound",
+        "code",
+        "live",
+        "interact"
+      ],
+      "p": [
+        "ma",
+        "blackesc"
+      ],
+      "t2": [
+        "python",
+        "nn",
+        "tts",
+        "of",
+        "fft"
+      ],
+      "s": [
+        "sanshang"
+      ],
+      "ext": [
+        {
+          "label": "Vimeo · 20160426_Landscape_No.4qso43l @ SanShang Art",
+          "url": "https://vimeo.com/232223438",
+          "note": "演出录像 88 秒"
+        },
+        {
+          "label": "微博 · 4.17 杭城地下空间艺术现场（MEME SONIC 1.1）",
+          "url": "https://weibo.com/p/1001593961255005185697",
+          "note": "需登录；据搜索摘要，演出名单列有卢周亨、王长存"
+        }
+      ],
+      "web": [
+        "vimeo"
+      ]
+    },
+    {
+      "id": "intern",
+      "t": 2016.92,
+      "date": "2016.11",
+      "title": "赢赞 · 互动装置",
+      "short": "赢赞实习",
+      "kind": "biz",
+      "med": "实习",
+      "meta": [
+        [
+          "Time",
+          "11 / 2016 – 01 / 2017"
+        ],
+        [
+          "公司",
+          "上海赢赞数字科技"
+        ],
+        [
+          "职位",
+          "实习助理"
+        ]
+      ],
+      "sta": "协助技术主管完成实验项目的需求分析、开发设计等，完成现场互动装置的搭建任务。4 天内完成 Adidas 互动项目广州场馆与上海场馆的现场搭建与对接。",
+      "i": [
+        "interact",
+        "code"
+      ],
+      "t2": [
+        "kinect",
+        "leap",
+        "opencv"
+      ],
+      "s": [
+        "yingzan"
+      ],
+      "img": "intern"
+    },
+    {
+      "id": "land2",
+      "t": 2017.55,
+      "date": "2017.07",
+      "title": "Landscape_No.4qso43l v2",
+      "short": "Landscape v2",
+      "kind": "art",
+      "med": "交互装置",
+      "img": "land2",
+      "meta": [
+        [
+          "Time",
+          "07 / 2017"
+        ],
+        [
+          "Type",
+          "Interactive Installation"
+        ],
+        [
+          "Visual / Sound / Program",
+          "卢周亨"
+        ],
+        [
+          "OpenCV Tracking",
+          "麻文博"
+        ],
+        [
+          "展览",
+          "中国美术学院毕业展「拓路踏歌行」"
+        ],
+        [
+          "荣誉",
+          "林风眠创作银奖 · 中国美术学院收藏"
+        ]
+      ],
+      "ins": "我发现，因为作品的内容比较严肃，因为缺乏互动而显得单调……我想知道观众是否可以通过位置的移动和姿势的变化来创造属于他们的声音和视觉。",
+      "sta": "我用 Kinect 作为媒介来与用户产生交互。墙上的投影图像是由 TouchDesigner 编写的算法水墨画，墨水的运动与用户的手臂运动相互作用。利用 OpenCV，我们可以在空间中捕捉用户的位置，创建一个与用户的物理位置交互的声场。",
+      "see": "我相信互动是未来艺术创作的根本，因为它与人……联系在一起。",
+      "i": [
+        "buddh",
+        "interact",
+        "ink",
+        "sound",
+        "three",
+        "code"
+      ],
+      "p": [
+        "ma",
+        "blackesc"
+      ],
+      "t2": [
+        "kinect",
+        "td",
+        "opencv",
+        "ambi"
+      ],
+      "s": [
+        "cafa"
+      ],
+      "ext": [
+        {
+          "label": "Vimeo · Landscape_No.43qso4l",
+          "url": "https://vimeo.com/221451826",
+          "note": "装置记录 3 分 37 秒 · 210 次播放"
+        },
+        {
+          "label": "中国美术学院 2017 年毕业创作暨林风眠创作获奖名单（搜狐转载）",
+          "url": "https://www.sohu.com/a/147169677_246060",
+          "note": "名单列有：跨媒体艺术 · 卢周亨 · Landscape_No.43qso4l · 空间交互装置"
+        },
+        {
+          "label": "MANA · Landscape_No.43qso4l",
+          "url": "https://www.manamana.net/video/detail?id=1371",
+          "note": "2017-06-06 由 GongMo Studio 发布"
+        },
+        {
+          "label": "中国美术学院 ·「拓路踏歌行」2017 毕业展",
+          "url": "https://gmqn.caa.edu.cn/info/1028/2208.htm",
+          "note": "展期 5 月 26 日 – 6 月 2 日"
+        }
+      ],
+      "web": [
+        "vimeo",
+        "mana"
+      ],
+      "anim": "animland2"
+    },
+    {
+      "id": "idol",
+      "t": 2018.36,
+      "date": "2018.05",
+      "title": "偶像练习生",
+      "short": "偶像练习生",
+      "kind": "biz",
+      "med": "3D IP 动画",
+      "meta": [
+        [
+          "Time",
+          "05 / 2018"
+        ],
+        [
+          "公司",
+          "一只"
+        ],
+        [
+          "项目",
+          "消消乐 × 偶像练习生 H5"
+        ]
+      ],
+      "sta": "完成消消乐 × 偶像练习生的 IP 角色动画的 H5 动画渲染及合成（3D & AE）。",
+      "i": [
+        "char",
+        "three",
+        "game"
+      ],
+      "t2": [
+        "c4d",
+        "ae"
+      ],
+      "s": [
+        "yiz"
+      ],
+      "img": "idol"
+    },
+    {
+      "id": "mahj",
+      "t": 2018.42,
+      "date": "2018.05",
+      "title": "太空麻将",
+      "short": "太空麻将",
+      "kind": "biz",
+      "med": "三维特效",
+      "img": "space",
+      "meta": [
+        [
+          "Time",
+          "05 / 2018"
+        ],
+        [
+          "公司",
+          "一只"
+        ],
+        [
+          "客户",
+          "腾讯"
+        ],
+        [
+          "荣誉",
+          "腾讯年度创意视频提名"
+        ]
+      ],
+      "sta": "制作腾讯太空麻将宣传 H5 宣传视频的烟雾火特效模拟及材质渲染。",
+      "i": [
+        "three",
+        "game"
+      ],
+      "t2": [
+        "c4d"
+      ],
+      "s": [
+        "yiz"
+      ]
+    },
+    {
+      "id": "lol",
+      "t": 2018.52,
+      "date": "2018.06",
+      "title": "LOL 系列 H5",
+      "short": "LOL",
+      "kind": "biz",
+      "med": "Spine 角色动画",
+      "img": "lol",
+      "meta": [
+        [
+          "Time",
+          "06 / 2018 – 01 / 2019"
+        ],
+        [
+          "公司",
+          "一只"
+        ],
+        [
+          "项目",
+          "宵夜店 · S8 宣传片 · 冰雪节 · 新春皮肤"
+        ]
+      ],
+      "sta": "人物 Spine 交互动画；S8 H5 宣传片的视频剪辑（该 H5 传播量达千万级别）；冰雪节皮肤 H5 全流程 Spine 角色动画；新春皮肤 H5 全流程 Spine 动画并配合程序实现滑屏互动，为公司首个全机型适配滑屏互动 H5。",
+      "i": [
+        "char",
+        "game",
+        "interact"
+      ],
+      "t2": [
+        "spine",
+        "ae"
+      ],
+      "s": [
+        "yiz"
+      ]
+    },
+    {
+      "id": "mt4",
+      "t": 2018.7,
+      "date": "2018.09",
+      "title": "我叫MT4 开荒",
+      "short": "我叫MT4",
+      "kind": "biz",
+      "med": "Spine 角色动画",
+      "meta": [
+        [
+          "Time",
+          "09 / 2018"
+        ],
+        [
+          "公司",
+          "一只"
+        ],
+        [
+          "荣誉",
+          "站酷首页推荐"
+        ]
+      ],
+      "sta": "在三星期内制作完成《我叫 MT4》开荒互动 H5 的原画角色 Spine 动画制作（35 个角色动画），传播量超百万。",
+      "i": [
+        "char",
+        "game"
+      ],
+      "t2": [
+        "spine"
+      ],
+      "s": [
+        "yiz"
+      ],
+      "ext": [
+        {
+          "label": "Behance · Mobile Game Addiction gif Animation",
+          "url": "https://www.behance.net/gallery/72171193/Mobile-Game-Addiction-gif-Animation"
+        },
+        {
+          "label": "Dribbble · Mobile Game Addiction gif Animation",
+          "url": "https://dribbble.com/shots/5522175-Mobile-Game-Addiction-gif-Animation"
+        }
+      ],
+      "web": [
+        "behance",
+        "dribbble"
+      ],
+      "anim": "animmt4"
+    },
+    {
+      "id": "qqjoy",
+      "t": 2018.79,
+      "date": "2018.10",
+      "title": "QQJoy 动漫展",
+      "short": "QQJoy",
+      "kind": "biz",
+      "med": "Spine 角色动画",
+      "img": "qqjoy",
+      "meta": [
+        [
+          "Time",
+          "10 / 2018"
+        ],
+        [
+          "公司",
+          "一只"
+        ]
+      ],
+      "sta": "制作 QQJoy 2018 动漫展动态宣传短视频的全流程角色 Spine 动画及 AE 动画。",
+      "i": [
+        "char"
+      ],
+      "t2": [
+        "spine",
+        "ae"
+      ],
+      "s": [
+        "yiz"
+      ],
+      "ext": [
+        {
+          "label": "Vimeo · QQJOY_Kanban_Musume_Animation",
+          "url": "https://vimeo.com/304530925",
+          "note": "25 秒"
+        },
+        {
+          "label": "Vimeo · QQJOY 角色分层动态预演",
+          "url": "https://vimeo.com/304358001"
+        },
+        {
+          "label": "Behance · Boodo Kanban Musume Animation",
+          "url": "https://www.behance.net/gallery/73338223/Boodo-Kanban-Museme-Animation"
+        }
+      ],
+      "web": [
+        "vimeo",
+        "behance"
+      ]
+    },
+    {
+      "id": "kda",
+      "t": 2018.95,
+      "date": "2018.12",
+      "title": "K/DA 同人动画",
+      "short": "K/DA",
+      "kind": "art",
+      "med": "Live2D",
+      "meta": [
+        [
+          "Time",
+          "12 / 2018"
+        ],
+        [
+          "Type",
+          "Fan Art Animation"
+        ]
+      ],
+      "sta": "学习并使用 Live2D 制作了 K/DA 的原画饭制动画。",
+      "i": [
+        "char",
+        "game"
+      ],
+      "t2": [
+        "live2d"
+      ],
+      "ext": [
+        {
+          "label": "Vimeo · K/DA_Akali_Fanart_Animation",
+          "url": "https://vimeo.com/305902334",
+          "note": "148 次播放"
+        },
+        {
+          "label": "Vimeo · Akali_Fanart_Animation_Making_Of",
+          "url": "https://vimeo.com/305900103",
+          "note": "制作过程 60 秒"
+        },
+        {
+          "label": "Behance · K/DA AKALI FANART ANIMATION",
+          "url": "https://www.behance.net/gallery/73656155/KDA-AKALI-FANART-ANIMATION",
+          "note": "2018-12-12 · 376 次浏览（存档）"
+        }
+      ],
+      "web": [
+        "vimeo",
+        "behance"
+      ],
+      "img": "kda"
+    },
+    {
+      "id": "xsense",
+      "t": 2019.45,
+      "date": "2019.04",
+      "title": "Amazon 360° VR 广告",
+      "short": "Amazon VR",
+      "kind": "biz",
+      "med": "三维",
+      "img": "xsense",
+      "meta": [
+        [
+          "Time",
+          "04 – 10 / 2019"
+        ],
+        [
+          "公司",
+          "深圳桥溪控股"
+        ],
+        [
+          "品牌",
+          "X-Sense · X-Waves · Novete"
+        ]
+      ],
+      "sta": "完成公司的第一套 Amazon 360 度 VR 在线广告，开发生产流程，使产品销售额相较去年增长了 15%。",
+      "i": [
+        "three",
+        "xushi"
+      ],
+      "t2": [
+        "c4d"
+      ],
+      "s": [
+        "qiaoxi"
+      ]
+    },
+    {
+      "id": "c4d",
+      "t": 2020.97,
+      "date": "2020.12",
+      "title": "C4D 毕业动画",
+      "short": "C4D 毕业动画",
+      "kind": "art",
+      "med": "三维动画",
+      "img": "c4d",
+      "meta": [
+        [
+          "Time",
+          "2020 年底 – 01 / 2021"
+        ],
+        [
+          "机构",
+          "上海映速 IHDT 第 38 期"
+        ],
+        [
+          "认证",
+          "Maxon C4D R20 · ITCS 角色装配与角色动画（2022）"
+        ]
+      ],
+      "sta": "毕业动画作品获得 IHDT 官方 B 站及微信视频号推送。2022 年初参加 ITCS C4D 行业技术认证标准测试，并获得角色装配与角色动画系列专项认证。",
+      "i": [
+        "three",
+        "char"
+      ],
+      "t2": [
+        "c4d"
+      ],
+      "s": [
+        "ihdt"
+      ],
+      "ext": [
+        {
+          "label": "B站 · 《心灵奇旅》C4D R23 角色绑定展示 主角Joe",
+          "url": "https://www.bilibili.com/video/BV1XD4y1Q7rw",
+          "note": "2020-11-13 · 2,126 次播放"
+        }
+      ],
+      "web": [
+        "bili"
+      ]
+    },
+    {
+      "id": "pink",
+      "t": 2021.38,
+      "date": "2021",
+      "title": "Pink Bear 皮可熊",
+      "short": "Pink Bear",
+      "kind": "biz",
+      "med": "品牌 IP · 三维",
+      "img": "pink",
+      "meta": [
+        [
+          "Time",
+          "04 – 12 / 2021"
+        ],
+        [
+          "公司",
+          "汇智为美（完美日记集团）"
+        ]
+      ],
+      "sta": "与视觉部共创开发了新品牌 Pink Bear 的品牌 IP 形象及三维角色模型规范，并持续输出动画 TVC 及平面渲染图。",
+      "see": "在品牌创始 3 个月时全渠道实现累计 3000 万销售额，在 618 时实现破亿销售额。",
+      "i": [
+        "char",
+        "three"
+      ],
+      "t2": [
+        "c4d"
+      ],
+      "s": [
+        "pd"
+      ]
+    },
+    {
+      "id": "pdtvc",
+      "t": 2021.62,
+      "date": "2021",
+      "title": "完美日记 · Galenic",
+      "short": "完美日记",
+      "kind": "biz",
+      "med": "三维 TVC",
+      "img": "pdtvc",
+      "meta": [
+        [
+          "Time",
+          "2021"
+        ],
+        [
+          "公司",
+          "汇智为美（完美日记集团）"
+        ]
+      ],
+      "sta": "先后为完美日记品牌完成小细跟七夕礼盒、王者联名款眼影三维动画 TVC 及电商视觉输出；为集团收购的法国高端护肤品牌 Galenic 制作微信视频号三维 ASMR 视频。",
+      "i": [
+        "three"
+      ],
+      "t2": [
+        "c4d"
+      ],
+      "s": [
+        "pd"
+      ]
+    },
+    {
+      "id": "gh2016",
+      "t": 2016.62,
+      "date": "2016",
+      "title": "GitHub · 代码与机器学习自学",
+      "short": "GitHub 自学",
+      "kind": "art",
+      "med": "自学 · 代码",
+      "meta": [
+        [
+          "Time",
+          "2016"
+        ],
+        [
+          "平台",
+          "GitHub · LuZhouheng"
+        ],
+        [
+          "自建仓库",
+          "VirtualAvatarGenerator · DailyP5Pratice · PythonScrapingLearning · ofBook_CN"
+        ]
+      ],
+      "sta": "2016 年在 GitHub 上集中收藏（fork）了神经风格迁移、Deep Dream、深度可视化、CADL（深度学习的创意应用）、ml4a 等机器学习项目，以及 openFrameworks、Cinder、墨水模拟 ofxInkSim、Kinect 交互系统 crea；同时自建了虚拟形象生成、Processing 每日练习、Python 网络数据采集等仓库。",
+      "i": [
+        "ai",
+        "code"
+      ],
+      "web": [
+        "github"
+      ],
+      "ext": [
+        {
+          "label": "GitHub · LuZhouheng",
+          "url": "https://github.com/LuZhouheng",
+          "note": "40 个公开仓库"
+        },
+        {
+          "label": "PythonScrapingLearning",
+          "url": "https://github.com/LuZhouheng/PythonScrapingLearning",
+          "note": "Python 网络数据采集示例 · 3 星"
+        },
+        {
+          "label": "VirtualAvatarGenerator",
+          "url": "https://github.com/LuZhouheng/VirtualAvatarGenerator",
+          "note": "Processing"
+        }
+      ]
+    },
+    {
+      "id": "mj2023",
+      "t": 2023.31,
+      "date": "2023.04",
+      "title": "用 Midjourney 帮助动画考研备考",
+      "short": "Midjourney",
+      "kind": "art",
+      "med": "视频 · AI 出图",
+      "img": "mj",
+      "meta": [
+        [
+          "Time",
+          "04 / 2023"
+        ],
+        [
+          "平台",
+          "B站 · Heng3D"
+        ],
+        [
+          "时长",
+          "52 秒"
+        ],
+        [
+          "播放",
+          "496"
+        ]
+      ],
+      "sta": "B站视频《如何利用Midjourney帮助动画考研备考，连续性出图技巧》。",
+      "i": [
+        "ai"
+      ],
+      "t2": [
+        "midjourney"
+      ],
+      "web": [
+        "bili"
+      ],
+      "ext": [
+        {
+          "label": "B站 · 如何利用Midjourney帮助动画考研备考，连续性出图技巧",
+          "url": "https://www.bilibili.com/video/BV1oP411m7uU",
+          "note": "2023-04-23"
+        }
+      ]
+    },
+    {
+      "id": "yuzhou2023",
+      "t": 2023.41,
+      "date": "2023.05",
+      "title": "如果用宇宙探索编辑部打开我的生活",
+      "short": "宇宙探索编辑部",
+      "kind": "art",
+      "med": "短视频",
+      "meta": [
+        [
+          "Time",
+          "05 / 2023"
+        ],
+        [
+          "平台",
+          "B站 · Heng3D"
+        ],
+        [
+          "时长",
+          "47 秒"
+        ],
+        [
+          "播放",
+          "112"
+        ]
+      ],
+      "sta": "B站短视频：如果用宇宙探索编辑部打开我的生活。",
+      "i": [],
+      "web": [
+        "bili"
+      ],
+      "ext": [
+        {
+          "label": "B站 · 如果用宇宙探索编辑部打开我的生活",
+          "url": "https://www.bilibili.com/video/BV1Nu411x7cJ",
+          "note": "2023-05-30"
+        }
+      ]
+    },
+    {
+      "id": "spider2023",
+      "t": 2023.47,
+      "date": "2023.06",
+      "title": "不透明水彩临摹 · 蜘蛛侠：纵横宇宙",
+      "short": "水彩临摹",
+      "kind": "art",
+      "med": "手绘",
+      "img": "spider",
+      "meta": [
+        [
+          "Time",
+          "06 / 2023"
+        ],
+        [
+          "平台",
+          "B站 · Heng3D"
+        ],
+        [
+          "画材",
+          "nicker 不透明水彩 · 霹雳马彩铅 · 法卡勒马克笔"
+        ]
+      ],
+      "sta": "临摹蜘蛛侠纵横宇宙设定图，画材是 nicker，霹雳马彩铅，法卡勒马克笔等。",
+      "i": [
+        "char"
+      ],
+      "t2": [
+        "gouache"
+      ],
+      "web": [
+        "bili"
+      ],
+      "ext": [
+        {
+          "label": "B站 · 不透明水彩临摹-蜘蛛侠纵横宇宙",
+          "url": "https://www.bilibili.com/video/BV1BM4y1E7Pd",
+          "note": "2023-06-22 · 130 次播放"
+        }
+      ]
+    },
+    {
+      "id": "dsh",
+      "t": 2026.62,
+      "date": "2026.08",
+      "title": "dsh-gen3d",
+      "short": "dsh-gen3d",
+      "kind": "art",
+      "med": "AI 插件 · TypeScript",
+      "meta": [
+        [
+          "Time",
+          "08 / 2026"
+        ],
+        [
+          "Type",
+          "DeepSeek Harness 插件 · npm 0.1.0 – 0.3.0"
+        ],
+        [
+          "接口",
+          "Meshy · 腾讯混元 3D · Tripo3D · Rodin"
+        ]
+      ],
+      "sta": "DeepSeek Harness（DSH）的 3D 角色生成插件：把一句需求 / 一张参考图变成带贴图、游戏可用的 3D 角色资产。直连 Meshy / 腾讯混元 3D / Tripo3D / Rodin（Hyper3D）四家官方 API。",
+      "i": [
+        "ai",
+        "three",
+        "char",
+        "game",
+        "code"
+      ],
+      "t2": [
+        "meshy",
+        "hunyuan",
+        "tripo",
+        "rodin",
+        "ts"
+      ],
+      "web": [
+        "github",
+        "npm"
+      ],
+      "ext": [
+        {
+          "label": "GitHub · LuZhouheng/dsh-gen3d",
+          "url": "https://github.com/LuZhouheng/dsh-gen3d",
+          "note": "2026-08-14 创建"
+        },
+        {
+          "label": "npm · dsh-gen3d",
+          "url": "https://www.npmjs.com/package/dsh-gen3d",
+          "note": "0.1.0 → 0.3.0（2026-08-14 至 08-25）"
+        }
+      ]
+    },
+    {
+      "id": "blog2016",
+      "t": 2016.18,
+      "date": "2016.03",
+      "title": "周亨仓库（博客）",
+      "short": "周亨仓库",
+      "kind": "art",
+      "med": "博客 · 随笔",
+      "meta": [
+        [
+          "Time",
+          "2016"
+        ],
+        [
+          "站点",
+          "blog.zhouheng.asia（GitHub Pages）"
+        ],
+        [
+          "自述",
+          "Student of Open Media Lab | Media Art | Sound Art | Coder"
+        ]
+      ],
+      "ins": "2016 年 3 月的博文《Digital Native 与 Virtual Avatar》，题为「关于线上的意识与线下自我」：用网购截图拼贴虚拟形象，计划用 Neural Transfer 风格迁移或 Processing / openFrameworks 程序生成肖像，并开源。",
+      "sta": "同年还写了深度学习框架 Chainer 配置 CUDA 的排错指南（2016-04）、手绘自画像（2016-06）、杭州文博会 VR 项目方案（2016-09）、openFrameworks 编程习作整理（2016-11）。",
+      "i": [
+        "ai",
+        "code",
+        "xushi"
+      ],
+      "web": [
+        "github"
+      ],
+      "ext": [
+        {
+          "label": "博文 · Digital Native 与 Virtual Avatar",
+          "url": "https://github.com/LuZhouheng/luzhouheng.github.io/blob/5f8137249389cf4d0bf27e61b0ff5818e43cf138/_posts/2016-03-21-Digital-Native-and-Virtual-Avatar.markdown",
+          "note": "2016-03-21"
+        },
+        {
+          "label": "博文 · Chainer with CUDA",
+          "url": "https://github.com/LuZhouheng/luzhouheng.github.io/blob/5f8137249389cf4d0bf27e61b0ff5818e43cf138/_posts/2016-04-30-Chainer-with-CUDA.markdown",
+          "note": "2016-04-30"
+        },
+        {
+          "label": "杭州文博会 VR 项目方案",
+          "url": "https://github.com/LuZhouheng/luzhouheng.github.io/blob/5f8137249389cf4d0bf27e61b0ff5818e43cf138/HangzhouVR/index.html",
+          "note": "2016-09"
+        },
+        {
+          "label": "博文 · 编程习作整理",
+          "url": "https://github.com/LuZhouheng/luzhouheng.github.io/blob/5f8137249389cf4d0bf27e61b0ff5818e43cf138/_posts/2016-11-01-Collection-of-Programming-Works.markdown",
+          "note": "2016-11"
+        }
+      ]
+    },
+    {
+      "id": "loopy2017",
+      "t": 2017.49,
+      "date": "2017.06",
+      "title": "BlackESC · AV Live @ LOOPY",
+      "short": "LOOPY 视听现场",
+      "kind": "art",
+      "med": "视听现场",
+      "meta": [
+        [
+          "Time",
+          "06 / 2017（29 日）"
+        ],
+        [
+          "演出",
+          "杭州 LOOPY 视听现场之夜「Axxxx Vxxxxx Live: 畫質.AVi」"
+        ],
+        [
+          "组合",
+          "BlackESC（卢周亨 + 麻文博）"
+        ]
+      ],
+      "sta": "2017 年 6 月 29 日，杭州 LOOPY 视听现场之夜，BlackESC 作为 AV Live 组合演出；同场多为国美开放媒体毕业生。",
+      "i": [
+        "live",
+        "sound",
+        "code"
+      ],
+      "p": [
+        "ma",
+        "blackesc"
+      ],
+      "ext": [
+        {
+          "label": "搜狐 · 演出预告",
+          "url": "https://www.sohu.com/a/151841919_809872",
+          "note": "2017-06"
+        }
+      ]
+    },
+    {
+      "id": "pin2022",
+      "t": 2022.5,
+      "date": "2022",
+      "title": "考研角色创作参考画板",
+      "short": "考研画板",
+      "kind": "art",
+      "med": "Pinterest 画板",
+      "meta": [
+        [
+          "Time",
+          "2022"
+        ],
+        [
+          "平台",
+          "Pinterest"
+        ],
+        [
+          "画板",
+          "考研角色创作 · 分镜气氛图 · 角色马克笔色彩"
+        ]
+      ],
+      "sta": "2022 年建立的一组参考画板：考研角色创作、分镜气氛图、角色马克笔色彩。",
+      "i": [
+        "char"
+      ],
+      "web": [
+        "pinterest"
+      ]
+    },
+    {
+      "id": "ieg",
+      "t": 2024.9,
+      "date": "2024–2025",
+      "title": "IEG 实习 · AI 创作",
+      "short": "IEG 实习 · AI",
+      "kind": "biz",
+      "med": "实习 · AI",
+      "meta": [
+        [
+          "Time",
+          "2024–2025"
+        ],
+        [
+          "公司",
+          "腾讯 IEG（互动娱乐事业群）"
+        ],
+        [
+          "来源",
+          "本人确认"
+        ]
+      ],
+      "sta": "在 IEG 实习期间做了很多 AI 相关的作品。原站 AIGC 页 2024、2025 两年的空位，对应的就是这段经历。",
+      "todo": "待补：具体作品（名称、时间、你负责什么、用了哪些 AI 工具），以及哪些可以公开。",
+      "i": [
+        "ai"
+      ],
+      "s": [
+        "ieg"
+      ]
+    },
+    {
+      "id": "nft2021",
+      "t": 2021.78,
+      "date": "2021.10",
+      "title": "入驻 Foundation · NFT 创作者",
+      "short": "NFT · Foundation",
+      "kind": "art",
+      "med": "NFT",
+      "meta": [
+        [
+          "Time",
+          "10 / 2021（12–13 日的推文）"
+        ],
+        [
+          "平台",
+          "Foundation · Rarible"
+        ],
+        [
+          "现状",
+          "Foundation 已下线；Rarible 上没有找到主页"
+        ]
+      ],
+      "sta": "2021 年 10 月在 X 上发推：申请加入 NFT 平台 Foundation 成为创作者，宣布入驻（「I’m on @withFND」），并在 Rarible 验证了推特账号。",
+      "todo": "如果当时铸造过作品，告诉我名称和图，再补进来。",
+      "i": [
+        "xushi"
+      ],
+      "web": [
+        "x"
+      ],
+      "ext": [
+        {
+          "label": "X · @luzhouheng",
+          "url": "https://x.com/luzhouheng",
+          "note": "2021-10-12 至 13 日的推文"
+        }
+      ]
+    }
+  ],
+  "INTERESTS": [
+    {
+      "id": "buddh",
+      "label": "佛教艺术",
+      "q": "因为这次深刻的旅程，佛教艺术的美学开始进入我的生活。",
+      "src": "佛教艺术考察，2014"
+    },
+    {
+      "id": "three",
+      "label": "三维",
+      "q": "尽管数字建模与真实雕塑有很大的不同，我还是更多地了解了中国古代造佛艺术家的心境和意味。",
+      "src": "Avalokiteśvara@qq.com，2015"
+    },
+    {
+      "id": "char",
+      "label": "角色",
+      "q": "获得角色装配与角色动画系列专项认证。",
+      "src": "C4D 毕业动画，2022"
+    },
+    {
+      "id": "game",
+      "label": "游戏",
+      "q": "作品起始出现类游戏操作与起始登陆介面。",
+      "src": "起即观音，2015"
+    },
+    {
+      "id": "code",
+      "label": "代码",
+      "q": "在探索编程和计算的过程中，我接近了心中的宗教体验。",
+      "src": "Landscape v1，2016"
+    },
+    {
+      "id": "sound",
+      "label": "声音",
+      "q": "强行渗透的低频唱经声与调变后缓慢低沉富有变化的採样声音交织成强大的音景。",
+      "src": "起即观音，2015"
+    },
+    {
+      "id": "live",
+      "label": "现场",
+      "q": "当这个偶像出现在屏幕上时，近 3000 名观众在现场大声惊呼。",
+      "src": "Avalokiteśvara@qq.com，2015"
+    },
+    {
+      "id": "interact",
+      "label": "互动",
+      "q": "我相信互动是未来艺术创作的根本。",
+      "src": "Landscape v2，2017"
+    },
+    {
+      "id": "guji",
+      "label": "古与今",
+      "q": "我不能改变图片的结构，但我可以在内容上提出一些新的想法。",
+      "src": "龛，2014"
+    },
+    {
+      "id": "xushi",
+      "label": "虚实",
+      "q": "这是一个来自网络空间的想象建造的八臂十一面观音。",
+      "src": "Avalokiteśvara@qq.com，2015"
+    },
+    {
+      "id": "ai",
+      "label": "AI 与数据",
+      "q": "如果人工智能能够学习和重新创造图像，它是否能够以同样的方式创造音乐？",
+      "src": "Landscape v1，2016"
+    },
+    {
+      "id": "ink",
+      "label": "笔墨",
+      "q": "墙上的投影图像是由 TouchDesigner 编写的算法水墨画。",
+      "src": "Landscape v2，2017"
+    },
+    {
+      "id": "walk",
+      "label": "行走",
+      "q": "整个旅程花了近两个月的时间，几乎穿越了整个中国大陆。",
+      "src": "佛教艺术考察，2014"
+    },
+    {
+      "id": "monster",
+      "label": "怪物",
+      "q": "地狱里最常见的东西就是怪物。我开始用绘画来探索这个主题。",
+      "src": "龛，2014",
+      "img": "monster"
+    },
+    {
+      "id": "trace",
+      "label": "痕迹",
+      "q": "看看自然如何把人为环境侵蚀，融合，交互。正如呼吸。",
+      "src": "歧途，2015"
+    }
+  ],
+  "PEOPLE": [
+    {
+      "id": "wang",
+      "label": "王长存",
+      "role": "声音艺术家",
+      "ext": [
+        {
+          "label": "王长存个人主页 · 履历",
+          "url": "https://sequencer.wtf/ayrtbh/",
+          "note": "列有 2015 年 12 月迷因城市、2016 年 4 月 Meme Sonic 1.1"
+        }
+      ]
+    },
+    {
+      "id": "ma",
+      "label": "麻文博",
+      "role": "Python / OpenCV"
+    },
+    {
+      "id": "huang",
+      "label": "黄颖雯",
+      "role": "Unity AR"
+    },
+    {
+      "id": "beckett",
+      "label": "贝克特",
+      "role": "剧本《呼吸》"
+    },
+    {
+      "id": "blackesc",
+      "label": "BlackESC",
+      "role": "与麻文博组建的视听 / 互动组合（2015–2017）",
+      "ext": [
+        {
+          "label": "搜狐 · BlackESC 演出预告",
+          "url": "https://www.sohu.com/a/151841919_809872",
+          "note": "2017-06 · 列出 2015 Meme City、2016 Meme Sonic 1.1"
+        }
+      ]
+    }
+  ],
+  "TOOLS": [
+    [
+      "paint",
+      "中国画"
+    ],
+    [
+      "longexp",
+      "长时间曝光"
+    ],
+    [
+      "qc",
+      "Quartz Composer"
+    ],
+    [
+      "max",
+      "Max/MSP"
+    ],
+    [
+      "ableton",
+      "Ableton Live"
+    ],
+    [
+      "unity",
+      "Unity AR"
+    ],
+    [
+      "python",
+      "Python"
+    ],
+    [
+      "nn",
+      "神经网络"
+    ],
+    [
+      "tts",
+      "TTS"
+    ],
+    [
+      "of",
+      "OpenFrameworks"
+    ],
+    [
+      "fft",
+      "FFT"
+    ],
+    [
+      "kinect",
+      "Kinect"
+    ],
+    [
+      "leap",
+      "Leap Motion"
+    ],
+    [
+      "opencv",
+      "OpenCV"
+    ],
+    [
+      "td",
+      "TouchDesigner"
+    ],
+    [
+      "ambi",
+      "Ambisonics"
+    ],
+    [
+      "c4d",
+      "Cinema 4D"
+    ],
+    [
+      "ae",
+      "After Effects"
+    ],
+    [
+      "spine",
+      "Spine"
+    ],
+    [
+      "live2d",
+      "Live2D"
+    ],
+    [
+      "midjourney",
+      "Midjourney"
+    ],
+    [
+      "meshy",
+      "Meshy"
+    ],
+    [
+      "hunyuan",
+      "腾讯混元 3D"
+    ],
+    [
+      "tripo",
+      "Tripo3D"
+    ],
+    [
+      "rodin",
+      "Rodin"
+    ],
+    [
+      "ts",
+      "TypeScript"
+    ],
+    [
+      "gouache",
+      "不透明水彩"
+    ]
+  ],
+  "PLACES": [
+    [
+      "cafa",
+      "中国美术学院"
+    ],
+    [
+      "lishui",
+      "丽水国际摄影节"
+    ],
+    [
+      "hack",
+      "中国文艺黑客松"
+    ],
+    [
+      "meme",
+      "迷因城市艺术节"
+    ],
+    [
+      "sanshang",
+      "三尚当代艺术馆"
+    ],
+    [
+      "yingzan",
+      "上海赢赞"
+    ],
+    [
+      "yiz",
+      "一只"
+    ],
+    [
+      "qiaoxi",
+      "桥溪控股"
+    ],
+    [
+      "ihdt",
+      "映速 IHDT"
+    ],
+    [
+      "pd",
+      "完美日记集团"
+    ],
+    [
+      "ieg",
+      "腾讯 IEG"
+    ]
+  ],
+  "LINEAGE": [
+    [
+      "trip",
+      "kan"
+    ],
+    [
+      "kan",
+      "qiji"
+    ],
+    [
+      "qiji",
+      "aval"
+    ],
+    [
+      "aval",
+      "cyber",
+      "inf"
+    ],
+    [
+      "aval",
+      "land1",
+      "inf"
+    ],
+    [
+      "land1",
+      "land2"
+    ],
+    [
+      "land1",
+      "gh2016",
+      "inf"
+    ],
+    [
+      "gh2016",
+      "mj2023",
+      "inf"
+    ],
+    [
+      "mj2023",
+      "ieg",
+      "inf"
+    ],
+    [
+      "ieg",
+      "dsh",
+      "inf"
+    ]
+  ],
+  "PLATFORMS": [
+    {
+      "id": "vimeo",
+      "label": "Vimeo",
+      "url": "https://vimeo.com/luzhouheng",
+      "stat": "13 个视频 · 2015 年注册",
+      "note": "简介：Motion Designer based in Shenzhen/Guangzhou, China · Open Media Lab, China Academy of Art。视频多上传于 2017 和 2018 年。"
+    },
+    {
+      "id": "bili",
+      "label": "B站 · Heng3D",
+      "url": "https://space.bilibili.com/8096870",
+      "stat": "4 个视频 · 27 位粉丝",
+      "note": "签名：三维动态设计师（C4D 转 Blender 进行中）。"
+    },
+    {
+      "id": "github",
+      "label": "GitHub",
+      "url": "https://github.com/LuZhouheng",
+      "stat": "40 个公开仓库 · 2015 年注册",
+      "note": "2016 年建过个人主页仓库（描述写着 zhouheng.asia），同年集中收藏创意编程与机器学习项目；2024 年起收藏大模型工具；2026 年发布 dsh-gen3d。"
+    },
+    {
+      "id": "npm",
+      "label": "npm",
+      "url": "https://www.npmjs.com/package/dsh-gen3d",
+      "stat": "dsh-gen3d · 3 个版本",
+      "note": "维护者 luzhouheng。"
+    },
+    {
+      "id": "behance",
+      "label": "Behance",
+      "url": "https://www.behance.net/luzhouheng",
+      "stat": "自由设计师 · 深圳 · 19 位关注者（2023 年存档）",
+      "note": "3 个项目（2018 年 11–12 月）：Mobile Game Addiction（1,032 次浏览）、Boodo 看板娘、K/DA 阿卡丽。2021–2022 年的英文站还链接过另一个账号 luzhouhengd545。"
+    },
+    {
+      "id": "dribbble",
+      "label": "Dribbble",
+      "url": "https://dribbble.com/luzhouheng",
+      "stat": "所在地：深圳",
+      "note": "有一组「Mobile Game Addiction gif Animation」（我叫MT4）。"
+    },
+    {
+      "id": "x",
+      "label": "X · @luzhouheng",
+      "url": "https://x.com/luzhouheng",
+      "since": 2016.4,
+      "stat": "计数需登录查看",
+      "note": "简介：Media Art / openFrameworks / Cinder / proce55ing / P5.js / webGL / three.js / Sound Art。2021 年在 Kickstarter 支持过 Blender 动画课程 TOAnimate；2026 年 11 月转发过 ForgeAX（AI 原生游戏引擎）里用大模型建模的演示（作者 @lock_asi）。"
+    },
+    {
+      "id": "pinterest",
+      "label": "Pinterest",
+      "url": "https://ca.pinterest.com/luzhouheng/",
+      "stat": "约 50 个画板",
+      "note": "简介：I am a student of Open Media Lab (CAA) / Media Art / openFrameworks / Cinder / proce55ing / P5.js / webGL…"
+    },
+    {
+      "id": "mana",
+      "label": "MANA",
+      "url": "https://www.manamana.net/video/detail?id=1371",
+      "stat": "1 个视频",
+      "note": "新媒体艺术视频平台；2017-06-06 由 GongMo Studio 发布 Landscape_No.43qso4l，署名卢周亨。"
+    }
+  ],
+  "SELF": [
+    {
+      "y": "2016",
+      "where": "博客「周亨仓库」",
+      "text": "Student of Open Media Lab | Media Art | Sound Art | Coder",
+      "url": "https://github.com/LuZhouheng/luzhouheng.github.io/commits/master",
+      "kind": "原文"
+    },
+    {
+      "y": "2016 起",
+      "where": "X · Pinterest 简介",
+      "text": "Media Art / openFrameworks / Cinder / proce55ing / P5.js / webGL / three.js / Sound Art",
+      "url": "https://x.com/luzhouheng",
+      "kind": "原文"
+    },
+    {
+      "y": "2017",
+      "where": "zhouheng.asia 作品集",
+      "text": "居住在杭州的新媒体艺术家，探索数字世界与佛教艺术的融合、沉浸空间",
+      "url": "https://github.com/LuZhouheng/luzhouheng.github.io/tree/master",
+      "kind": "大意"
+    },
+    {
+      "y": "2021",
+      "where": "zhouheng.art 英文版",
+      "text": "有两年工作经验的动态设计师（motion designer）与新媒体艺术从业者",
+      "url": "https://web.archive.org/web/20211009224418/https://www.zhouheng.art/",
+      "kind": "大意"
+    },
+    {
+      "y": "2023–至今",
+      "where": "zhouheng.art 中文版",
+      "text": "一名专业的三维设计师和新媒体艺术从业者……专业背景涵盖三维设计、动态设计和新媒体艺术",
+      "url": "https://web.archive.org/web/20240520005645/https://www.zhouheng.art/",
+      "kind": "原文"
+    },
+    {
+      "y": "2024",
+      "where": "zhouheng.art 新增栏目",
+      "text": "AIGC（2024 年 5 月加入，至今是占位页）",
+      "url": "https://web.archive.org/web/20240520001554/https://www.zhouheng.art/%E5%89%AF%E6%9C%AC-%E5%95%86%E4%B8%9A%E4%BD%9C%E5%93%81",
+      "kind": "事实"
+    },
+    {
+      "y": "至今",
+      "where": "Vimeo 简介",
+      "text": "Motion Designer based in Shenzhen/Guangzhou, China · Open Media Lab, China Academy of Art",
+      "url": "https://vimeo.com/luzhouheng",
+      "kind": "原文"
+    },
+    {
+      "y": "至今",
+      "where": "B站签名",
+      "text": "三维动态设计师（C4D 转 Blender 进行中）",
+      "url": "https://space.bilibili.com/8096870",
+      "kind": "原文"
+    },
+    {
+      "y": "2026",
+      "where": "npm · dsh-gen3d",
+      "text": "DeepSeek Harness 的 3D 角色生成插件",
+      "url": "https://www.npmjs.com/package/dsh-gen3d",
+      "kind": "原文"
+    }
+  ],
+  "IMG": {
+    "trip": "img/trip.webp",
+    "kan": "img/kan.webp",
+    "monster": "img/monster.webp",
+    "qitu": "img/qitu.webp",
+    "yan": "img/yan.webp",
+    "qiji": "img/qiji.webp",
+    "aval": "img/aval.webp",
+    "cyber": "img/cyber.webp",
+    "land1": "img/land1.webp",
+    "land2": "img/land2.webp",
+    "space": "img/space.webp",
+    "lol": "img/lol.webp",
+    "qqjoy": "img/qqjoy.webp",
+    "xsense": "img/xsense.webp",
+    "c4d": "img/c4d.webp",
+    "pink": "img/pink.webp",
+    "pdtvc": "img/pdtvc.webp",
+    "mj": "img/mj.webp",
+    "spider": "img/spider.webp",
+    "kda": "img/kda.webp",
+    "idol": "img/idol.webp",
+    "intern": "img/intern.webp",
+    "animmt4": "img/animmt4.webp",
+    "animland2": "img/animland2.webp"
+  },
+  "CLIPS": {
+    "aval": {
+      "mp4": "clips/aval.mp4",
+      "poster": "clips/aval.poster.webp",
+      "src": "片段 · 原站",
+      "tall": false
+    },
+    "land1": {
+      "mp4": "clips/land1.mp4",
+      "poster": "clips/land1.poster.webp",
+      "src": "片段 · 原站",
+      "tall": false
+    },
+    "land2": {
+      "mp4": "clips/land2.mp4",
+      "poster": "clips/land2.poster.webp",
+      "src": "片段 · 原站",
+      "tall": false
+    },
+    "intern": {
+      "mp4": "clips/intern.mp4",
+      "poster": "clips/intern.poster.webp",
+      "src": "片段 · 原站",
+      "tall": false
+    },
+    "lol": {
+      "mp4": "clips/lol.mp4",
+      "poster": "clips/lol.poster.webp",
+      "src": "片段 · 原站",
+      "tall": true
+    },
+    "qqjoy": {
+      "mp4": "clips/qqjoy.mp4",
+      "poster": "clips/qqjoy.poster.webp",
+      "src": "片段 · 原站",
+      "tall": false
+    },
+    "xsense": {
+      "mp4": "clips/xsense.mp4",
+      "poster": "clips/xsense.poster.webp",
+      "src": "片段 · 原站",
+      "tall": false
+    },
+    "c4d": {
+      "mp4": "clips/c4d.mp4",
+      "poster": "clips/c4d.poster.webp",
+      "src": "片段 · 原站",
+      "tall": false
+    },
+    "pink": {
+      "mp4": "clips/pink.mp4",
+      "poster": "clips/pink.poster.webp",
+      "src": "片段 · 原站",
+      "tall": false
+    },
+    "pdtvc": {
+      "mp4": "clips/pdtvc.mp4",
+      "poster": "clips/pdtvc.poster.webp",
+      "src": "片段 · 原站",
+      "tall": true
+    },
+    "mt4": {
+      "mp4": "clips/mt4.mp4",
+      "poster": "clips/mt4.poster.webp",
+      "src": "片段 · 原站",
+      "tall": false
+    },
+    "mj2023": {
+      "mp4": "clips/mj2023.mp4",
+      "poster": "clips/mj2023.poster.webp",
+      "src": "片段 · B站",
+      "tall": false
+    },
+    "yuzhou2023": {
+      "mp4": "clips/yuzhou2023.mp4",
+      "poster": "clips/yuzhou2023.poster.webp",
+      "src": "片段 · B站",
+      "tall": true
+    },
+    "spider2023": {
+      "mp4": "clips/spider2023.mp4",
+      "poster": "clips/spider2023.poster.webp",
+      "src": "片段 · B站",
+      "tall": true
+    }
+  }
+}
