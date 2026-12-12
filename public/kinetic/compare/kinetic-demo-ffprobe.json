@@ -1,0 +1,29 @@
+{
+    "streams": [
+        {
+            "codec_name": "h264",
+            "width": 1440,
+            "height": 900,
+            "pix_fmt": "yuv420p",
+            "r_frame_rate": "60/1",
+            "avg_frame_rate": "60/1",
+            "duration": "32.800000",
+            "bit_rate": "3323200",
+            "nb_frames": "1968"
+        },
+        {
+            "codec_name": "aac",
+            "sample_rate": "48000",
+            "channels": 2,
+            "r_frame_rate": "0/0",
+            "avg_frame_rate": "0/0",
+            "duration": "32.800000",
+            "bit_rate": "256124",
+            "nb_frames": "1539"
+        }
+    ],
+    "format": {
+        "duration": "32.800000",
+        "size": "14728530"
+    }
+}

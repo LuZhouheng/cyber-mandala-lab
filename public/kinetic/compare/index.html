@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>千手算龛 · 版本对照</title>
+<style>
+@font-face{font-family:Barlow;src:url(../fonts/BarlowCondensed-Black.ttf)}
+@font-face{font-family:Plex;src:url(../fonts/IBMPlexMono-Medium.ttf)}
+*{box-sizing:border-box}
+:root{--blue:#1638d6;--mist:#e6ebf3;--ink:#141b29;--line:#c6cfdf}
+body{margin:0;background:#f5f6f8;color:var(--ink);font:15px/1.5 system-ui,sans-serif}
+main{max-width:1830px;margin:auto;padding:22px clamp(14px,3vw,60px) 64px}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+button,a{touch-action:manipulation}
+header,nav,.tabs,.tools,.key,figcaption,.timebar,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.key,figcaption,footer{justify-content:space-between}
+header{padding-bottom:14px;border-bottom:1px solid var(--line)}
+mark{background:none;color:var(--blue);font:28px/1 Barlow;letter-spacing:-1px}
+sup{font:14px Barlow}
+nav{gap:20px}
+main>section{padding:36px 0;border-bottom:1px solid var(--line)}
+h1,h2,p,figure{margin:0}
+h1,h2{font-size:clamp(26px,2.6vw,48px);letter-spacing:-.045em;line-height:1.15}
+h1 i,h2 i{font:1.25em/1 Barlow;color:var(--blue);padding-right:12px;letter-spacing:-.02em}
+.key{align-items:flex-end;margin-bottom:20px;gap:16px}
+.tabs{display:inline-flex;gap:3px;background:#fff;border:1px solid #d5dce5;border-radius:50px;padding:4px;box-shadow:0 3px 12px #1425500a}
+button,.mono,figcaption,a{font:12px/1.35 Plex,system-ui,sans-serif}
+button{border:none;cursor:pointer;border-radius:32px;color:inherit;background:none;padding:9px 15px;white-space:nowrap}
+button:hover{background:var(--mist)}
+button[aria-pressed=true],#play{color:#fff;background:var(--blue)}
+:focus-visible{outline:3px solid #35b0ed;outline-offset:2px}
+.rule{height:9px;background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 12px);border-bottom:1px solid var(--line)}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.pair.portrait{max-width:824px;margin:auto}
+figcaption{padding:14px 1px 10px;color:#5a6a80}
+figure+figure figcaption,.blue{color:var(--blue)}
+figure img,video{display:block;width:100%;height:auto;border:1px solid #c7d0de;border-radius:10px;background:#e6ebf3}
+video{aspect-ratio:1.6}
+.links{display:flex;gap:20px;flex-wrap:wrap;padding-top:18px}
+.timebar{margin-top:18px}
+input{accent-color:var(--blue);min-width:100px;flex:1}
+audio{height:42px;width:100%;display:block;margin:12px 0}
+p{font-size:14px;color:#536178}
+#sound .pair{margin-top:24px}
+.player{padding:24px;border:1px solid #d4dce9;border-radius:16px;background:#fff;min-width:0}
+.player .mono{color:var(--blue)}
+.player a{display:inline-block;margin-top:6px}
+footer{padding-top:20px;color:#586780}
+@media(max-width:860px){
+  header nav{gap:12px}mark{font-size:24px}.tools{gap:8px}
+  main>section{padding:24px 0}
+  .tabs{max-width:100%;border-radius:18px}
+  .pair{gap:6px}
+  #sound .pair,.pair.movie{grid-template-columns:1fr}
+  .links{gap:10px 16px}
+  button{font-size:10px;padding:8px 9px}
+  figcaption,figcaption a{font-size:10px}
+  .player{padding:16px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <mark>ZHOUHENG<sup>©12</sup></mark>
+  <nav><a href="#stills">画面</a><a href="#motion">动态</a><a href="#sound">声音</a></nav>
+  <nav><a href="../../" target="_blank" rel="noopener">打开封版 ↗</a><a href="../" target="_blank" rel="noopener">打开 KINETIC ↗</a></nav>
+</header>
+<section id="stills">
+  <div class="key"><h1><i>01</i>同机位对照</h1>
+    <div class="tools">
+      <div class="tabs" id="size" role="group" aria-label="视口"></div>
+      <div class="tabs" id="shot" role="group" aria-label="机位与配色"></div>
+    </div>
+  </div>
+  <div class="rule"></div>
+  <div class="pair" id="gallery">
+    <figure><figcaption>V1.2.0 / CNC RETINA</figcaption><a target="_blank" rel="noopener"><img alt="封版截图"></a></figure>
+    <figure><figcaption>SPRINT 03 / KINETIC</figcaption><a target="_blank" rel="noopener"><img alt="新版截图"></a></figure>
+  </div>
+  <div class="links">
+    <a href="desktop-v120-vs-kinetic.webp" target="_blank">桌面图板 ↗</a><a href="mobile-v120-vs-kinetic.webp" target="_blank">竖屏图板 ↗</a><a href="short-v120-vs-kinetic.webp" target="_blank">短屏图板 ↗</a>
+  </div>
+</section>
+<section id="motion">
+  <div class="key"><h2><i>02</i>镜头与律动</h2><a href="motion-depth-strip.webp" target="_blank">时序连拍 ↗</a></div>
+  <p>两段实录使用相同的操作时序。同步播放时听新版配乐，拖动进度条可对照同一时刻。</p>
+  <div class="pair movie">
+    <figure><figcaption>V1.2.0<a href="v120-demo.mp4" target="_blank">单独播放 ↗</a></figcaption><video playsinline preload="metadata" muted src="v120-demo.mp4" poster="shots/v120-900-cobalt.webp"></video></figure>
+    <figure><figcaption>KINETIC<a href="kinetic-demo.mp4" target="_blank">单独播放 ↗</a></figcaption><video playsinline preload="metadata" src="kinetic-demo.mp4" poster="shots/kinetic-900-cobalt.webp"></video></figure>
+  </div>
+  <div class="timebar"><button id="play">同步播放</button><input id="time" type="range" min="0" max="32.8" step=".0166666667" value="0" aria-label="影片时间"><output class="mono">00.00 / 32.80 s</output></div>
+</section>
+<section id="sound">
+  <div class="key"><h2><i>03</i>等响度试听</h2><span class="mono blue">48 kHz &nbsp; / &nbsp; STEREO</span></div>
+  <p>四段 18 秒切片已匹配到约 −15 LUFS。切换音轨保留播放位置。完整乐章使用新版 Cobalt 实录。</p>
+  <div class="pair">
+    <div class="player">
+      <div class="tabs" id="mix" role="group" aria-label="切换试听"></div>
+      <audio controls preload="metadata" src="kinetic-cobalt.m4a"></audio>
+      <a id="track" href="kinetic-cobalt.m4a" download>下载当前切片 ↓</a>
+    </div>
+    <div class="player">
+      <div class="mono">COBALT &nbsp; / &nbsp; 32 BARS &nbsp; / &nbsp; 102.4 BPM</div>
+      <audio controls preload="metadata" src="kinetic-full-arc.m4a"></audio>
+      <a href="kinetic-full-arc.m4a" download>下载完整 75 秒乐章 ↓</a>
+    </div>
+  </div>
+</section>
+<footer><span class="mono">CHROME &nbsp; / &nbsp; APPLE M1 &nbsp; / &nbsp; ANGLE METAL</span>
+  <nav><a href="audio.json" target="_blank">声音数据 ↗</a><a href="kinetic-demo-ffprobe.json" target="_blank">录屏参数 ↗</a></nav>
+</footer>
+</main>
+<script>
+const $ = s=>document.querySelector(s);
+function tabs(id, choices, value, toggle) {
+  for (const [key,label] of Object.entries(choices)) {
+    const b=document.createElement('button');
+    b.textContent=label;
+    b.setAttribute('aria-pressed',key===value);
+    b.onclick=()=>{
+      for(const other of $(id).children)other.setAttribute('aria-pressed',other===b);
+      toggle(key);
+    };
+    $(id).appendChild(b);
+  }
+}
+let height='900',shot='cobalt';
+function show(){
+  $('#gallery').classList.toggle('portrait',height!=='900');
+  document.querySelectorAll('#gallery img').forEach((img,i)=>{
+    const path='shots/'+(i?'kinetic':'v120')+'-'+height+'-'+shot+'.webp';
+    img.parentElement.href=path;
+    img.src=path;
+    img.style.aspectRatio=(height==='900'?1440:390)+'/'+height;
+  });
+}
+tabs('#size',{'desk':'1440 × 900','phone':'390 × 844','short':'390 × 700'},'desk',id=>{height={desk:'900',phone:'844',short:'700'}[id];show()});
+tabs('#shot',{cobalt:'TOTEM',detail:'JOINTS',nexus:'CROWN',jade:'JADE',acid:'ACID',works:'WORKS',theater:'详情'},shot,id=>{shot=id;show()});
+show();
+const [ref,now]=document.querySelectorAll('video'),[clip,arc]=document.querySelectorAll('audio');
+const time=$('#time'),play=$('#play'),output=$('output');
+const seek=t=>{output.textContent=t.toFixed(2).padStart(5,'0')+' / 32.80 s';time.value=t};
+const pause=()=>{ref.pause();now.pause();play.textContent='同步播放'};
+play.onclick=async()=>{
+  if(!now.paused)return pause();
+  clip.pause();arc.pause();
+  if(now.ended)now.currentTime=0;
+  ref.currentTime=now.currentTime;
+  try{await Promise.all([ref.play(),now.play()]);play.textContent='暂停'}catch{pause()}
+};
+time.oninput=()=>{now.currentTime=ref.currentTime=Number(time.value);seek(Number(time.value))};
+now.ontimeupdate=()=>{
+  if(!now.paused&&Math.abs(ref.currentTime-now.currentTime)>.12)ref.currentTime=now.currentTime;
+  seek(now.currentTime);
+};
+now.onended=pause;
+clip.onplay=()=>{pause();arc.pause()};
+arc.onplay=()=>{pause();clip.pause()};
+tabs('#mix',{'v120-ref':'V1.2.0','kinetic-cobalt':'COBALT','kinetic-jade':'JADE','kinetic-acid':'ACID'},'kinetic-cobalt',key=>{
+  const t=clip.currentTime,playing=!clip.paused;
+  clip.src=$('#track').href=key+'.m4a';
+  clip.currentTime=t;
+  if(playing)clip.play().catch(()=>{});
+});
+</script>
+</body>
+</html>
