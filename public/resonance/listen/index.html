@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>千手算龛 · 三版对听</title>
+<link rel="icon" href="data:,">
+<style>
+@font-face{font-family:Barlow;src:url(../../fonts/BarlowCondensed-Black.ttf)}
+@font-face{font-family:Plex;src:url(../../fonts/IBMPlexMono-Medium.ttf)}
+*{box-sizing:border-box}
+:root{--paper:#f6f3eb;--ink:#181d27;--blue:#193ec5;--line:#c5c4bb}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.6 'PingFang SC',system-ui,sans-serif}
+main{width:92%;max-width:1300px;margin:auto;padding:24px 0 52px}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:5px}
+header,.head,.row,.transport,.group,.versions,footer{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header{border-bottom:1px solid var(--ink);padding-bottom:16px;font-size:13px}
+header strong{font:26px Barlow;letter-spacing:.01em}
+header a{color:var(--blue);font-weight:bold}
+.head{padding:27px 0 22px}
+h1,h2,p,figure{margin:0}
+h1{font:800 clamp(29px,3.2vw,46px)/1.12 'PingFang SC',sans-serif;letter-spacing:.02em}
+h1 span{font-weight:350}
+button{font:inherit;color:inherit;background:none;cursor:pointer;border:0;padding:9px 14px}
+button:hover{color:var(--blue)}
+button:focus-visible,a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.group{gap:0;border:1px solid var(--line);font-size:14px}
+.group button[aria-pressed=true]{background:var(--ink);color:white}
+.listen{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(308px,1fr);gap:clamp(24px,3vw,52px);align-items:stretch}
+figure{background:#e4e1d8;position:relative;aspect-ratio:1.6;overflow:hidden}
+#image{width:100%;height:100%;object-fit:contain;display:block}
+figure.portrait{background:#ddd9ce}
+figcaption{position:absolute;bottom:15px;right:15px;color:white;background:#181d27;padding:3px 8px;font:12px Plex}
+.angles{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding-top:4px}
+.angles button{font-size:13px;padding:9px 2px;border-bottom:2px solid transparent}
+.angles button[aria-pressed=true]{color:var(--blue);border-color:currentColor}
+aside{display:flex;flex-direction:column;justify-content:space-between;gap:12px}
+.label,.stamp,time{font:12px Plex,monospace;letter-spacing:.03em}
+.label{color:#475063;margin:0 0 10px}
+.versions{flex-direction:column;align-items:stretch;gap:0;border-top:1px solid var(--line)}
+.versions button{display:grid;grid-template-columns:36px 1fr 28px;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding:11px 11px;text-align:left}
+.versions button[aria-pressed=true]{background:var(--blue);color:white;border-color:var(--blue)}
+.versions strong{font-size:18px;letter-spacing:.05em;font-weight:650}
+.versions i{font-size:12px;font-style:normal;margin-left:10px;opacity:.83}
+.versions b{display:grid;place-content:center;border:1px solid currentColor;width:16px;height:16px;border-radius:50%}
+.versions [aria-pressed=true] b::after{content:'';width:8px;height:8px;border-radius:50%;background:currentColor}
+#comment{font-size:14px;line-height:1.72;min-height:72px;padding-top:12px}
+.transport{gap:12px}
+#play{min-width:96px;flex-shrink:0;color:#fff;background:var(--blue);font-weight:bold}
+#mute{padding:8px 5px;white-space:nowrap;font-size:13px} #mute[aria-pressed=true]{color:var(--blue)}
+input{min-width:34px;width:100%;accent-color:var(--blue)}
+time{white-space:nowrap}
+.row{font-size:13px;margin-top:10px}
+.hint{font-size:13px;color:#525966;padding:15px 0 0}
+.more{display:grid;grid-template-columns:1.4fr 1fr;gap:4.5%;margin-top:40px;padding:28px 0 42px;border-block:1px solid var(--ink)}
+video,audio{display:block;width:100%;margin:12px 0}
+h2{font-size:22px}
+ol{list-style:none;padding:0;margin:24px 0 0;font-size:14px}
+li{padding:9px 0;border-top:1px solid var(--line)}
+li time{color:var(--blue);margin-right:24px}
+footer{margin-top:16px;font-size:12px}
+@media(max-width:820px){
+  main{padding:16px 0 36px}
+  .head{flex-direction:column;align-items:stretch;padding:18px 0 16px;gap:16px}
+  .group button{flex:1;padding:8px 2px}
+  .listen,.more{grid-template-columns:1fr}
+  .listen{gap:16px}
+  .more{gap:24px;padding-bottom:18px;margin-top:24px}
+  #comment{min-height:0}
+  .versions button{padding:8px}
+  aside{gap:16px}
+  footer{flex-wrap:wrap}
+  header strong{font-size:21px}
+}
+</style>
+</head>
+<body><main>
+<header><strong>ZHOUHENG　/　SOUND STUDIES</strong><a href="../">进入合鸣 ↗</a></header>
+<div class="head"><h1>千手算龛 <span>三版对听</span></h1>
+<div class="group" aria-label="对照组"><button>三版</button><button>两种方向</button><button>两轮修改</button><button>三种调色</button></div></div>
+<div class="listen">
+<div><figure><img id="image" alt="同一操作条件的实机截图"><figcaption id="tag"></figcaption></figure>
+<div class="angles" aria-label="截图场景"><button>全景</button><button>横拖</button><button>莲冠</button><button>手机</button><button>手机横拖</button></div></div>
+<aside>
+<div><p class="label">24 SEC　/　−22 LUFS　/　STEREO</p>
+<div class="versions"></div>
+<p id="comment"></p></div>
+<div>
+<div class="transport"><button id="play">▶　播放</button><button id="mute" aria-pressed="false">静音</button><input type="range" id="seek" min="0" max="24" step=".01" value="0" aria-label="播放位置"><time id="time">00 / 24</time></div>
+<div class="row"><a id="direct">单独听这段 ↗</a><a id="visit">打开这一版 ↗</a></div>
+</div>
+</aside></div>
+<p class="hint">播放后直接切换版本，保留相同的时间位置。每段从第一音起算，使用对应引擎，统一响度，末尾淡出。截图采用相同视口和操作，手机为 Chrome 触控模拟。</p>
+<div class="more">
+<div><h2>合鸣 · 现场操作</h2><video src="live.mp4" controls preload="metadata" playsinline poster="final-1440.jpg"></video>
+<p class="hint">00:03 拨弦　 /　00:06 横拖　 /　00:10 换色　 /　00:12 切入莲冠</p></div>
+<div><h2>合鸣 · 完整演奏</h2><audio controls preload="metadata" src="complete.m4a"></audio>
+<ol><li><time>00:00</time>钟音先说，低弦回话</li>
+<li><time>00:15</time>气声接过旋律</li>
+<li><time>00:30</time>拨弦与木击错开重音</li>
+<li><time>00:45</time>长音间的停顿</li>
+<li><time>00:52</time>动机回归，最后一弦消退</li></ol></div>
+</div>
+<footer><span>卢周亨　·　千手算龛　/　听觉实验</span><a href="live.mp4" download>保存实录</a><a href="complete.m4a" download>保存完整演奏</a></footer>
+</main>
+<script type="module">
+const $=s=>document.querySelector(s);
+const tracks={
+ v1:['封版','v1.2.0','高音短促而清亮，底层和声慢慢浮上来。四小节之后，留心第一句怎样重新出现。','../../?palette=cobalt'],
+ v2:['折光','v2.0','低鼓开始领拍。听第一处切分和拍手怎样改变重心，再留意蓝带与手臂的关系。','../../v2/?palette=cobalt'],
+ final:['合鸣','六弦','先听三个音怎样被另一组弦接走。进入合鸣，敲圆盘或划过六根弦，听自己加入进去的声音。','../?palette=cobalt','full'],
+ bell:['钟簧','A','圆形背板配六拍钟音。低声部铺得较满，先试钟声与装置的距离。','../?study=bell&palette=cobalt'],
+ loom:['经纬','B','竖排琴键配五拍拨奏。换到横拖图，看左侧琴键转到机械臂前面的时刻。','../?study=loom&palette=cobalt'],
+ arc:['分瓣','第一轮','圆盘拆成六瓣。高音提问、气声回答，试听从第一段进入答句的音区变化。','../?study=arc&palette=cobalt'],
+ jade:['暗夜青瓷','合鸣','低一层钟声，弱拍留出更长的余响。','../?palette=jade'],
+ acid:['石墨酸黄','合鸣','将气声换成短弦，低音与木击形成另一组切分。','../?palette=acid']
+};
+const groups=[['v1','v2','final'],['bell','loom'],['bell','arc','final'],['final','jade','acid']];
+let selected='final', scene=0, ctx, start=0, offset=0, playing=false, pending=false;
+let nodes=[], audioFiles=new Map(), bus, ticket=0;
+const mute=$('#mute');
+mute.onclick=()=>{
+  mute.ariaPressed=String(mute.ariaPressed!=='true');
+  mute.textContent=mute.ariaPressed==='true'?'恢复':'静音';
+  if(bus)bus.gain.setTargetAtTime(mute.ariaPressed==='true'?0:1,ctx.currentTime,.006);
+};
+const play=$('#play'),seek=$('#seek');
+function draw(){
+ const [name,detail,note,href,sound=selected]=tracks[selected];
+ $('#image').src=selected+'-'+['1440','1440-drag','1440-crown','390','390-drag'][scene]+'.jpg';
+ $('figure').classList.toggle('portrait',scene>2);
+ $('#tag').textContent=name+'  /  '+(scene>2?'390 × 844':'1440 × 900');
+ $('#direct').href=sound+'.m4a'; $('#visit').href=href;$('#comment').textContent=note;
+ document.querySelectorAll('.versions button').forEach(b=>b.ariaPressed=String(b.dataset.name===selected));
+ document.querySelectorAll('.angles button').forEach((b,i)=>b.ariaPressed=String(i===scene));
+}
+function select(id){
+ selected=id;
+ if(playing) for(const [key,g] of nodes){g.gain.cancelScheduledValues(ctx.currentTime);g.gain.setTargetAtTime(+(selected===key),ctx.currentTime,.009)}
+ draw();
+}
+function group(k){
+ document.querySelectorAll('.group button').forEach((b,i)=>b.ariaPressed=String(k===i));
+ $('.versions').replaceChildren(...groups[k].map((id,i)=>{
+  const button=document.createElement('button'); button.dataset.name=id;
+  button.innerHTML='<span class="stamp">0'+(i+1)+'</span><strong>'+tracks[id][0]+'<i>'+tracks[id][1]+'</i></strong><b></b>';
+  button.onclick=()=>select(id); return button;
+ }));
+ select(groups[k].includes(selected)?selected:groups[k][0]);
+}
+function clock(){return playing?Math.max(0,ctx.currentTime-start):offset}
+function stop(){
+ if(pending){ticket++;pending=false;play.textContent="▶　播放";}
+ if(!playing)return;
+ offset=clock();if(offset>=23.99)offset=0;
+ for(const [,g,s] of nodes){g.gain.setTargetAtTime(0,ctx.currentTime,.004);s.stop(ctx.currentTime+.035)}
+ nodes=[];playing=false;play.textContent='▶　播放';
+}
+function begin(){
+ playing=true;play.textContent='Ⅱ　暂停';
+ const onset=ctx.currentTime+.045;start=onset-offset;
+ for(const [id,buffer] of audioFiles){
+  const s=ctx.createBufferSource(),g=ctx.createGain();s.buffer=buffer;
+  g.gain.value=+(selected===id);s.connect(g).connect(bus);s.start(onset,offset);nodes.push([id,g,s]);
+ }
+}
+play.onclick=async()=>{
+ if(playing||pending)return stop();
+ const token=++ticket;pending=true;play.textContent='取消载入';
+ try {
+   document.querySelectorAll('video,audio').forEach(m=>m.pause());
+   ctx??=new AudioContext();await ctx.resume();
+   if(!bus){bus=ctx.createGain();bus.gain.value=mute.ariaPressed==='true'?0:1;bus.connect(ctx.destination)}
+   await Promise.all(Object.entries(tracks).map(async ([id,track])=>{
+     if(!audioFiles.has(id))audioFiles.set(id,await ctx.decodeAudioData(await (await fetch((track[4]||id)+'.m4a')).arrayBuffer()));
+   }));
+   if(token===ticket && !document.hidden)begin();
+ }catch{if(token===ticket)play.textContent='点按重试'}finally{if(token===ticket)pending=false}
+};
+seek.oninput=()=>{const resume=playing;const next=+seek.value;stop();offset=next===24?0:next;if(resume)begin()};
+function refresh(){
+ if(playing&&clock()>=24)stop();
+ seek.value=clock();$('#time').textContent=String(Math.floor(clock())).padStart(2,'0')+' / 24';
+ requestAnimationFrame(refresh);
+}
+document.querySelectorAll('.group button').forEach((b,i)=>b.onclick=()=>group(i));
+document.querySelectorAll('.angles button').forEach((b,i)=>b.onclick=()=>{scene=i;draw()});
+document.querySelectorAll('video,audio').forEach(el=>el.onplay=()=>{stop();document.querySelectorAll('video,audio').forEach(m=>{if(m!==el)m.pause()})});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){stop();document.querySelectorAll('video,audio').forEach(m=>m.pause())}});
+group(0);refresh();
+</script></body></html>
