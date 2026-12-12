@@ -1,0 +1,9704 @@
+{
+  "bpm": 120,
+  "sampleRate": 48000,
+  "fps": 60,
+  "duration": 39,
+  "totalFrames": 2340,
+  "framesPerBeat": 30,
+  "samplesPerBeat": 24000,
+  "beatsPerBar": 4,
+  "frameOrigin": 0,
+  "endExclusive": {
+    "sample": 1872000,
+    "time": 39,
+    "frame": 2340
+  },
+  "sections": [
+    {
+      "sample": 0,
+      "time": 0,
+      "frame": 0,
+      "beat": 1,
+      "bar": 1,
+      "beatInBar": 1,
+      "section": "Intro",
+      "palette": "cobalt",
+      "chord": "Bm9",
+      "sourceBar": 1
+    },
+    {
+      "sample": 192000,
+      "time": 4,
+      "frame": 240,
+      "beat": 9,
+      "bar": 3,
+      "beatInBar": 1,
+      "section": "Groove",
+      "palette": "cobalt",
+      "chord": "Em9",
+      "sourceBar": 7
+    },
+    {
+      "sample": 768000,
+      "time": 16,
+      "frame": 960,
+      "beat": 33,
+      "bar": 9,
+      "beatInBar": 1,
+      "section": "Lift",
+      "palette": "acid",
+      "chord": "Bm11",
+      "sourceBar": 13
+    },
+    {
+      "sample": 1152000,
+      "time": 24,
+      "frame": 1440,
+      "beat": 49,
+      "bar": 13,
+      "beatInBar": 1,
+      "section": "Break",
+      "palette": "acid",
+      "chord": "Bm9",
+      "sourceBar": 21
+    },
+    {
+      "sample": 1344000,
+      "time": 28,
+      "frame": 1680,
+      "beat": 57,
+      "bar": 15,
+      "beatInBar": 1,
+      "section": "Climax",
+      "palette": "cobalt",
+      "chord": "Bm9",
+      "sourceBar": 25
+    }
+  ],
+  "transitions": [
+    {
+      "sample": 0,
+      "time": 0,
+      "frame": 0,
+      "beat": 1,
+      "bar": 1,
+      "beatInBar": 1,
+      "section": "Intro",
+      "palette": "cobalt",
+      "chord": "Bm9",
+      "sourceBar": 1,
+      "fadeSamples": 0
+    },
+    {
+      "sample": 384000,
+      "time": 8,
+      "frame": 480,
+      "beat": 17,
+      "bar": 5,
+      "beatInBar": 1,
+      "section": "Groove",
+      "palette": "jade",
+      "chord": "Em9",
+      "sourceBar": 9,
+      "fadeSamples": 18000
+    },
+    {
+      "sample": 768000,
+      "time": 16,
+      "frame": 960,
+      "beat": 33,
+      "bar": 9,
+      "beatInBar": 1,
+      "section": "Lift",
+      "palette": "acid",
+      "chord": "Bm11",
+      "sourceBar": 13,
+      "fadeSamples": 18000
+    },
+    {
+      "sample": 1344000,
+      "time": 28,
+      "frame": 1680,
+      "beat": 57,
+      "bar": 15,
+      "beatInBar": 1,
+      "section": "Climax",
+      "palette": "cobalt",
+      "chord": "Bm9",
+      "sourceBar": 25,
+      "fadeSamples": 18000
+    }
+  ],
+  "ending": {
+    "sample": 1824000,
+    "time": 38,
+    "frame": 2280,
+    "beat": 77,
+    "bar": 20,
+    "beatInBar": 1,
+    "section": "Climax",
+    "palette": "cobalt",
+    "chord": "Bm9",
+    "sourceBar": "ending"
+  },
+  "beats": [
+    {
+      "sample": 0,
+      "time": 0,
+      "frame": 0,
+      "beat": 1,
+      "bar": 1,
+      "beatInBar": 1,
+      "section": "Intro",
+      "palette": "cobalt",
+      "chord": "Bm9",
+      "sourceBar": 1
+    },
+    {
+      "sample": 24000,
+      "time": 0.5,
+      "frame": 30,
+      "beat": 2,
+      "bar": 1,
+      "beatInBar": 2,
+      "section": "Intro",
+      "palette": "cobalt",
+      "chord": "Bm9",
+      "sourceBar": 1
+    },
+    {
+      "sample": 48000,
+      "time": 1,
+      "frame": 60,
+      "beat": 3,
+      "bar": 1,
+      "beatInBar": 3,
+      "section": "Intro",
+      "palette": "cobalt",
+      "chord": "Bm9",
+      "sourceBar": 1
+    },
+    {
+      "sample": 72000,
+      "time": 1.5,
+      "frame": 90,
+      "beat": 4,
+      "bar": 1,
+      "beatInBar": 4,
+      "section": "Intro",
+      "palette": "cobalt",
+      "chord": "Bm9",
+      "sourceBar": 1
+    },
+    {
+      "sample": 96000,
+      "time": 2,
+      "frame": 120,
+      "beat": 5,
+      "bar": 2,
+      "beatInBar": 1,
+      "section": "Intro",
+      "palette": "cobalt",
+      "chord": "Gmaj7(#11)",
+      "sourceBar": 2
+    },
+    {
+      "sample": 120000,
+      "time": 2.5,
+      "frame": 150,
+      "beat": 6,
+      "bar": 2,
+      "beatInBar": 2,
+      "section": "Intro",
+      "palette": "cobalt",
+      "chord": "Gmaj7(#11)",
+      "sourceBar": 2
+    },
+    {
+      "sample": 144000,
+      "time": 3,
+      "frame": 180,
+      "beat": 7,
+      "bar": 2,
+      "beatInBar": 3,
+      "section": "Intro",
+      "palette": "cobalt",
+      "chord": "Gmaj7(#11)",
+      "sourceBar": 2
+    },
+    {
+      "sample": 168000,
+      "time": 3.5,
+      "frame": 210,
+      "beat": 8,
+      "bar": 2,
+      "beatInBar": 4,
+      "section": "Intro",
+      "palette": "cobalt",
+      "chord": "Gmaj7(#11)",
+      "sourceBar": 2
+    },
+    {
+      "sample": 192000,
+      "time": 4,
+      "frame": 240,
+      "beat": 9,
+      "bar": 3,
+      "beatInBar": 1,
+      "section": "Groove",
+      "palette": "cobalt",
+      "chord": "Em9",
+      "sourceBar": 7
+    },
+    {
+      "sample": 216000,
+      "time": 4.5,
+      "frame": 270,
+      "beat": 10,
+      "bar": 3,
+      "beatInBar": 2,
+      "section": "Groove",
+      "palette": "cobalt",
+      "chord": "Em9",
+      "sourceBar": 7
+    },
+    {
+      "sample": 240000,
+      "time": 5,
+      "frame": 300,
+      "beat": 11,
+      "bar": 3,
+      "beatInBar": 3,
+      "section": "Groove",
+      "palette": "cobalt",
+      "chord": "Em9",
+      "sourceBar": 7
+    },
+    {
+      "sample": 264000,
+      "time": 5.5,
+      "frame": 330,
+      "beat": 12,
+      "bar": 3,
+      "beatInBar": 4,
+      "section": "Groove",
+      "palette": "cobalt",
+      "chord": "Em9",
+      "sourceBar": 7
+    },
+    {
+      "sample": 288000,
+      "time": 6,
+      "frame": 360,
+      "beat": 13,
+      "bar": 4,
+      "beatInBar": 1,
+      "section": "Groove",
+      "palette": "cobalt",
+      "chord": "F#m7(add11)",
+      "sourceBar": 8
+    },
+    {
+      "sample": 312000,
+      "time": 6.5,
+      "frame": 390,
+      "beat": 14,
+      "bar": 4,
+      "beatInBar": 2,
+      "section": "Groove",
+      "palette": "cobalt",
+      "chord": "F#m7(add11)",
+      "sourceBar": 8
+    },
+    {
+      "sample": 336000,
+      "time": 7,
+      "frame": 420,
+      "beat": 15,
+      "bar": 4,
+      "beatInBar": 3,
+      "section": "Groove",
+      "palette": "cobalt",
+      "chord": "F#m7(add11)",
+      "sourceBar": 8
+    },
+    {
+      "sample": 360000,
+      "time": 7.5,
+      "frame": 450,
+      "beat": 16,
+      "bar": 4,
+      "beatInBar": 4,
+      "section": "Groove",
+      "palette": "cobalt",
+      "chord": "F#m7(add11)",
+      "sourceBar": 8
+    },
+    {
+      "sample": 384000,
+      "time": 8,
+      "frame": 480,
+      "beat": 17,
+      "bar": 5,
+      "beatInBar": 1,
+      "section": "Groove",
+      "palette": "jade",
+      "chord": "Em9",
+      "sourceBar": 9
+    },
+    {
+      "sample": 408000,
+      "time": 8.5,
+      "frame": 510,
+      "beat": 18,
+      "bar": 5,
+      "beatInBar": 2,
+      "section": "Groove",
+      "palette": "jade",
+      "chord": "Em9",
+      "sourceBar": 9
+    },
+    {
+      "sample": 432000,
+      "time": 9,
+      "frame": 540,
+      "beat": 19,
+      "bar": 5,
+      "beatInBar": 3,
+      "section": "Groove",
+      "palette": "jade",
+      "chord": "Em9",
+      "sourceBar": 9
+    },
+    {
+      "sample": 456000,
+      "time": 9.5,
+      "frame": 570,
+      "beat": 20,
+      "bar": 5,
+      "beatInBar": 4,
+      "section": "Groove",
+      "palette": "jade",
+      "chord": "Em9",
+      "sourceBar": 9
+    },
+    {
+      "sample": 480000,
+      "time": 10,
+      "frame": 600,
+      "beat": 21,
+      "bar": 6,
+      "beatInBar": 1,
+      "section": "Groove",
+      "palette": "jade",
+      "chord": "Em6/9",
+      "sourceBar": 10
+    },
+    {
+      "sample": 504000,
+      "time": 10.5,
+      "frame": 630,
+      "beat": 22,
+      "bar": 6,
+      "beatInBar": 2,
+      "section": "Groove",
+      "palette": "jade",
+      "chord": "Em6/9",
+      "sourceBar": 10
+    },
+    {
+      "sample": 528000,
+      "time": 11,
+      "frame": 660,
+      "beat": 23,
+      "bar": 6,
+      "beatInBar": 3,
+      "section": "Groove",
+      "palette": "jade",
+      "chord": "Em6/9",
+      "sourceBar": 10
+    },
+    {
+      "sample": 552000,
+      "time": 11.5,
+      "frame": 690,
+      "beat": 24,
+      "bar": 6,
+      "beatInBar": 4,
+      "section": "Groove",
+      "palette": "jade",
+      "chord": "Em6/9",
+      "sourceBar": 10
+    },
+    {
+      "sample": 576000,
+      "time": 12,
+      "frame": 720,
+      "beat": 25,
+      "bar": 7,
+      "beatInBar": 1,
+      "section": "Groove",
+      "palette": "jade",
+      "chord": "Bm9",
+      "sourceBar": 11
+    },
+    {
+      "sample": 600000,
+      "time": 12.5,
+      "frame": 750,
+      "beat": 26,
+      "bar": 7,
+      "beatInBar": 2,
+      "section": "Groove",
+      "palette": "jade",
+      "chord": "Bm9",
+      "sourceBar": 11
+    },
+    {
+      "sample": 624000,
+      "time": 13,
+      "frame": 780,
+      "beat": 27,
+      "bar": 7,
+      "beatInBar": 3,
+      "section": "Groove",
+      "palette": "jade",
+      "chord": "Bm9",
+      "sourceBar": 11
+    },
+    {
+      "sample": 648000,
+      "time": 13.5,
+      "frame": 810,
+      "beat": 28,
+      "bar": 7,
+      "beatInBar": 4,
+      "section": "Groove",
+      "palette": "jade",
+      "chord": "Bm9",
+      "sourceBar": 11
+    },
+    {
+      "sample": 672000,
+      "time": 14,
+      "frame": 840,
+      "beat": 29,
+      "bar": 8,
+      "beatInBar": 1,
+      "section": "Groove",
+      "palette": "jade",
+      "chord": "F#m7(add11)",
+      "sourceBar": 12
+    },
+    {
+      "sample": 696000,
+      "time": 14.5,
+      "frame": 870,
+      "beat": 30,
+      "bar": 8,
+      "beatInBar": 2,
+      "section": "Groove",
+      "palette": "jade",
+      "chord": "F#m7(add11)",
+      "sourceBar": 12
+    },
+    {
+      "sample": 720000,
+      "time": 15,
+      "frame": 900,
+      "beat": 31,
+      "bar": 8,
+      "beatInBar": 3,
+      "section": "Groove",
+      "palette": "jade",
+      "chord": "F#m7(add11)",
+      "sourceBar": 12
+    },
+    {
+      "sample": 744000,
+      "time": 15.5,
+      "frame": 930,
+      "beat": 32,
+      "bar": 8,
+      "beatInBar": 4,
+      "section": "Groove",
+      "palette": "jade",
+      "chord": "F#m7(add11)",
+      "sourceBar": 12
+    },
+    {
+      "sample": 768000,
+      "time": 16,
+      "frame": 960,
+      "beat": 33,
+      "bar": 9,
+      "beatInBar": 1,
+      "section": "Lift",
+      "palette": "acid",
+      "chord": "Bm11",
+      "sourceBar": 13
+    },
+    {
+      "sample": 792000,
+      "time": 16.5,
+      "frame": 990,
+      "beat": 34,
+      "bar": 9,
+      "beatInBar": 2,
+      "section": "Lift",
+      "palette": "acid",
+      "chord": "Bm11",
+      "sourceBar": 13
+    },
+    {
+      "sample": 816000,
+      "time": 17,
+      "frame": 1020,
+      "beat": 35,
+      "bar": 9,
+      "beatInBar": 3,
+      "section": "Lift",
+      "palette": "acid",
+      "chord": "Bm11",
+      "sourceBar": 13
+    },
+    {
+      "sample": 840000,
+      "time": 17.5,
+      "frame": 1050,
+      "beat": 36,
+      "bar": 9,
+      "beatInBar": 4,
+      "section": "Lift",
+      "palette": "acid",
+      "chord": "Bm11",
+      "sourceBar": 13
+    },
+    {
+      "sample": 864000,
+      "time": 18,
+      "frame": 1080,
+      "beat": 37,
+      "bar": 10,
+      "beatInBar": 1,
+      "section": "Lift",
+      "palette": "acid",
+      "chord": "Gmaj7(#11)",
+      "sourceBar": 14
+    },
+    {
+      "sample": 888000,
+      "time": 18.5,
+      "frame": 1110,
+      "beat": 38,
+      "bar": 10,
+      "beatInBar": 2,
+      "section": "Lift",
+      "palette": "acid",
+      "chord": "Gmaj7(#11)",
+      "sourceBar": 14
+    },
+    {
+      "sample": 912000,
+      "time": 19,
+      "frame": 1140,
+      "beat": 39,
+      "bar": 10,
+      "beatInBar": 3,
+      "section": "Lift",
+      "palette": "acid",
+      "chord": "Gmaj7(#11)",
+      "sourceBar": 14
+    },
+    {
+      "sample": 936000,
+      "time": 19.5,
+      "frame": 1170,
+      "beat": 40,
+      "bar": 10,
+      "beatInBar": 4,
+      "section": "Lift",
+      "palette": "acid",
+      "chord": "Gmaj7(#11)",
+      "sourceBar": 14
+    },
+    {
+      "sample": 960000,
+      "time": 20,
+      "frame": 1200,
+      "beat": 41,
+      "bar": 11,
+      "beatInBar": 1,
+      "section": "Lift",
+      "palette": "acid",
+      "chord": "Em9",
+      "sourceBar": 15
+    },
+    {
+      "sample": 984000,
+      "time": 20.5,
+      "frame": 1230,
+      "beat": 42,
+      "bar": 11,
+      "beatInBar": 2,
+      "section": "Lift",
+      "palette": "acid",
+      "chord": "Em9",
+      "sourceBar": 15
+    },
+    {
+      "sample": 1008000,
+      "time": 21,
+      "frame": 1260,
+      "beat": 43,
+      "bar": 11,
+      "beatInBar": 3,
+      "section": "Lift",
+      "palette": "acid",
+      "chord": "Em9",
+      "sourceBar": 15
+    },
+    {
+      "sample": 1032000,
+      "time": 21.5,
+      "frame": 1290,
+      "beat": 44,
+      "bar": 11,
+      "beatInBar": 4,
+      "section": "Lift",
+      "palette": "acid",
+      "chord": "Em9",
+      "sourceBar": 15
+    },
+    {
+      "sample": 1056000,
+      "time": 22,
+      "frame": 1320,
+      "beat": 45,
+      "bar": 12,
+      "beatInBar": 1,
+      "section": "Lift",
+      "palette": "acid",
+      "chord": "F#m7(add11)",
+      "sourceBar": 16
+    },
+    {
+      "sample": 1080000,
+      "time": 22.5,
+      "frame": 1350,
+      "beat": 46,
+      "bar": 12,
+      "beatInBar": 2,
+      "section": "Lift",
+      "palette": "acid",
+      "chord": "F#m7(add11)",
+      "sourceBar": 16
+    },
+    {
+      "sample": 1104000,
+      "time": 23,
+      "frame": 1380,
+      "beat": 47,
+      "bar": 12,
+      "beatInBar": 3,
+      "section": "Lift",
+      "palette": "acid",
+      "chord": "F#m7(add11)",
+      "sourceBar": 16
+    },
+    {
+      "sample": 1128000,
+      "time": 23.5,
+      "frame": 1410,
+      "beat": 48,
+      "bar": 12,
+      "beatInBar": 4,
+      "section": "Lift",
+      "palette": "acid",
+      "chord": "F#m7(add11)",
+      "sourceBar": 16
+    },
+    {
+      "sample": 1152000,
+      "time": 24,
+      "frame": 1440,
+      "beat": 49,
+      "bar": 13,
+      "beatInBar": 1,
+      "section": "Break",
+      "palette": "acid",
+      "chord": "Bm9",
+      "sourceBar": 21
+    },
+    {
+      "sample": 1176000,
+      "time": 24.5,
+      "frame": 1470,
+      "beat": 50,
+      "bar": 13,
+      "beatInBar": 2,
+      "section": "Break",
+      "palette": "acid",
+      "chord": "Bm9",
+      "sourceBar": 21
+    },
+    {
+      "sample": 1200000,
+      "time": 25,
+      "frame": 1500,
+      "beat": 51,
+      "bar": 13,
+      "beatInBar": 3,
+      "section": "Break",
+      "palette": "acid",
+      "chord": "Bm9",
+      "sourceBar": 21
+    },
+    {
+      "sample": 1224000,
+      "time": 25.5,
+      "frame": 1530,
+      "beat": 52,
+      "bar": 13,
+      "beatInBar": 4,
+      "section": "Break",
+      "palette": "acid",
+      "chord": "Bm9",
+      "sourceBar": 21
+    },
+    {
+      "sample": 1248000,
+      "time": 26,
+      "frame": 1560,
+      "beat": 53,
+      "bar": 14,
+      "beatInBar": 1,
+      "section": "Break",
+      "palette": "acid",
+      "chord": "F#m7(add11)",
+      "sourceBar": 24
+    },
+    {
+      "sample": 1272000,
+      "time": 26.5,
+      "frame": 1590,
+      "beat": 54,
+      "bar": 14,
+      "beatInBar": 2,
+      "section": "Break",
+      "palette": "acid",
+      "chord": "F#m7(add11)",
+      "sourceBar": 24
+    },
+    {
+      "sample": 1296000,
+      "time": 27,
+      "frame": 1620,
+      "beat": 55,
+      "bar": 14,
+      "beatInBar": 3,
+      "section": "Break",
+      "palette": "acid",
+      "chord": "F#m7(add11)",
+      "sourceBar": 24
+    },
+    {
+      "sample": 1320000,
+      "time": 27.5,
+      "frame": 1650,
+      "beat": 56,
+      "bar": 14,
+      "beatInBar": 4,
+      "section": "Break",
+      "palette": "acid",
+      "chord": "F#m7(add11)",
+      "sourceBar": 24
+    },
+    {
+      "sample": 1344000,
+      "time": 28,
+      "frame": 1680,
+      "beat": 57,
+      "bar": 15,
+      "beatInBar": 1,
+      "section": "Climax",
+      "palette": "cobalt",
+      "chord": "Bm9",
+      "sourceBar": 25
+    },
+    {
+      "sample": 1368000,
+      "time": 28.5,
+      "frame": 1710,
+      "beat": 58,
+      "bar": 15,
+      "beatInBar": 2,
+      "section": "Climax",
+      "palette": "cobalt",
+      "chord": "Bm9",
+      "sourceBar": 25
+    },
+    {
+      "sample": 1392000,
+      "time": 29,
+      "frame": 1740,
+      "beat": 59,
+      "bar": 15,
+      "beatInBar": 3,
+      "section": "Climax",
+      "palette": "cobalt",
+      "chord": "Bm9",
+      "sourceBar": 25
+    },
+    {
+      "sample": 1416000,
+      "time": 29.5,
+      "frame": 1770,
+      "beat": 60,
+      "bar": 15,
+      "beatInBar": 4,
+      "section": "Climax",
+      "palette": "cobalt",
+      "chord": "Bm9",
+      "sourceBar": 25
+    },
+    {
+      "sample": 1440000,
+      "time": 30,
+      "frame": 1800,
+      "beat": 61,
+      "bar": 16,
+      "beatInBar": 1,
+      "section": "Climax",
+      "palette": "cobalt",
+      "chord": "Gmaj7(#11)",
+      "sourceBar": 26
+    },
+    {
+      "sample": 1464000,
+      "time": 30.5,
+      "frame": 1830,
+      "beat": 62,
+      "bar": 16,
+      "beatInBar": 2,
+      "section": "Climax",
+      "palette": "cobalt",
+      "chord": "Gmaj7(#11)",
+      "sourceBar": 26
+    },
+    {
+      "sample": 1488000,
+      "time": 31,
+      "frame": 1860,
+      "beat": 63,
+      "bar": 16,
+      "beatInBar": 3,
+      "section": "Climax",
+      "palette": "cobalt",
+      "chord": "Gmaj7(#11)",
+      "sourceBar": 26
+    },
+    {
+      "sample": 1512000,
+      "time": 31.5,
+      "frame": 1890,
+      "beat": 64,
+      "bar": 16,
+      "beatInBar": 4,
+      "section": "Climax",
+      "palette": "cobalt",
+      "chord": "Gmaj7(#11)",
+      "sourceBar": 26
+    },
+    {
+      "sample": 1536000,
+      "time": 32,
+      "frame": 1920,
+      "beat": 65,
+      "bar": 17,
+      "beatInBar": 1,
+      "section": "Climax",
+      "palette": "cobalt",
+      "chord": "Em9",
+      "sourceBar": 27
+    },
+    {
+      "sample": 1560000,
+      "time": 32.5,
+      "frame": 1950,
+      "beat": 66,
+      "bar": 17,
+      "beatInBar": 2,
+      "section": "Climax",
+      "palette": "cobalt",
+      "chord": "Em9",
+      "sourceBar": 27
+    },
+    {
+      "sample": 1584000,
+      "time": 33,
+      "frame": 1980,
+      "beat": 67,
+      "bar": 17,
+      "beatInBar": 3,
+      "section": "Climax",
+      "palette": "cobalt",
+      "chord": "Em9",
+      "sourceBar": 27
+    },
+    {
+      "sample": 1608000,
+      "time": 33.5,
+      "frame": 2010,
+      "beat": 68,
+      "bar": 17,
+      "beatInBar": 4,
+      "section": "Climax",
+      "palette": "cobalt",
+      "chord": "Em9",
+      "sourceBar": 27
+    },
+    {
+      "sample": 1632000,
+      "time": 34,
+      "frame": 2040,
+      "beat": 69,
+      "bar": 18,
+      "beatInBar": 1,
+      "section": "Climax",
+      "palette": "cobalt",
+      "chord": "F#m7(add11)",
+      "sourceBar": 28
+    },
+    {
+      "sample": 1656000,
+      "time": 34.5,
+      "frame": 2070,
+      "beat": 70,
+      "bar": 18,
+      "beatInBar": 2,
+      "section": "Climax",
+      "palette": "cobalt",
+      "chord": "F#m7(add11)",
+      "sourceBar": 28
+    },
+    {
+      "sample": 1680000,
+      "time": 35,
+      "frame": 2100,
+      "beat": 71,
+      "bar": 18,
+      "beatInBar": 3,
+      "section": "Climax",
+      "palette": "cobalt",
+      "chord": "F#m7(add11)",
+      "sourceBar": 28
+    },
+    {
+      "sample": 1704000,
+      "time": 35.5,
+      "frame": 2130,
+      "beat": 72,
+      "bar": 18,
+      "beatInBar": 4,
+      "section": "Climax",
+      "palette": "cobalt",
+      "chord": "F#m7(add11)",
+      "sourceBar": 28
+    },
+    {
+      "sample": 1728000,
+      "time": 36,
+      "frame": 2160,
+      "beat": 73,
+      "bar": 19,
+      "beatInBar": 1,
+      "section": "Climax",
+      "palette": "cobalt",
+      "chord": "F#m7(add11)",
+      "sourceBar": 31
+    },
+    {
+      "sample": 1752000,
+      "time": 36.5,
+      "frame": 2190,
+      "beat": 74,
+      "bar": 19,
+      "beatInBar": 2,
+      "section": "Climax",
+      "palette": "cobalt",
+      "chord": "F#m7(add11)",
+      "sourceBar": 31
+    },
+    {
+      "sample": 1776000,
+      "time": 37,
+      "frame": 2220,
+      "beat": 75,
+      "bar": 19,
+      "beatInBar": 3,
+      "section": "Climax",
+      "palette": "cobalt",
+      "chord": "F#m7(add11)",
+      "sourceBar": 31
+    },
+    {
+      "sample": 1800000,
+      "time": 37.5,
+      "frame": 2250,
+      "beat": 76,
+      "bar": 19,
+      "beatInBar": 4,
+      "section": "Climax",
+      "palette": "cobalt",
+      "chord": "F#m7(add11)",
+      "sourceBar": 31
+    },
+    {
+      "sample": 1824000,
+      "time": 38,
+      "frame": 2280,
+      "beat": 77,
+      "bar": 20,
+      "beatInBar": 1,
+      "section": "Climax",
+      "palette": "cobalt",
+      "chord": "Bm9",
+      "sourceBar": "ending"
+    },
+    {
+      "sample": 1848000,
+      "time": 38.5,
+      "frame": 2310,
+      "beat": 78,
+      "bar": 20,
+      "beatInBar": 2,
+      "section": "Climax",
+      "palette": "cobalt",
+      "chord": "Bm9",
+      "sourceBar": "ending"
+    }
+  ],
+  "boundaries": [
+    0,
+    240,
+    480,
+    960,
+    1440,
+    1680,
+    2280,
+    2340
+  ],
+  "attacks": [
+    {
+      "sample": 0,
+      "time": 0,
+      "frame": 0,
+      "voice": "kick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 6240,
+      "time": 0.13,
+      "frame": 7.800000000000001,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 6240,
+      "time": 0.13,
+      "frame": 7.800000000000001,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 12000,
+      "time": 0.25,
+      "frame": 15,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 12000,
+      "time": 0.25,
+      "frame": 15,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 18240,
+      "time": 0.38,
+      "frame": 22.8,
+      "voice": "tick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 24000,
+      "time": 0.5,
+      "frame": 30,
+      "voice": "kick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 24000,
+      "time": 0.5,
+      "frame": 30,
+      "voice": "rim",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 30240,
+      "time": 0.63,
+      "frame": 37.8,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 30240,
+      "time": 0.63,
+      "frame": 37.8,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 36000,
+      "time": 0.75,
+      "frame": 45,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 42240,
+      "time": 0.88,
+      "frame": 52.8,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 42240,
+      "time": 0.88,
+      "frame": 52.8,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 45000,
+      "time": 0.9375,
+      "frame": 56.25,
+      "voice": "tick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 48000,
+      "time": 1,
+      "frame": 60,
+      "voice": "kick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 54240,
+      "time": 1.13,
+      "frame": 67.8,
+      "voice": "tick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 54240,
+      "time": 1.13,
+      "frame": 67.8,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 60000,
+      "time": 1.25,
+      "frame": 75,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 60000,
+      "time": 1.25,
+      "frame": 75,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 66240,
+      "time": 1.38,
+      "frame": 82.8,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 72000,
+      "time": 1.5,
+      "frame": 90,
+      "voice": "kick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 72000,
+      "time": 1.5,
+      "frame": 90,
+      "voice": "rim",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 78240,
+      "time": 1.63,
+      "frame": 97.8,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 78240,
+      "time": 1.63,
+      "frame": 97.8,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 84000,
+      "time": 1.75,
+      "frame": 105,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 90240,
+      "time": 1.88,
+      "frame": 112.8,
+      "voice": "tick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 90240,
+      "time": 1.88,
+      "frame": 112.8,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 96000,
+      "time": 2,
+      "frame": 120,
+      "voice": "kick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 102240,
+      "time": 2.13,
+      "frame": 127.8,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 102240,
+      "time": 2.13,
+      "frame": 127.8,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 108000,
+      "time": 2.25,
+      "frame": 135,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 108000,
+      "time": 2.25,
+      "frame": 135,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 114240,
+      "time": 2.38,
+      "frame": 142.79999999999998,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 114240,
+      "time": 2.38,
+      "frame": 142.79999999999998,
+      "voice": "tick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 120000,
+      "time": 2.5,
+      "frame": 150,
+      "voice": "kick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 120000,
+      "time": 2.5,
+      "frame": 150,
+      "voice": "rim",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 126240,
+      "time": 2.63,
+      "frame": 157.79999999999998,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 132000,
+      "time": 2.75,
+      "frame": 165,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 138240,
+      "time": 2.88,
+      "frame": 172.79999999999998,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 138240,
+      "time": 2.88,
+      "frame": 172.79999999999998,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 141000,
+      "time": 2.9375,
+      "frame": 176.25,
+      "voice": "tick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 144000,
+      "time": 3,
+      "frame": 180,
+      "voice": "kick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 150240,
+      "time": 3.13,
+      "frame": 187.79999999999998,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 150240,
+      "time": 3.13,
+      "frame": 187.79999999999998,
+      "voice": "tick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 150240,
+      "time": 3.13,
+      "frame": 187.79999999999998,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 156000,
+      "time": 3.25,
+      "frame": 195,
+      "voice": "rim",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 156000,
+      "time": 3.25,
+      "frame": 195,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 156000,
+      "time": 3.25,
+      "frame": 195,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 168000,
+      "time": 3.5,
+      "frame": 210,
+      "voice": "kick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 168000,
+      "time": 3.5,
+      "frame": 210,
+      "voice": "rim",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 174240,
+      "time": 3.63,
+      "frame": 217.79999999999998,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 174240,
+      "time": 3.63,
+      "frame": 217.79999999999998,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 180000,
+      "time": 3.75,
+      "frame": 225,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 186240,
+      "time": 3.88,
+      "frame": 232.79999999999998,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 186240,
+      "time": 3.88,
+      "frame": 232.79999999999998,
+      "voice": "tick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 186240,
+      "time": 3.88,
+      "frame": 232.79999999999998,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 192000,
+      "time": 4,
+      "frame": 240,
+      "voice": "kick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 198240,
+      "time": 4.13,
+      "frame": 247.79999999999998,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 198240,
+      "time": 4.13,
+      "frame": 247.79999999999998,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 204000,
+      "time": 4.25,
+      "frame": 255,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 204000,
+      "time": 4.25,
+      "frame": 255,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 210240,
+      "time": 4.38,
+      "frame": 262.8,
+      "voice": "tick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 216000,
+      "time": 4.5,
+      "frame": 270,
+      "voice": "kick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 216000,
+      "time": 4.5,
+      "frame": 270,
+      "voice": "rim",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 222240,
+      "time": 4.63,
+      "frame": 277.8,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 222240,
+      "time": 4.63,
+      "frame": 277.8,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 228000,
+      "time": 4.75,
+      "frame": 285,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 234240,
+      "time": 4.88,
+      "frame": 292.8,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 234240,
+      "time": 4.88,
+      "frame": 292.8,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 237000,
+      "time": 4.9375,
+      "frame": 296.25,
+      "voice": "tick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 240000,
+      "time": 5,
+      "frame": 300,
+      "voice": "kick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 246240,
+      "time": 5.13,
+      "frame": 307.8,
+      "voice": "tick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 246240,
+      "time": 5.13,
+      "frame": 307.8,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 252000,
+      "time": 5.25,
+      "frame": 315,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 252000,
+      "time": 5.25,
+      "frame": 315,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 258240,
+      "time": 5.38,
+      "frame": 322.8,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 264000,
+      "time": 5.5,
+      "frame": 330,
+      "voice": "kick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 264000,
+      "time": 5.5,
+      "frame": 330,
+      "voice": "rim",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 270240,
+      "time": 5.63,
+      "frame": 337.8,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 270240,
+      "time": 5.63,
+      "frame": 337.8,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 276000,
+      "time": 5.75,
+      "frame": 345,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 282240,
+      "time": 5.88,
+      "frame": 352.8,
+      "voice": "kick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 282240,
+      "time": 5.88,
+      "frame": 352.8,
+      "voice": "tick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 282240,
+      "time": 5.88,
+      "frame": 352.8,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 288000,
+      "time": 6,
+      "frame": 360,
+      "voice": "kick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 294240,
+      "time": 6.13,
+      "frame": 367.8,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 294240,
+      "time": 6.13,
+      "frame": 367.8,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 300000,
+      "time": 6.25,
+      "frame": 375,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 300000,
+      "time": 6.25,
+      "frame": 375,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 306240,
+      "time": 6.38,
+      "frame": 382.8,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 306240,
+      "time": 6.38,
+      "frame": 382.8,
+      "voice": "tick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 312000,
+      "time": 6.5,
+      "frame": 390,
+      "voice": "kick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 312000,
+      "time": 6.5,
+      "frame": 390,
+      "voice": "rim",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 318240,
+      "time": 6.63,
+      "frame": 397.8,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 324000,
+      "time": 6.75,
+      "frame": 405,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 330240,
+      "time": 6.88,
+      "frame": 412.8,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 330240,
+      "time": 6.88,
+      "frame": 412.8,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 336000,
+      "time": 7,
+      "frame": 420,
+      "voice": "kick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 342240,
+      "time": 7.13,
+      "frame": 427.8,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 342240,
+      "time": 7.13,
+      "frame": 427.8,
+      "voice": "tick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 342240,
+      "time": 7.13,
+      "frame": 427.8,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 348000,
+      "time": 7.25,
+      "frame": 435,
+      "voice": "kick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 348000,
+      "time": 7.25,
+      "frame": 435,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 348000,
+      "time": 7.25,
+      "frame": 435,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 360000,
+      "time": 7.5,
+      "frame": 450,
+      "voice": "kick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 360000,
+      "time": 7.5,
+      "frame": 450,
+      "voice": "rim",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 366240,
+      "time": 7.63,
+      "frame": 457.8,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 366240,
+      "time": 7.63,
+      "frame": 457.8,
+      "voice": "tick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 366240,
+      "time": 7.63,
+      "frame": 457.8,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 372000,
+      "time": 7.75,
+      "frame": 465,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 375000,
+      "time": 7.8125,
+      "frame": 468.75,
+      "voice": "tick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 378240,
+      "time": 7.88,
+      "frame": 472.8,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 378240,
+      "time": 7.88,
+      "frame": 472.8,
+      "voice": "tick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 378240,
+      "time": 7.88,
+      "frame": 472.8,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 381000,
+      "time": 7.9375,
+      "frame": 476.25,
+      "voice": "tick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 384000,
+      "time": 8,
+      "frame": 480,
+      "voice": "kick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 390240,
+      "time": 8.13,
+      "frame": 487.80000000000007,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 0.72279
+    },
+    {
+      "sample": 390576,
+      "time": 8.137,
+      "frame": 488.22,
+      "voice": "hat",
+      "palette": "jade",
+      "weight": 0.30288
+    },
+    {
+      "sample": 390576,
+      "time": 8.137,
+      "frame": 488.22,
+      "voice": "bit",
+      "palette": "jade",
+      "weight": 0.30288
+    },
+    {
+      "sample": 396000,
+      "time": 8.25,
+      "frame": 495,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 0.25926
+    },
+    {
+      "sample": 396000,
+      "time": 8.25,
+      "frame": 495,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 0.25926
+    },
+    {
+      "sample": 396000,
+      "time": 8.25,
+      "frame": 495,
+      "voice": "hat",
+      "palette": "jade",
+      "weight": 0.74074
+    },
+    {
+      "sample": 402576,
+      "time": 8.387,
+      "frame": 503.22,
+      "voice": "hat",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 402576,
+      "time": 8.387,
+      "frame": 503.22,
+      "voice": "tick",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 408000,
+      "time": 8.5,
+      "frame": 510,
+      "voice": "rim",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 408000,
+      "time": 8.5,
+      "frame": 510,
+      "voice": "bit",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 414576,
+      "time": 8.637,
+      "frame": 518.22,
+      "voice": "kick",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 414576,
+      "time": 8.637,
+      "frame": 518.22,
+      "voice": "hat",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 420000,
+      "time": 8.75,
+      "frame": 525,
+      "voice": "hat",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 426576,
+      "time": 8.887,
+      "frame": 533.22,
+      "voice": "hat",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 426576,
+      "time": 8.887,
+      "frame": 533.22,
+      "voice": "bit",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 429000,
+      "time": 8.9375,
+      "frame": 536.25,
+      "voice": "tick",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 432000,
+      "time": 9,
+      "frame": 540,
+      "voice": "kick",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 438576,
+      "time": 9.137,
+      "frame": 548.22,
+      "voice": "hat",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 438576,
+      "time": 9.137,
+      "frame": 548.22,
+      "voice": "tick",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 438576,
+      "time": 9.137,
+      "frame": 548.22,
+      "voice": "bit",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 444000,
+      "time": 9.25,
+      "frame": 555,
+      "voice": "hat",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 444000,
+      "time": 9.25,
+      "frame": 555,
+      "voice": "bit",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 450576,
+      "time": 9.387,
+      "frame": 563.22,
+      "voice": "kick",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 450576,
+      "time": 9.387,
+      "frame": 563.22,
+      "voice": "hat",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 456000,
+      "time": 9.5,
+      "frame": 570,
+      "voice": "rim",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 462576,
+      "time": 9.637,
+      "frame": 578.22,
+      "voice": "hat",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 462576,
+      "time": 9.637,
+      "frame": 578.22,
+      "voice": "bit",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 468000,
+      "time": 9.75,
+      "frame": 585,
+      "voice": "hat",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 474576,
+      "time": 9.887,
+      "frame": 593.22,
+      "voice": "hat",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 474576,
+      "time": 9.887,
+      "frame": 593.22,
+      "voice": "tick",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 480000,
+      "time": 10,
+      "frame": 600,
+      "voice": "kick",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 486576,
+      "time": 10.137,
+      "frame": 608.22,
+      "voice": "bit",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 492000,
+      "time": 10.25,
+      "frame": 615,
+      "voice": "hat",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 498576,
+      "time": 10.387,
+      "frame": 623.22,
+      "voice": "tick",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 504000,
+      "time": 10.5,
+      "frame": 630,
+      "voice": "rim",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 504000,
+      "time": 10.5,
+      "frame": 630,
+      "voice": "bit",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 510576,
+      "time": 10.637,
+      "frame": 638.22,
+      "voice": "kick",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 516000,
+      "time": 10.75,
+      "frame": 645,
+      "voice": "hat",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 522576,
+      "time": 10.887,
+      "frame": 653.22,
+      "voice": "bit",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 525000,
+      "time": 10.9375,
+      "frame": 656.25,
+      "voice": "tick",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 528000,
+      "time": 11,
+      "frame": 660,
+      "voice": "kick",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 534576,
+      "time": 11.137,
+      "frame": 668.22,
+      "voice": "tick",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 534576,
+      "time": 11.137,
+      "frame": 668.22,
+      "voice": "bit",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 540000,
+      "time": 11.25,
+      "frame": 675,
+      "voice": "rim",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 540000,
+      "time": 11.25,
+      "frame": 675,
+      "voice": "hat",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 540000,
+      "time": 11.25,
+      "frame": 675,
+      "voice": "bit",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 546576,
+      "time": 11.387,
+      "frame": 683.22,
+      "voice": "kick",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 552000,
+      "time": 11.5,
+      "frame": 690,
+      "voice": "rim",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 558576,
+      "time": 11.637,
+      "frame": 698.22,
+      "voice": "bit",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 564000,
+      "time": 11.75,
+      "frame": 705,
+      "voice": "hat",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 570576,
+      "time": 11.887,
+      "frame": 713.22,
+      "voice": "tick",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 576000,
+      "time": 12,
+      "frame": 720,
+      "voice": "kick",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 582576,
+      "time": 12.137,
+      "frame": 728.22,
+      "voice": "hat",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 582576,
+      "time": 12.137,
+      "frame": 728.22,
+      "voice": "bit",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 588000,
+      "time": 12.25,
+      "frame": 735,
+      "voice": "hat",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 594576,
+      "time": 12.387,
+      "frame": 743.22,
+      "voice": "hat",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 594576,
+      "time": 12.387,
+      "frame": 743.22,
+      "voice": "tick",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 600000,
+      "time": 12.5,
+      "frame": 750,
+      "voice": "rim",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 600000,
+      "time": 12.5,
+      "frame": 750,
+      "voice": "bit",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 606576,
+      "time": 12.637,
+      "frame": 758.22,
+      "voice": "kick",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 606576,
+      "time": 12.637,
+      "frame": 758.22,
+      "voice": "hat",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 612000,
+      "time": 12.75,
+      "frame": 765,
+      "voice": "hat",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 618576,
+      "time": 12.887,
+      "frame": 773.22,
+      "voice": "hat",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 618576,
+      "time": 12.887,
+      "frame": 773.22,
+      "voice": "bit",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 621000,
+      "time": 12.9375,
+      "frame": 776.25,
+      "voice": "tick",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 624000,
+      "time": 13,
+      "frame": 780,
+      "voice": "kick",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 630576,
+      "time": 13.137,
+      "frame": 788.22,
+      "voice": "hat",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 630576,
+      "time": 13.137,
+      "frame": 788.22,
+      "voice": "tick",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 630576,
+      "time": 13.137,
+      "frame": 788.22,
+      "voice": "bit",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 636000,
+      "time": 13.25,
+      "frame": 795,
+      "voice": "hat",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 636000,
+      "time": 13.25,
+      "frame": 795,
+      "voice": "bit",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 642576,
+      "time": 13.387,
+      "frame": 803.22,
+      "voice": "kick",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 642576,
+      "time": 13.387,
+      "frame": 803.22,
+      "voice": "hat",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 648000,
+      "time": 13.5,
+      "frame": 810,
+      "voice": "rim",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 654576,
+      "time": 13.637,
+      "frame": 818.22,
+      "voice": "hat",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 654576,
+      "time": 13.637,
+      "frame": 818.22,
+      "voice": "bit",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 660000,
+      "time": 13.75,
+      "frame": 825,
+      "voice": "hat",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 666576,
+      "time": 13.887,
+      "frame": 833.22,
+      "voice": "hat",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 666576,
+      "time": 13.887,
+      "frame": 833.22,
+      "voice": "tick",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 672000,
+      "time": 14,
+      "frame": 840,
+      "voice": "kick",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 678576,
+      "time": 14.137,
+      "frame": 848.22,
+      "voice": "bit",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 684000,
+      "time": 14.25,
+      "frame": 855,
+      "voice": "hat",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 690576,
+      "time": 14.387,
+      "frame": 863.22,
+      "voice": "tick",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 696000,
+      "time": 14.5,
+      "frame": 870,
+      "voice": "rim",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 696000,
+      "time": 14.5,
+      "frame": 870,
+      "voice": "bit",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 702576,
+      "time": 14.637,
+      "frame": 878.22,
+      "voice": "kick",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 708000,
+      "time": 14.75,
+      "frame": 885,
+      "voice": "hat",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 714576,
+      "time": 14.887,
+      "frame": 893.22,
+      "voice": "bit",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 720000,
+      "time": 15,
+      "frame": 900,
+      "voice": "kick",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 726576,
+      "time": 15.137,
+      "frame": 908.22,
+      "voice": "tick",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 726576,
+      "time": 15.137,
+      "frame": 908.22,
+      "voice": "bit",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 732000,
+      "time": 15.25,
+      "frame": 915,
+      "voice": "hat",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 732000,
+      "time": 15.25,
+      "frame": 915,
+      "voice": "bit",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 744000,
+      "time": 15.5,
+      "frame": 930,
+      "voice": "rim",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 750576,
+      "time": 15.637,
+      "frame": 938.22,
+      "voice": "tick",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 750576,
+      "time": 15.637,
+      "frame": 938.22,
+      "voice": "bit",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 756000,
+      "time": 15.75,
+      "frame": 945,
+      "voice": "kick",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 756000,
+      "time": 15.75,
+      "frame": 945,
+      "voice": "hat",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 759000,
+      "time": 15.8125,
+      "frame": 948.75,
+      "voice": "tick",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 762576,
+      "time": 15.887,
+      "frame": 953.22,
+      "voice": "tick",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 765000,
+      "time": 15.9375,
+      "frame": 956.25,
+      "voice": "tick",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 768000,
+      "time": 16,
+      "frame": 960,
+      "voice": "kick",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 774576,
+      "time": 16.137,
+      "frame": 968.22,
+      "voice": "hat",
+      "palette": "jade",
+      "weight": 0.69712
+    },
+    {
+      "sample": 774576,
+      "time": 16.137,
+      "frame": 968.22,
+      "voice": "bit",
+      "palette": "jade",
+      "weight": 0.69712
+    },
+    {
+      "sample": 774816,
+      "time": 16.142,
+      "frame": 968.52,
+      "voice": "hat",
+      "palette": "acid",
+      "weight": 0.32157
+    },
+    {
+      "sample": 774816,
+      "time": 16.142,
+      "frame": 968.52,
+      "voice": "bit",
+      "palette": "acid",
+      "weight": 0.32157
+    },
+    {
+      "sample": 780000,
+      "time": 16.25,
+      "frame": 975,
+      "voice": "hat",
+      "palette": "jade",
+      "weight": 0.25926
+    },
+    {
+      "sample": 780000,
+      "time": 16.25,
+      "frame": 975,
+      "voice": "hat",
+      "palette": "acid",
+      "weight": 0.74074
+    },
+    {
+      "sample": 780000,
+      "time": 16.25,
+      "frame": 975,
+      "voice": "bit",
+      "palette": "acid",
+      "weight": 0.74074
+    },
+    {
+      "sample": 786816,
+      "time": 16.392,
+      "frame": 983.52,
+      "voice": "kick",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 786816,
+      "time": 16.392,
+      "frame": 983.52,
+      "voice": "tick",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 786816,
+      "time": 16.392,
+      "frame": 983.52,
+      "voice": "bit",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 792000,
+      "time": 16.5,
+      "frame": 990,
+      "voice": "rim",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 798816,
+      "time": 16.642,
+      "frame": 998.52,
+      "voice": "hat",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 798816,
+      "time": 16.642,
+      "frame": 998.52,
+      "voice": "bit",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 804000,
+      "time": 16.75,
+      "frame": 1005,
+      "voice": "kick",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 804000,
+      "time": 16.75,
+      "frame": 1005,
+      "voice": "hat",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 810816,
+      "time": 16.892,
+      "frame": 1013.52,
+      "voice": "hat",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 810816,
+      "time": 16.892,
+      "frame": 1013.52,
+      "voice": "bit",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 813000,
+      "time": 16.9375,
+      "frame": 1016.25,
+      "voice": "tick",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 816000,
+      "time": 17,
+      "frame": 1020,
+      "voice": "kick",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 816000,
+      "time": 17,
+      "frame": 1020,
+      "voice": "bit",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 822816,
+      "time": 17.142,
+      "frame": 1028.52,
+      "voice": "hat",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 822816,
+      "time": 17.142,
+      "frame": 1028.52,
+      "voice": "tick",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 828000,
+      "time": 17.25,
+      "frame": 1035,
+      "voice": "rim",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 828000,
+      "time": 17.25,
+      "frame": 1035,
+      "voice": "hat",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 828000,
+      "time": 17.25,
+      "frame": 1035,
+      "voice": "bit",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 834816,
+      "time": 17.392,
+      "frame": 1043.52,
+      "voice": "hat",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 834816,
+      "time": 17.392,
+      "frame": 1043.52,
+      "voice": "bit",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 840000,
+      "time": 17.5,
+      "frame": 1050,
+      "voice": "kick",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 840000,
+      "time": 17.5,
+      "frame": 1050,
+      "voice": "rim",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 846816,
+      "time": 17.642,
+      "frame": 1058.52,
+      "voice": "bit",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 852000,
+      "time": 17.75,
+      "frame": 1065,
+      "voice": "kick",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 852000,
+      "time": 17.75,
+      "frame": 1065,
+      "voice": "hat",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 852000,
+      "time": 17.75,
+      "frame": 1065,
+      "voice": "bit",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 858816,
+      "time": 17.892,
+      "frame": 1073.52,
+      "voice": "hat",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 858816,
+      "time": 17.892,
+      "frame": 1073.52,
+      "voice": "tick",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 858816,
+      "time": 17.892,
+      "frame": 1073.52,
+      "voice": "bit",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 864000,
+      "time": 18,
+      "frame": 1080,
+      "voice": "kick",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 870816,
+      "time": 18.142,
+      "frame": 1088.52,
+      "voice": "hat",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 870816,
+      "time": 18.142,
+      "frame": 1088.52,
+      "voice": "bit",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 876000,
+      "time": 18.25,
+      "frame": 1095,
+      "voice": "hat",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 876000,
+      "time": 18.25,
+      "frame": 1095,
+      "voice": "bit",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 882816,
+      "time": 18.392,
+      "frame": 1103.52,
+      "voice": "kick",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 882816,
+      "time": 18.392,
+      "frame": 1103.52,
+      "voice": "hat",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 882816,
+      "time": 18.392,
+      "frame": 1103.52,
+      "voice": "tick",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 882816,
+      "time": 18.392,
+      "frame": 1103.52,
+      "voice": "bit",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 888000,
+      "time": 18.5,
+      "frame": 1110,
+      "voice": "rim",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 894816,
+      "time": 18.642,
+      "frame": 1118.52,
+      "voice": "hat",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 894816,
+      "time": 18.642,
+      "frame": 1118.52,
+      "voice": "bit",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 900000,
+      "time": 18.75,
+      "frame": 1125,
+      "voice": "kick",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 900000,
+      "time": 18.75,
+      "frame": 1125,
+      "voice": "hat",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 906816,
+      "time": 18.892,
+      "frame": 1133.52,
+      "voice": "bit",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 909000,
+      "time": 18.9375,
+      "frame": 1136.25,
+      "voice": "tick",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 912000,
+      "time": 19,
+      "frame": 1140,
+      "voice": "kick",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 912000,
+      "time": 19,
+      "frame": 1140,
+      "voice": "bit",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 918816,
+      "time": 19.142,
+      "frame": 1148.52,
+      "voice": "hat",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 918816,
+      "time": 19.142,
+      "frame": 1148.52,
+      "voice": "tick",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 924000,
+      "time": 19.25,
+      "frame": 1155,
+      "voice": "rim",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 924000,
+      "time": 19.25,
+      "frame": 1155,
+      "voice": "hat",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 924000,
+      "time": 19.25,
+      "frame": 1155,
+      "voice": "bit",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 930816,
+      "time": 19.392,
+      "frame": 1163.52,
+      "voice": "hat",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 930816,
+      "time": 19.392,
+      "frame": 1163.52,
+      "voice": "bit",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 936000,
+      "time": 19.5,
+      "frame": 1170,
+      "voice": "kick",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 936000,
+      "time": 19.5,
+      "frame": 1170,
+      "voice": "rim",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 942816,
+      "time": 19.642,
+      "frame": 1178.52,
+      "voice": "hat",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 942816,
+      "time": 19.642,
+      "frame": 1178.52,
+      "voice": "bit",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 948000,
+      "time": 19.75,
+      "frame": 1185,
+      "voice": "kick",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 948000,
+      "time": 19.75,
+      "frame": 1185,
+      "voice": "hat",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 948000,
+      "time": 19.75,
+      "frame": 1185,
+      "voice": "bit",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 954816,
+      "time": 19.892,
+      "frame": 1193.52,
+      "voice": "hat",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 954816,
+      "time": 19.892,
+      "frame": 1193.52,
+      "voice": "tick",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 954816,
+      "time": 19.892,
+      "frame": 1193.52,
+      "voice": "bit",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 960000,
+      "time": 20,
+      "frame": 1200,
+      "voice": "kick",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 966816,
+      "time": 20.142,
+      "frame": 1208.52,
+      "voice": "bit",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 972000,
+      "time": 20.25,
+      "frame": 1215,
+      "voice": "hat",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 972000,
+      "time": 20.25,
+      "frame": 1215,
+      "voice": "bit",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 978816,
+      "time": 20.392,
+      "frame": 1223.52,
+      "voice": "kick",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 978816,
+      "time": 20.392,
+      "frame": 1223.52,
+      "voice": "hat",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 978816,
+      "time": 20.392,
+      "frame": 1223.52,
+      "voice": "tick",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 978816,
+      "time": 20.392,
+      "frame": 1223.52,
+      "voice": "bit",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 984000,
+      "time": 20.5,
+      "frame": 1230,
+      "voice": "rim",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 990816,
+      "time": 20.642,
+      "frame": 1238.52,
+      "voice": "hat",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 990816,
+      "time": 20.642,
+      "frame": 1238.52,
+      "voice": "bit",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 996000,
+      "time": 20.75,
+      "frame": 1245,
+      "voice": "kick",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 996000,
+      "time": 20.75,
+      "frame": 1245,
+      "voice": "hat",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1002816,
+      "time": 20.892,
+      "frame": 1253.52,
+      "voice": "hat",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1002816,
+      "time": 20.892,
+      "frame": 1253.52,
+      "voice": "bit",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1005000,
+      "time": 20.9375,
+      "frame": 1256.25,
+      "voice": "tick",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1008000,
+      "time": 21,
+      "frame": 1260,
+      "voice": "kick",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1008000,
+      "time": 21,
+      "frame": 1260,
+      "voice": "bit",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1014816,
+      "time": 21.142,
+      "frame": 1268.52,
+      "voice": "hat",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1014816,
+      "time": 21.142,
+      "frame": 1268.52,
+      "voice": "tick",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1020000,
+      "time": 21.25,
+      "frame": 1275,
+      "voice": "rim",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1020000,
+      "time": 21.25,
+      "frame": 1275,
+      "voice": "hat",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1020000,
+      "time": 21.25,
+      "frame": 1275,
+      "voice": "bit",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1026816,
+      "time": 21.392,
+      "frame": 1283.52,
+      "voice": "bit",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1032000,
+      "time": 21.5,
+      "frame": 1290,
+      "voice": "kick",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1032000,
+      "time": 21.5,
+      "frame": 1290,
+      "voice": "rim",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1038816,
+      "time": 21.642,
+      "frame": 1298.52,
+      "voice": "hat",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1038816,
+      "time": 21.642,
+      "frame": 1298.52,
+      "voice": "bit",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1044000,
+      "time": 21.75,
+      "frame": 1305,
+      "voice": "kick",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1044000,
+      "time": 21.75,
+      "frame": 1305,
+      "voice": "hat",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1044000,
+      "time": 21.75,
+      "frame": 1305,
+      "voice": "bit",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1050816,
+      "time": 21.892,
+      "frame": 1313.52,
+      "voice": "hat",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1050816,
+      "time": 21.892,
+      "frame": 1313.52,
+      "voice": "tick",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1050816,
+      "time": 21.892,
+      "frame": 1313.52,
+      "voice": "bit",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1056000,
+      "time": 22,
+      "frame": 1320,
+      "voice": "kick",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1062816,
+      "time": 22.142,
+      "frame": 1328.52,
+      "voice": "hat",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1062816,
+      "time": 22.142,
+      "frame": 1328.52,
+      "voice": "bit",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1068000,
+      "time": 22.25,
+      "frame": 1335,
+      "voice": "hat",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1068000,
+      "time": 22.25,
+      "frame": 1335,
+      "voice": "bit",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1074816,
+      "time": 22.392,
+      "frame": 1343.52,
+      "voice": "kick",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1074816,
+      "time": 22.392,
+      "frame": 1343.52,
+      "voice": "hat",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1074816,
+      "time": 22.392,
+      "frame": 1343.52,
+      "voice": "tick",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1074816,
+      "time": 22.392,
+      "frame": 1343.52,
+      "voice": "bit",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1080000,
+      "time": 22.5,
+      "frame": 1350,
+      "voice": "rim",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1086816,
+      "time": 22.642,
+      "frame": 1358.52,
+      "voice": "bit",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1092000,
+      "time": 22.75,
+      "frame": 1365,
+      "voice": "kick",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1092000,
+      "time": 22.75,
+      "frame": 1365,
+      "voice": "hat",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1098816,
+      "time": 22.892,
+      "frame": 1373.52,
+      "voice": "hat",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1098816,
+      "time": 22.892,
+      "frame": 1373.52,
+      "voice": "bit",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1104000,
+      "time": 23,
+      "frame": 1380,
+      "voice": "kick",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1104000,
+      "time": 23,
+      "frame": 1380,
+      "voice": "bit",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1110816,
+      "time": 23.142,
+      "frame": 1388.52,
+      "voice": "hat",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1110816,
+      "time": 23.142,
+      "frame": 1388.52,
+      "voice": "tick",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1116000,
+      "time": 23.25,
+      "frame": 1395,
+      "voice": "rim",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1116000,
+      "time": 23.25,
+      "frame": 1395,
+      "voice": "hat",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1116000,
+      "time": 23.25,
+      "frame": 1395,
+      "voice": "bit",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1122816,
+      "time": 23.392,
+      "frame": 1403.52,
+      "voice": "hat",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1122816,
+      "time": 23.392,
+      "frame": 1403.52,
+      "voice": "bit",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1128000,
+      "time": 23.5,
+      "frame": 1410,
+      "voice": "kick",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1128000,
+      "time": 23.5,
+      "frame": 1410,
+      "voice": "rim",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1134816,
+      "time": 23.642,
+      "frame": 1418.52,
+      "voice": "hat",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1134816,
+      "time": 23.642,
+      "frame": 1418.52,
+      "voice": "tick",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1134816,
+      "time": 23.642,
+      "frame": 1418.52,
+      "voice": "bit",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1140000,
+      "time": 23.75,
+      "frame": 1425,
+      "voice": "kick",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1140000,
+      "time": 23.75,
+      "frame": 1425,
+      "voice": "hat",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1140000,
+      "time": 23.75,
+      "frame": 1425,
+      "voice": "bit",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1143000,
+      "time": 23.8125,
+      "frame": 1428.75,
+      "voice": "tick",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1146816,
+      "time": 23.892,
+      "frame": 1433.52,
+      "voice": "tick",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1146816,
+      "time": 23.892,
+      "frame": 1433.52,
+      "voice": "bit",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1149000,
+      "time": 23.9375,
+      "frame": 1436.25,
+      "voice": "tick",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1152000,
+      "time": 24,
+      "frame": 1440,
+      "voice": "kick",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1158816,
+      "time": 24.142,
+      "frame": 1448.52,
+      "voice": "bit",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1164000,
+      "time": 24.25,
+      "frame": 1455,
+      "voice": "hat",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1170816,
+      "time": 24.392,
+      "frame": 1463.52,
+      "voice": "tick",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1176000,
+      "time": 24.5,
+      "frame": 1470,
+      "voice": "bit",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1188000,
+      "time": 24.75,
+      "frame": 1485,
+      "voice": "hat",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1194816,
+      "time": 24.892,
+      "frame": 1493.52,
+      "voice": "bit",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1197000,
+      "time": 24.9375,
+      "frame": 1496.25,
+      "voice": "tick",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1206816,
+      "time": 25.142,
+      "frame": 1508.52,
+      "voice": "tick",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1212000,
+      "time": 25.25,
+      "frame": 1515,
+      "voice": "kick",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1212000,
+      "time": 25.25,
+      "frame": 1515,
+      "voice": "hat",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1212000,
+      "time": 25.25,
+      "frame": 1515,
+      "voice": "bit",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1224000,
+      "time": 25.5,
+      "frame": 1530,
+      "voice": "rim",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1230816,
+      "time": 25.642,
+      "frame": 1538.52,
+      "voice": "bit",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1236000,
+      "time": 25.75,
+      "frame": 1545,
+      "voice": "hat",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1242816,
+      "time": 25.892,
+      "frame": 1553.52,
+      "voice": "tick",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1248000,
+      "time": 26,
+      "frame": 1560,
+      "voice": "kick",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1254816,
+      "time": 26.142,
+      "frame": 1568.52,
+      "voice": "bit",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1260000,
+      "time": 26.25,
+      "frame": 1575,
+      "voice": "hat",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1266816,
+      "time": 26.392,
+      "frame": 1583.52,
+      "voice": "tick",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1272000,
+      "time": 26.5,
+      "frame": 1590,
+      "voice": "bit",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1284000,
+      "time": 26.75,
+      "frame": 1605,
+      "voice": "kick",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1284000,
+      "time": 26.75,
+      "frame": 1605,
+      "voice": "hat",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1290816,
+      "time": 26.892,
+      "frame": 1613.52,
+      "voice": "bit",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1302816,
+      "time": 27.142,
+      "frame": 1628.52,
+      "voice": "tick",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1308000,
+      "time": 27.25,
+      "frame": 1635,
+      "voice": "hat",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1308000,
+      "time": 27.25,
+      "frame": 1635,
+      "voice": "bit",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1320000,
+      "time": 27.5,
+      "frame": 1650,
+      "voice": "rim",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1326816,
+      "time": 27.642,
+      "frame": 1658.52,
+      "voice": "tick",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1326816,
+      "time": 27.642,
+      "frame": 1658.52,
+      "voice": "bit",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1332000,
+      "time": 27.75,
+      "frame": 1665,
+      "voice": "hat",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1335000,
+      "time": 27.8125,
+      "frame": 1668.75,
+      "voice": "tick",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1338816,
+      "time": 27.892,
+      "frame": 1673.52,
+      "voice": "tick",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1341000,
+      "time": 27.9375,
+      "frame": 1676.25,
+      "voice": "tick",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1344000,
+      "time": 28,
+      "frame": 1680,
+      "voice": "kick",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1350240,
+      "time": 28.13,
+      "frame": 1687.8,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 0.27721
+    },
+    {
+      "sample": 1350240,
+      "time": 28.13,
+      "frame": 1687.8,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 0.27721
+    },
+    {
+      "sample": 1350816,
+      "time": 28.142,
+      "frame": 1688.52,
+      "voice": "bit",
+      "palette": "acid",
+      "weight": 0.67843
+    },
+    {
+      "sample": 1356000,
+      "time": 28.25,
+      "frame": 1695,
+      "voice": "hat",
+      "palette": "acid",
+      "weight": 0.25926
+    },
+    {
+      "sample": 1356000,
+      "time": 28.25,
+      "frame": 1695,
+      "voice": "bit",
+      "palette": "acid",
+      "weight": 0.25926
+    },
+    {
+      "sample": 1356000,
+      "time": 28.25,
+      "frame": 1695,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 0.74074
+    },
+    {
+      "sample": 1356000,
+      "time": 28.25,
+      "frame": 1695,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 0.74074
+    },
+    {
+      "sample": 1362240,
+      "time": 28.38,
+      "frame": 1702.8,
+      "voice": "tick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1368000,
+      "time": 28.5,
+      "frame": 1710,
+      "voice": "kick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1368000,
+      "time": 28.5,
+      "frame": 1710,
+      "voice": "rim",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1374240,
+      "time": 28.63,
+      "frame": 1717.8,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1374240,
+      "time": 28.63,
+      "frame": 1717.8,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1380000,
+      "time": 28.75,
+      "frame": 1725,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1386240,
+      "time": 28.88,
+      "frame": 1732.8,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1386240,
+      "time": 28.88,
+      "frame": 1732.8,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1389000,
+      "time": 28.9375,
+      "frame": 1736.25,
+      "voice": "tick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1392000,
+      "time": 29,
+      "frame": 1740,
+      "voice": "kick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1398240,
+      "time": 29.13,
+      "frame": 1747.8,
+      "voice": "tick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1398240,
+      "time": 29.13,
+      "frame": 1747.8,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1404000,
+      "time": 29.25,
+      "frame": 1755,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1404000,
+      "time": 29.25,
+      "frame": 1755,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1410240,
+      "time": 29.38,
+      "frame": 1762.8,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1416000,
+      "time": 29.5,
+      "frame": 1770,
+      "voice": "kick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1416000,
+      "time": 29.5,
+      "frame": 1770,
+      "voice": "rim",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1422240,
+      "time": 29.63,
+      "frame": 1777.8,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1422240,
+      "time": 29.63,
+      "frame": 1777.8,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1428000,
+      "time": 29.75,
+      "frame": 1785,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1434240,
+      "time": 29.88,
+      "frame": 1792.8,
+      "voice": "tick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1434240,
+      "time": 29.88,
+      "frame": 1792.8,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1440000,
+      "time": 30,
+      "frame": 1800,
+      "voice": "kick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1446240,
+      "time": 30.13,
+      "frame": 1807.8,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1446240,
+      "time": 30.13,
+      "frame": 1807.8,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1452000,
+      "time": 30.25,
+      "frame": 1815,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1452000,
+      "time": 30.25,
+      "frame": 1815,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1458240,
+      "time": 30.38,
+      "frame": 1822.8,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1458240,
+      "time": 30.38,
+      "frame": 1822.8,
+      "voice": "tick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1464000,
+      "time": 30.5,
+      "frame": 1830,
+      "voice": "kick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1464000,
+      "time": 30.5,
+      "frame": 1830,
+      "voice": "rim",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1470240,
+      "time": 30.63,
+      "frame": 1837.8,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1476000,
+      "time": 30.75,
+      "frame": 1845,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1482240,
+      "time": 30.88,
+      "frame": 1852.8,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1482240,
+      "time": 30.88,
+      "frame": 1852.8,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1485000,
+      "time": 30.9375,
+      "frame": 1856.25,
+      "voice": "tick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1488000,
+      "time": 31,
+      "frame": 1860,
+      "voice": "kick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1494240,
+      "time": 31.13,
+      "frame": 1867.8,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1494240,
+      "time": 31.13,
+      "frame": 1867.8,
+      "voice": "tick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1494240,
+      "time": 31.13,
+      "frame": 1867.8,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1500000,
+      "time": 31.25,
+      "frame": 1875,
+      "voice": "rim",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1500000,
+      "time": 31.25,
+      "frame": 1875,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1500000,
+      "time": 31.25,
+      "frame": 1875,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1512000,
+      "time": 31.5,
+      "frame": 1890,
+      "voice": "kick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1512000,
+      "time": 31.5,
+      "frame": 1890,
+      "voice": "rim",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1518240,
+      "time": 31.63,
+      "frame": 1897.8,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1518240,
+      "time": 31.63,
+      "frame": 1897.8,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1524000,
+      "time": 31.75,
+      "frame": 1905,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1530240,
+      "time": 31.88,
+      "frame": 1912.8,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1530240,
+      "time": 31.88,
+      "frame": 1912.8,
+      "voice": "tick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1530240,
+      "time": 31.88,
+      "frame": 1912.8,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1536000,
+      "time": 32,
+      "frame": 1920,
+      "voice": "kick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1542240,
+      "time": 32.13,
+      "frame": 1927.8000000000002,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1548000,
+      "time": 32.25,
+      "frame": 1935,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1548000,
+      "time": 32.25,
+      "frame": 1935,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1554240,
+      "time": 32.38,
+      "frame": 1942.8000000000002,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1554240,
+      "time": 32.38,
+      "frame": 1942.8000000000002,
+      "voice": "tick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1560000,
+      "time": 32.5,
+      "frame": 1950,
+      "voice": "kick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1560000,
+      "time": 32.5,
+      "frame": 1950,
+      "voice": "rim",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1566240,
+      "time": 32.63,
+      "frame": 1957.8000000000002,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1566240,
+      "time": 32.63,
+      "frame": 1957.8000000000002,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1572000,
+      "time": 32.75,
+      "frame": 1965,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1578240,
+      "time": 32.88,
+      "frame": 1972.8000000000002,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1581000,
+      "time": 32.9375,
+      "frame": 1976.25,
+      "voice": "tick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1584000,
+      "time": 33,
+      "frame": 1980,
+      "voice": "kick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1590240,
+      "time": 33.13,
+      "frame": 1987.8000000000002,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1590240,
+      "time": 33.13,
+      "frame": 1987.8000000000002,
+      "voice": "tick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1590240,
+      "time": 33.13,
+      "frame": 1987.8000000000002,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1596000,
+      "time": 33.25,
+      "frame": 1995,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1596000,
+      "time": 33.25,
+      "frame": 1995,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1602240,
+      "time": 33.38,
+      "frame": 2002.8000000000002,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1608000,
+      "time": 33.5,
+      "frame": 2010,
+      "voice": "kick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1608000,
+      "time": 33.5,
+      "frame": 2010,
+      "voice": "rim",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1614240,
+      "time": 33.63,
+      "frame": 2017.8000000000002,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1620000,
+      "time": 33.75,
+      "frame": 2025,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1626240,
+      "time": 33.88,
+      "frame": 2032.8000000000002,
+      "voice": "kick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1626240,
+      "time": 33.88,
+      "frame": 2032.8000000000002,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1626240,
+      "time": 33.88,
+      "frame": 2032.8000000000002,
+      "voice": "tick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1626240,
+      "time": 33.88,
+      "frame": 2032.8000000000002,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1632000,
+      "time": 34,
+      "frame": 2040,
+      "voice": "kick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1638240,
+      "time": 34.13,
+      "frame": 2047.8000000000002,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1638240,
+      "time": 34.13,
+      "frame": 2047.8000000000002,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1644000,
+      "time": 34.25,
+      "frame": 2055,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1644000,
+      "time": 34.25,
+      "frame": 2055,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1650240,
+      "time": 34.38,
+      "frame": 2062.8,
+      "voice": "tick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1656000,
+      "time": 34.5,
+      "frame": 2070,
+      "voice": "kick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1656000,
+      "time": 34.5,
+      "frame": 2070,
+      "voice": "rim",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1662240,
+      "time": 34.63,
+      "frame": 2077.8,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1662240,
+      "time": 34.63,
+      "frame": 2077.8,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1668000,
+      "time": 34.75,
+      "frame": 2085,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1674240,
+      "time": 34.88,
+      "frame": 2092.8,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1674240,
+      "time": 34.88,
+      "frame": 2092.8,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1680000,
+      "time": 35,
+      "frame": 2100,
+      "voice": "kick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1686240,
+      "time": 35.13,
+      "frame": 2107.8,
+      "voice": "tick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1686240,
+      "time": 35.13,
+      "frame": 2107.8,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1692000,
+      "time": 35.25,
+      "frame": 2115,
+      "voice": "kick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1692000,
+      "time": 35.25,
+      "frame": 2115,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1692000,
+      "time": 35.25,
+      "frame": 2115,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1698240,
+      "time": 35.38,
+      "frame": 2122.8,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1704000,
+      "time": 35.5,
+      "frame": 2130,
+      "voice": "kick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1704000,
+      "time": 35.5,
+      "frame": 2130,
+      "voice": "rim",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1710240,
+      "time": 35.63,
+      "frame": 2137.8,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1710240,
+      "time": 35.63,
+      "frame": 2137.8,
+      "voice": "tick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1710240,
+      "time": 35.63,
+      "frame": 2137.8,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1716000,
+      "time": 35.75,
+      "frame": 2145,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1719000,
+      "time": 35.8125,
+      "frame": 2148.75,
+      "voice": "tick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1722240,
+      "time": 35.88,
+      "frame": 2152.8,
+      "voice": "tick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1722240,
+      "time": 35.88,
+      "frame": 2152.8,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1725000,
+      "time": 35.9375,
+      "frame": 2156.25,
+      "voice": "tick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1728000,
+      "time": 36,
+      "frame": 2160,
+      "voice": "kick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1734240,
+      "time": 36.13,
+      "frame": 2167.8,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1734240,
+      "time": 36.13,
+      "frame": 2167.8,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1740000,
+      "time": 36.25,
+      "frame": 2175,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1740000,
+      "time": 36.25,
+      "frame": 2175,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1746240,
+      "time": 36.38,
+      "frame": 2182.8,
+      "voice": "tick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1752000,
+      "time": 36.5,
+      "frame": 2190,
+      "voice": "kick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1752000,
+      "time": 36.5,
+      "frame": 2190,
+      "voice": "rim",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1758240,
+      "time": 36.63,
+      "frame": 2197.8,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1758240,
+      "time": 36.63,
+      "frame": 2197.8,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1764000,
+      "time": 36.75,
+      "frame": 2205,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1770240,
+      "time": 36.88,
+      "frame": 2212.8,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1770240,
+      "time": 36.88,
+      "frame": 2212.8,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1773000,
+      "time": 36.9375,
+      "frame": 2216.25,
+      "voice": "tick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1776000,
+      "time": 37,
+      "frame": 2220,
+      "voice": "kick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1782240,
+      "time": 37.13,
+      "frame": 2227.8,
+      "voice": "tick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1782240,
+      "time": 37.13,
+      "frame": 2227.8,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1788000,
+      "time": 37.25,
+      "frame": 2235,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1788000,
+      "time": 37.25,
+      "frame": 2235,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1794240,
+      "time": 37.38,
+      "frame": 2242.8,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1800000,
+      "time": 37.5,
+      "frame": 2250,
+      "voice": "kick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1800000,
+      "time": 37.5,
+      "frame": 2250,
+      "voice": "rim",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1806240,
+      "time": 37.63,
+      "frame": 2257.8,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1806240,
+      "time": 37.63,
+      "frame": 2257.8,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1812000,
+      "time": 37.75,
+      "frame": 2265,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1818240,
+      "time": 37.88,
+      "frame": 2272.8,
+      "voice": "kick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1818240,
+      "time": 37.88,
+      "frame": 2272.8,
+      "voice": "tick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1818240,
+      "time": 37.88,
+      "frame": 2272.8,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1824000,
+      "time": 38,
+      "frame": 2280,
+      "voice": "kick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1830240,
+      "time": 38.13,
+      "frame": 2287.8,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    }
+  ],
+  "nebulaAttacks": [
+    {
+      "sample": 0,
+      "time": 0,
+      "frame": 0,
+      "voice": "kick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 0,
+      "time": 0,
+      "frame": 0,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 6240,
+      "time": 0.13,
+      "frame": 7.800000000000001,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 12000,
+      "time": 0.25,
+      "frame": 15,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 12000,
+      "time": 0.25,
+      "frame": 15,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 18240,
+      "time": 0.38,
+      "frame": 22.8,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 18240,
+      "time": 0.38,
+      "frame": 22.8,
+      "voice": "tick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 18240,
+      "time": 0.38,
+      "frame": 22.8,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 24000,
+      "time": 0.5,
+      "frame": 30,
+      "voice": "rim",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 30240,
+      "time": 0.63,
+      "frame": 37.8,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 30240,
+      "time": 0.63,
+      "frame": 37.8,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 36000,
+      "time": 0.75,
+      "frame": 45,
+      "voice": "kick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 36000,
+      "time": 0.75,
+      "frame": 45,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 36000,
+      "time": 0.75,
+      "frame": 45,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 42240,
+      "time": 0.88,
+      "frame": 52.8,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 48000,
+      "time": 1,
+      "frame": 60,
+      "voice": "kick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 54240,
+      "time": 1.13,
+      "frame": 67.8,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 54240,
+      "time": 1.13,
+      "frame": 67.8,
+      "voice": "tick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 54240,
+      "time": 1.13,
+      "frame": 67.8,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 60000,
+      "time": 1.25,
+      "frame": 75,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 60000,
+      "time": 1.25,
+      "frame": 75,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 66240,
+      "time": 1.38,
+      "frame": 82.8,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 72000,
+      "time": 1.5,
+      "frame": 90,
+      "voice": "rim",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 72000,
+      "time": 1.5,
+      "frame": 90,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 78240,
+      "time": 1.63,
+      "frame": 97.8,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 84000,
+      "time": 1.75,
+      "frame": 105,
+      "voice": "kick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 84000,
+      "time": 1.75,
+      "frame": 105,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 84000,
+      "time": 1.75,
+      "frame": 105,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 90240,
+      "time": 1.88,
+      "frame": 112.8,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 90240,
+      "time": 1.88,
+      "frame": 112.8,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 96000,
+      "time": 2,
+      "frame": 120,
+      "voice": "kick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 96000,
+      "time": 2,
+      "frame": 120,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 108000,
+      "time": 2.25,
+      "frame": 135,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 108000,
+      "time": 2.25,
+      "frame": 135,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 114240,
+      "time": 2.38,
+      "frame": 142.79999999999998,
+      "voice": "tick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 114240,
+      "time": 2.38,
+      "frame": 142.79999999999998,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 120000,
+      "time": 2.5,
+      "frame": 150,
+      "voice": "rim",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 126240,
+      "time": 2.63,
+      "frame": 157.79999999999998,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 132000,
+      "time": 2.75,
+      "frame": 165,
+      "voice": "kick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 132000,
+      "time": 2.75,
+      "frame": 165,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 132000,
+      "time": 2.75,
+      "frame": 165,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 144000,
+      "time": 3,
+      "frame": 180,
+      "voice": "kick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 150240,
+      "time": 3.13,
+      "frame": 187.79999999999998,
+      "voice": "tick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 150240,
+      "time": 3.13,
+      "frame": 187.79999999999998,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 156000,
+      "time": 3.25,
+      "frame": 195,
+      "voice": "rim",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 156000,
+      "time": 3.25,
+      "frame": 195,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 156000,
+      "time": 3.25,
+      "frame": 195,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 168000,
+      "time": 3.5,
+      "frame": 210,
+      "voice": "rim",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 168000,
+      "time": 3.5,
+      "frame": 210,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 180000,
+      "time": 3.75,
+      "frame": 225,
+      "voice": "kick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 180000,
+      "time": 3.75,
+      "frame": 225,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 180000,
+      "time": 3.75,
+      "frame": 225,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 186240,
+      "time": 3.88,
+      "frame": 232.79999999999998,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 192000,
+      "time": 4,
+      "frame": 240,
+      "voice": "kick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 192000,
+      "time": 4,
+      "frame": 240,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 198240,
+      "time": 4.13,
+      "frame": 247.79999999999998,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 204000,
+      "time": 4.25,
+      "frame": 255,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 204000,
+      "time": 4.25,
+      "frame": 255,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 210240,
+      "time": 4.38,
+      "frame": 262.8,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 210240,
+      "time": 4.38,
+      "frame": 262.8,
+      "voice": "tick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 210240,
+      "time": 4.38,
+      "frame": 262.8,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 216000,
+      "time": 4.5,
+      "frame": 270,
+      "voice": "rim",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 222240,
+      "time": 4.63,
+      "frame": 277.8,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 222240,
+      "time": 4.63,
+      "frame": 277.8,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 228000,
+      "time": 4.75,
+      "frame": 285,
+      "voice": "kick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 228000,
+      "time": 4.75,
+      "frame": 285,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 228000,
+      "time": 4.75,
+      "frame": 285,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 234240,
+      "time": 4.88,
+      "frame": 292.8,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 240000,
+      "time": 5,
+      "frame": 300,
+      "voice": "kick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 246240,
+      "time": 5.13,
+      "frame": 307.8,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 246240,
+      "time": 5.13,
+      "frame": 307.8,
+      "voice": "tick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 246240,
+      "time": 5.13,
+      "frame": 307.8,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 252000,
+      "time": 5.25,
+      "frame": 315,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 252000,
+      "time": 5.25,
+      "frame": 315,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 258240,
+      "time": 5.38,
+      "frame": 322.8,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 264000,
+      "time": 5.5,
+      "frame": 330,
+      "voice": "rim",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 264000,
+      "time": 5.5,
+      "frame": 330,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 270240,
+      "time": 5.63,
+      "frame": 337.8,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 276000,
+      "time": 5.75,
+      "frame": 345,
+      "voice": "kick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 276000,
+      "time": 5.75,
+      "frame": 345,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 276000,
+      "time": 5.75,
+      "frame": 345,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 282240,
+      "time": 5.88,
+      "frame": 352.8,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 282240,
+      "time": 5.88,
+      "frame": 352.8,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 288000,
+      "time": 6,
+      "frame": 360,
+      "voice": "kick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 288000,
+      "time": 6,
+      "frame": 360,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 300000,
+      "time": 6.25,
+      "frame": 375,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 300000,
+      "time": 6.25,
+      "frame": 375,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 306240,
+      "time": 6.38,
+      "frame": 382.8,
+      "voice": "tick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 306240,
+      "time": 6.38,
+      "frame": 382.8,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 312000,
+      "time": 6.5,
+      "frame": 390,
+      "voice": "rim",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 318240,
+      "time": 6.63,
+      "frame": 397.8,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 324000,
+      "time": 6.75,
+      "frame": 405,
+      "voice": "kick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 324000,
+      "time": 6.75,
+      "frame": 405,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 324000,
+      "time": 6.75,
+      "frame": 405,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 336000,
+      "time": 7,
+      "frame": 420,
+      "voice": "kick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 342240,
+      "time": 7.13,
+      "frame": 427.8,
+      "voice": "tick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 342240,
+      "time": 7.13,
+      "frame": 427.8,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 348000,
+      "time": 7.25,
+      "frame": 435,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 348000,
+      "time": 7.25,
+      "frame": 435,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 354240,
+      "time": 7.38,
+      "frame": 442.8,
+      "voice": "kick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 360000,
+      "time": 7.5,
+      "frame": 450,
+      "voice": "rim",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 360000,
+      "time": 7.5,
+      "frame": 450,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 366240,
+      "time": 7.63,
+      "frame": 457.8,
+      "voice": "tick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 372000,
+      "time": 7.75,
+      "frame": 465,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 372000,
+      "time": 7.75,
+      "frame": 465,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 375000,
+      "time": 7.8125,
+      "frame": 468.75,
+      "voice": "tick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 378240,
+      "time": 7.88,
+      "frame": 472.8,
+      "voice": "tick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 378240,
+      "time": 7.88,
+      "frame": 472.8,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 381000,
+      "time": 7.9375,
+      "frame": 476.25,
+      "voice": "tick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 384000,
+      "time": 8,
+      "frame": 480,
+      "voice": "kick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 384000,
+      "time": 8,
+      "frame": 480,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 390240,
+      "time": 8.13,
+      "frame": 487.80000000000007,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 0.72279
+    },
+    {
+      "sample": 390576,
+      "time": 8.137,
+      "frame": 488.22,
+      "voice": "hat",
+      "palette": "jade",
+      "weight": 0.30288
+    },
+    {
+      "sample": 396000,
+      "time": 8.25,
+      "frame": 495,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 0.25926
+    },
+    {
+      "sample": 396000,
+      "time": 8.25,
+      "frame": 495,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 0.25926
+    },
+    {
+      "sample": 396000,
+      "time": 8.25,
+      "frame": 495,
+      "voice": "hat",
+      "palette": "jade",
+      "weight": 0.74074
+    },
+    {
+      "sample": 396000,
+      "time": 8.25,
+      "frame": 495,
+      "voice": "bit",
+      "palette": "jade",
+      "weight": 0.74074
+    },
+    {
+      "sample": 402576,
+      "time": 8.387,
+      "frame": 503.22,
+      "voice": "hat",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 402576,
+      "time": 8.387,
+      "frame": 503.22,
+      "voice": "tick",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 402576,
+      "time": 8.387,
+      "frame": 503.22,
+      "voice": "bit",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 408000,
+      "time": 8.5,
+      "frame": 510,
+      "voice": "rim",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 414576,
+      "time": 8.637,
+      "frame": 518.22,
+      "voice": "kick",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 414576,
+      "time": 8.637,
+      "frame": 518.22,
+      "voice": "hat",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 414576,
+      "time": 8.637,
+      "frame": 518.22,
+      "voice": "bit",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 420000,
+      "time": 8.75,
+      "frame": 525,
+      "voice": "hat",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 420000,
+      "time": 8.75,
+      "frame": 525,
+      "voice": "bit",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 426576,
+      "time": 8.887,
+      "frame": 533.22,
+      "voice": "hat",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 432000,
+      "time": 9,
+      "frame": 540,
+      "voice": "kick",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 438576,
+      "time": 9.137,
+      "frame": 548.22,
+      "voice": "hat",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 438576,
+      "time": 9.137,
+      "frame": 548.22,
+      "voice": "tick",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 438576,
+      "time": 9.137,
+      "frame": 548.22,
+      "voice": "bit",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 444000,
+      "time": 9.25,
+      "frame": 555,
+      "voice": "hat",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 444000,
+      "time": 9.25,
+      "frame": 555,
+      "voice": "bit",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 450576,
+      "time": 9.387,
+      "frame": 563.22,
+      "voice": "kick",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 450576,
+      "time": 9.387,
+      "frame": 563.22,
+      "voice": "hat",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 456000,
+      "time": 9.5,
+      "frame": 570,
+      "voice": "rim",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 456000,
+      "time": 9.5,
+      "frame": 570,
+      "voice": "bit",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 462576,
+      "time": 9.637,
+      "frame": 578.22,
+      "voice": "hat",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 468000,
+      "time": 9.75,
+      "frame": 585,
+      "voice": "hat",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 468000,
+      "time": 9.75,
+      "frame": 585,
+      "voice": "bit",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 474576,
+      "time": 9.887,
+      "frame": 593.22,
+      "voice": "hat",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 474576,
+      "time": 9.887,
+      "frame": 593.22,
+      "voice": "bit",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 480000,
+      "time": 10,
+      "frame": 600,
+      "voice": "kick",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 480000,
+      "time": 10,
+      "frame": 600,
+      "voice": "bit",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 492000,
+      "time": 10.25,
+      "frame": 615,
+      "voice": "hat",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 492000,
+      "time": 10.25,
+      "frame": 615,
+      "voice": "bit",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 498576,
+      "time": 10.387,
+      "frame": 623.22,
+      "voice": "tick",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 498576,
+      "time": 10.387,
+      "frame": 623.22,
+      "voice": "bit",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 504000,
+      "time": 10.5,
+      "frame": 630,
+      "voice": "rim",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 510576,
+      "time": 10.637,
+      "frame": 638.22,
+      "voice": "kick",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 510576,
+      "time": 10.637,
+      "frame": 638.22,
+      "voice": "bit",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 516000,
+      "time": 10.75,
+      "frame": 645,
+      "voice": "hat",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 516000,
+      "time": 10.75,
+      "frame": 645,
+      "voice": "bit",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 528000,
+      "time": 11,
+      "frame": 660,
+      "voice": "kick",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 534576,
+      "time": 11.137,
+      "frame": 668.22,
+      "voice": "tick",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 534576,
+      "time": 11.137,
+      "frame": 668.22,
+      "voice": "bit",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 540000,
+      "time": 11.25,
+      "frame": 675,
+      "voice": "rim",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 540000,
+      "time": 11.25,
+      "frame": 675,
+      "voice": "hat",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 540000,
+      "time": 11.25,
+      "frame": 675,
+      "voice": "bit",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 546576,
+      "time": 11.387,
+      "frame": 683.22,
+      "voice": "kick",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 552000,
+      "time": 11.5,
+      "frame": 690,
+      "voice": "rim",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 552000,
+      "time": 11.5,
+      "frame": 690,
+      "voice": "bit",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 564000,
+      "time": 11.75,
+      "frame": 705,
+      "voice": "hat",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 564000,
+      "time": 11.75,
+      "frame": 705,
+      "voice": "bit",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 570576,
+      "time": 11.887,
+      "frame": 713.22,
+      "voice": "bit",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 576000,
+      "time": 12,
+      "frame": 720,
+      "voice": "kick",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 576000,
+      "time": 12,
+      "frame": 720,
+      "voice": "bit",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 582576,
+      "time": 12.137,
+      "frame": 728.22,
+      "voice": "hat",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 588000,
+      "time": 12.25,
+      "frame": 735,
+      "voice": "hat",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 588000,
+      "time": 12.25,
+      "frame": 735,
+      "voice": "bit",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 594576,
+      "time": 12.387,
+      "frame": 743.22,
+      "voice": "hat",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 594576,
+      "time": 12.387,
+      "frame": 743.22,
+      "voice": "tick",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 594576,
+      "time": 12.387,
+      "frame": 743.22,
+      "voice": "bit",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 600000,
+      "time": 12.5,
+      "frame": 750,
+      "voice": "rim",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 606576,
+      "time": 12.637,
+      "frame": 758.22,
+      "voice": "kick",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 606576,
+      "time": 12.637,
+      "frame": 758.22,
+      "voice": "hat",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 606576,
+      "time": 12.637,
+      "frame": 758.22,
+      "voice": "bit",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 612000,
+      "time": 12.75,
+      "frame": 765,
+      "voice": "hat",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 612000,
+      "time": 12.75,
+      "frame": 765,
+      "voice": "bit",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 618576,
+      "time": 12.887,
+      "frame": 773.22,
+      "voice": "hat",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 624000,
+      "time": 13,
+      "frame": 780,
+      "voice": "kick",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 630576,
+      "time": 13.137,
+      "frame": 788.22,
+      "voice": "hat",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 630576,
+      "time": 13.137,
+      "frame": 788.22,
+      "voice": "tick",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 630576,
+      "time": 13.137,
+      "frame": 788.22,
+      "voice": "bit",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 636000,
+      "time": 13.25,
+      "frame": 795,
+      "voice": "hat",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 636000,
+      "time": 13.25,
+      "frame": 795,
+      "voice": "bit",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 642576,
+      "time": 13.387,
+      "frame": 803.22,
+      "voice": "kick",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 642576,
+      "time": 13.387,
+      "frame": 803.22,
+      "voice": "hat",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 648000,
+      "time": 13.5,
+      "frame": 810,
+      "voice": "rim",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 648000,
+      "time": 13.5,
+      "frame": 810,
+      "voice": "bit",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 654576,
+      "time": 13.637,
+      "frame": 818.22,
+      "voice": "hat",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 660000,
+      "time": 13.75,
+      "frame": 825,
+      "voice": "hat",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 660000,
+      "time": 13.75,
+      "frame": 825,
+      "voice": "bit",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 666576,
+      "time": 13.887,
+      "frame": 833.22,
+      "voice": "hat",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 666576,
+      "time": 13.887,
+      "frame": 833.22,
+      "voice": "bit",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 672000,
+      "time": 14,
+      "frame": 840,
+      "voice": "kick",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 672000,
+      "time": 14,
+      "frame": 840,
+      "voice": "bit",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 684000,
+      "time": 14.25,
+      "frame": 855,
+      "voice": "hat",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 684000,
+      "time": 14.25,
+      "frame": 855,
+      "voice": "bit",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 690576,
+      "time": 14.387,
+      "frame": 863.22,
+      "voice": "tick",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 690576,
+      "time": 14.387,
+      "frame": 863.22,
+      "voice": "bit",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 696000,
+      "time": 14.5,
+      "frame": 870,
+      "voice": "rim",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 702576,
+      "time": 14.637,
+      "frame": 878.22,
+      "voice": "kick",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 702576,
+      "time": 14.637,
+      "frame": 878.22,
+      "voice": "bit",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 708000,
+      "time": 14.75,
+      "frame": 885,
+      "voice": "hat",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 708000,
+      "time": 14.75,
+      "frame": 885,
+      "voice": "bit",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 720000,
+      "time": 15,
+      "frame": 900,
+      "voice": "kick",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 726576,
+      "time": 15.137,
+      "frame": 908.22,
+      "voice": "tick",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 726576,
+      "time": 15.137,
+      "frame": 908.22,
+      "voice": "bit",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 732000,
+      "time": 15.25,
+      "frame": 915,
+      "voice": "hat",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 732000,
+      "time": 15.25,
+      "frame": 915,
+      "voice": "bit",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 744000,
+      "time": 15.5,
+      "frame": 930,
+      "voice": "rim",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 744000,
+      "time": 15.5,
+      "frame": 930,
+      "voice": "bit",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 750576,
+      "time": 15.637,
+      "frame": 938.22,
+      "voice": "tick",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 756000,
+      "time": 15.75,
+      "frame": 945,
+      "voice": "kick",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 756000,
+      "time": 15.75,
+      "frame": 945,
+      "voice": "hat",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 756000,
+      "time": 15.75,
+      "frame": 945,
+      "voice": "bit",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 759000,
+      "time": 15.8125,
+      "frame": 948.75,
+      "voice": "tick",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 762576,
+      "time": 15.887,
+      "frame": 953.22,
+      "voice": "tick",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 762576,
+      "time": 15.887,
+      "frame": 953.22,
+      "voice": "bit",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 765000,
+      "time": 15.9375,
+      "frame": 956.25,
+      "voice": "tick",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 768000,
+      "time": 16,
+      "frame": 960,
+      "voice": "kick",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 768000,
+      "time": 16,
+      "frame": 960,
+      "voice": "bit",
+      "palette": "jade",
+      "weight": 1
+    },
+    {
+      "sample": 774576,
+      "time": 16.137,
+      "frame": 968.22,
+      "voice": "hat",
+      "palette": "jade",
+      "weight": 0.69712
+    },
+    {
+      "sample": 774816,
+      "time": 16.142,
+      "frame": 968.52,
+      "voice": "hat",
+      "palette": "acid",
+      "weight": 0.32157
+    },
+    {
+      "sample": 774816,
+      "time": 16.142,
+      "frame": 968.52,
+      "voice": "bit",
+      "palette": "acid",
+      "weight": 0.32157
+    },
+    {
+      "sample": 780000,
+      "time": 16.25,
+      "frame": 975,
+      "voice": "hat",
+      "palette": "jade",
+      "weight": 0.25926
+    },
+    {
+      "sample": 780000,
+      "time": 16.25,
+      "frame": 975,
+      "voice": "bit",
+      "palette": "jade",
+      "weight": 0.25926
+    },
+    {
+      "sample": 780000,
+      "time": 16.25,
+      "frame": 975,
+      "voice": "hat",
+      "palette": "acid",
+      "weight": 0.74074
+    },
+    {
+      "sample": 780000,
+      "time": 16.25,
+      "frame": 975,
+      "voice": "bit",
+      "palette": "acid",
+      "weight": 0.74074
+    },
+    {
+      "sample": 786816,
+      "time": 16.392,
+      "frame": 983.52,
+      "voice": "kick",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 786816,
+      "time": 16.392,
+      "frame": 983.52,
+      "voice": "tick",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 786816,
+      "time": 16.392,
+      "frame": 983.52,
+      "voice": "bit",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 792000,
+      "time": 16.5,
+      "frame": 990,
+      "voice": "rim",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 798816,
+      "time": 16.642,
+      "frame": 998.52,
+      "voice": "hat",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 798816,
+      "time": 16.642,
+      "frame": 998.52,
+      "voice": "bit",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 804000,
+      "time": 16.75,
+      "frame": 1005,
+      "voice": "kick",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 804000,
+      "time": 16.75,
+      "frame": 1005,
+      "voice": "hat",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 810816,
+      "time": 16.892,
+      "frame": 1013.52,
+      "voice": "hat",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 810816,
+      "time": 16.892,
+      "frame": 1013.52,
+      "voice": "bit",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 816000,
+      "time": 17,
+      "frame": 1020,
+      "voice": "kick",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 816000,
+      "time": 17,
+      "frame": 1020,
+      "voice": "bit",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 822816,
+      "time": 17.142,
+      "frame": 1028.52,
+      "voice": "hat",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 822816,
+      "time": 17.142,
+      "frame": 1028.52,
+      "voice": "tick",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 828000,
+      "time": 17.25,
+      "frame": 1035,
+      "voice": "rim",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 828000,
+      "time": 17.25,
+      "frame": 1035,
+      "voice": "hat",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 828000,
+      "time": 17.25,
+      "frame": 1035,
+      "voice": "bit",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 834816,
+      "time": 17.392,
+      "frame": 1043.52,
+      "voice": "hat",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 834816,
+      "time": 17.392,
+      "frame": 1043.52,
+      "voice": "bit",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 840000,
+      "time": 17.5,
+      "frame": 1050,
+      "voice": "kick",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 840000,
+      "time": 17.5,
+      "frame": 1050,
+      "voice": "rim",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 846816,
+      "time": 17.642,
+      "frame": 1058.52,
+      "voice": "bit",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 852000,
+      "time": 17.75,
+      "frame": 1065,
+      "voice": "kick",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 852000,
+      "time": 17.75,
+      "frame": 1065,
+      "voice": "hat",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 852000,
+      "time": 17.75,
+      "frame": 1065,
+      "voice": "bit",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 858816,
+      "time": 17.892,
+      "frame": 1073.52,
+      "voice": "hat",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 858816,
+      "time": 17.892,
+      "frame": 1073.52,
+      "voice": "bit",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 864000,
+      "time": 18,
+      "frame": 1080,
+      "voice": "kick",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 870816,
+      "time": 18.142,
+      "frame": 1088.52,
+      "voice": "hat",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 870816,
+      "time": 18.142,
+      "frame": 1088.52,
+      "voice": "bit",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 876000,
+      "time": 18.25,
+      "frame": 1095,
+      "voice": "hat",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 876000,
+      "time": 18.25,
+      "frame": 1095,
+      "voice": "bit",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 882816,
+      "time": 18.392,
+      "frame": 1103.52,
+      "voice": "kick",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 882816,
+      "time": 18.392,
+      "frame": 1103.52,
+      "voice": "hat",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 882816,
+      "time": 18.392,
+      "frame": 1103.52,
+      "voice": "tick",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 882816,
+      "time": 18.392,
+      "frame": 1103.52,
+      "voice": "bit",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 888000,
+      "time": 18.5,
+      "frame": 1110,
+      "voice": "rim",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 894816,
+      "time": 18.642,
+      "frame": 1118.52,
+      "voice": "hat",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 894816,
+      "time": 18.642,
+      "frame": 1118.52,
+      "voice": "bit",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 900000,
+      "time": 18.75,
+      "frame": 1125,
+      "voice": "kick",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 900000,
+      "time": 18.75,
+      "frame": 1125,
+      "voice": "hat",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 906816,
+      "time": 18.892,
+      "frame": 1133.52,
+      "voice": "bit",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 912000,
+      "time": 19,
+      "frame": 1140,
+      "voice": "kick",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 912000,
+      "time": 19,
+      "frame": 1140,
+      "voice": "bit",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 918816,
+      "time": 19.142,
+      "frame": 1148.52,
+      "voice": "hat",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 918816,
+      "time": 19.142,
+      "frame": 1148.52,
+      "voice": "tick",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 924000,
+      "time": 19.25,
+      "frame": 1155,
+      "voice": "rim",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 924000,
+      "time": 19.25,
+      "frame": 1155,
+      "voice": "hat",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 924000,
+      "time": 19.25,
+      "frame": 1155,
+      "voice": "bit",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 930816,
+      "time": 19.392,
+      "frame": 1163.52,
+      "voice": "hat",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 930816,
+      "time": 19.392,
+      "frame": 1163.52,
+      "voice": "bit",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 936000,
+      "time": 19.5,
+      "frame": 1170,
+      "voice": "kick",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 936000,
+      "time": 19.5,
+      "frame": 1170,
+      "voice": "rim",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 942816,
+      "time": 19.642,
+      "frame": 1178.52,
+      "voice": "hat",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 942816,
+      "time": 19.642,
+      "frame": 1178.52,
+      "voice": "bit",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 948000,
+      "time": 19.75,
+      "frame": 1185,
+      "voice": "kick",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 948000,
+      "time": 19.75,
+      "frame": 1185,
+      "voice": "hat",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 948000,
+      "time": 19.75,
+      "frame": 1185,
+      "voice": "bit",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 954816,
+      "time": 19.892,
+      "frame": 1193.52,
+      "voice": "hat",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 954816,
+      "time": 19.892,
+      "frame": 1193.52,
+      "voice": "bit",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 960000,
+      "time": 20,
+      "frame": 1200,
+      "voice": "kick",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 966816,
+      "time": 20.142,
+      "frame": 1208.52,
+      "voice": "bit",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 972000,
+      "time": 20.25,
+      "frame": 1215,
+      "voice": "hat",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 972000,
+      "time": 20.25,
+      "frame": 1215,
+      "voice": "bit",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 978816,
+      "time": 20.392,
+      "frame": 1223.52,
+      "voice": "kick",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 978816,
+      "time": 20.392,
+      "frame": 1223.52,
+      "voice": "hat",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 978816,
+      "time": 20.392,
+      "frame": 1223.52,
+      "voice": "tick",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 978816,
+      "time": 20.392,
+      "frame": 1223.52,
+      "voice": "bit",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 984000,
+      "time": 20.5,
+      "frame": 1230,
+      "voice": "rim",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 990816,
+      "time": 20.642,
+      "frame": 1238.52,
+      "voice": "hat",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 990816,
+      "time": 20.642,
+      "frame": 1238.52,
+      "voice": "bit",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 996000,
+      "time": 20.75,
+      "frame": 1245,
+      "voice": "kick",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 996000,
+      "time": 20.75,
+      "frame": 1245,
+      "voice": "hat",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1002816,
+      "time": 20.892,
+      "frame": 1253.52,
+      "voice": "hat",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1002816,
+      "time": 20.892,
+      "frame": 1253.52,
+      "voice": "bit",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1008000,
+      "time": 21,
+      "frame": 1260,
+      "voice": "kick",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1008000,
+      "time": 21,
+      "frame": 1260,
+      "voice": "bit",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1014816,
+      "time": 21.142,
+      "frame": 1268.52,
+      "voice": "hat",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1014816,
+      "time": 21.142,
+      "frame": 1268.52,
+      "voice": "tick",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1020000,
+      "time": 21.25,
+      "frame": 1275,
+      "voice": "rim",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1020000,
+      "time": 21.25,
+      "frame": 1275,
+      "voice": "hat",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1020000,
+      "time": 21.25,
+      "frame": 1275,
+      "voice": "bit",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1026816,
+      "time": 21.392,
+      "frame": 1283.52,
+      "voice": "bit",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1032000,
+      "time": 21.5,
+      "frame": 1290,
+      "voice": "kick",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1032000,
+      "time": 21.5,
+      "frame": 1290,
+      "voice": "rim",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1038816,
+      "time": 21.642,
+      "frame": 1298.52,
+      "voice": "hat",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1038816,
+      "time": 21.642,
+      "frame": 1298.52,
+      "voice": "bit",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1044000,
+      "time": 21.75,
+      "frame": 1305,
+      "voice": "kick",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1044000,
+      "time": 21.75,
+      "frame": 1305,
+      "voice": "hat",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1044000,
+      "time": 21.75,
+      "frame": 1305,
+      "voice": "bit",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1050816,
+      "time": 21.892,
+      "frame": 1313.52,
+      "voice": "hat",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1050816,
+      "time": 21.892,
+      "frame": 1313.52,
+      "voice": "bit",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1056000,
+      "time": 22,
+      "frame": 1320,
+      "voice": "kick",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1062816,
+      "time": 22.142,
+      "frame": 1328.52,
+      "voice": "hat",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1062816,
+      "time": 22.142,
+      "frame": 1328.52,
+      "voice": "bit",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1068000,
+      "time": 22.25,
+      "frame": 1335,
+      "voice": "hat",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1068000,
+      "time": 22.25,
+      "frame": 1335,
+      "voice": "bit",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1074816,
+      "time": 22.392,
+      "frame": 1343.52,
+      "voice": "kick",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1074816,
+      "time": 22.392,
+      "frame": 1343.52,
+      "voice": "hat",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1074816,
+      "time": 22.392,
+      "frame": 1343.52,
+      "voice": "tick",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1074816,
+      "time": 22.392,
+      "frame": 1343.52,
+      "voice": "bit",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1080000,
+      "time": 22.5,
+      "frame": 1350,
+      "voice": "rim",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1086816,
+      "time": 22.642,
+      "frame": 1358.52,
+      "voice": "bit",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1092000,
+      "time": 22.75,
+      "frame": 1365,
+      "voice": "kick",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1092000,
+      "time": 22.75,
+      "frame": 1365,
+      "voice": "hat",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1098816,
+      "time": 22.892,
+      "frame": 1373.52,
+      "voice": "hat",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1098816,
+      "time": 22.892,
+      "frame": 1373.52,
+      "voice": "bit",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1104000,
+      "time": 23,
+      "frame": 1380,
+      "voice": "kick",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1104000,
+      "time": 23,
+      "frame": 1380,
+      "voice": "bit",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1110816,
+      "time": 23.142,
+      "frame": 1388.52,
+      "voice": "hat",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1110816,
+      "time": 23.142,
+      "frame": 1388.52,
+      "voice": "tick",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1116000,
+      "time": 23.25,
+      "frame": 1395,
+      "voice": "rim",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1116000,
+      "time": 23.25,
+      "frame": 1395,
+      "voice": "hat",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1116000,
+      "time": 23.25,
+      "frame": 1395,
+      "voice": "bit",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1122816,
+      "time": 23.392,
+      "frame": 1403.52,
+      "voice": "hat",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1122816,
+      "time": 23.392,
+      "frame": 1403.52,
+      "voice": "bit",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1128000,
+      "time": 23.5,
+      "frame": 1410,
+      "voice": "kick",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1128000,
+      "time": 23.5,
+      "frame": 1410,
+      "voice": "rim",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1134816,
+      "time": 23.642,
+      "frame": 1418.52,
+      "voice": "hat",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1134816,
+      "time": 23.642,
+      "frame": 1418.52,
+      "voice": "tick",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1134816,
+      "time": 23.642,
+      "frame": 1418.52,
+      "voice": "bit",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1140000,
+      "time": 23.75,
+      "frame": 1425,
+      "voice": "kick",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1140000,
+      "time": 23.75,
+      "frame": 1425,
+      "voice": "hat",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1140000,
+      "time": 23.75,
+      "frame": 1425,
+      "voice": "bit",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1143000,
+      "time": 23.8125,
+      "frame": 1428.75,
+      "voice": "tick",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1146816,
+      "time": 23.892,
+      "frame": 1433.52,
+      "voice": "tick",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1146816,
+      "time": 23.892,
+      "frame": 1433.52,
+      "voice": "bit",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1149000,
+      "time": 23.9375,
+      "frame": 1436.25,
+      "voice": "tick",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1152000,
+      "time": 24,
+      "frame": 1440,
+      "voice": "kick",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1158816,
+      "time": 24.142,
+      "frame": 1448.52,
+      "voice": "bit",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1164000,
+      "time": 24.25,
+      "frame": 1455,
+      "voice": "hat",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1170816,
+      "time": 24.392,
+      "frame": 1463.52,
+      "voice": "tick",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1176000,
+      "time": 24.5,
+      "frame": 1470,
+      "voice": "bit",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1188000,
+      "time": 24.75,
+      "frame": 1485,
+      "voice": "hat",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1194816,
+      "time": 24.892,
+      "frame": 1493.52,
+      "voice": "bit",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1206816,
+      "time": 25.142,
+      "frame": 1508.52,
+      "voice": "tick",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1212000,
+      "time": 25.25,
+      "frame": 1515,
+      "voice": "kick",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1212000,
+      "time": 25.25,
+      "frame": 1515,
+      "voice": "hat",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1212000,
+      "time": 25.25,
+      "frame": 1515,
+      "voice": "bit",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1224000,
+      "time": 25.5,
+      "frame": 1530,
+      "voice": "rim",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1230816,
+      "time": 25.642,
+      "frame": 1538.52,
+      "voice": "bit",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1236000,
+      "time": 25.75,
+      "frame": 1545,
+      "voice": "hat",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1248000,
+      "time": 26,
+      "frame": 1560,
+      "voice": "kick",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1254816,
+      "time": 26.142,
+      "frame": 1568.52,
+      "voice": "bit",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1260000,
+      "time": 26.25,
+      "frame": 1575,
+      "voice": "hat",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1266816,
+      "time": 26.392,
+      "frame": 1583.52,
+      "voice": "tick",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1272000,
+      "time": 26.5,
+      "frame": 1590,
+      "voice": "bit",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1284000,
+      "time": 26.75,
+      "frame": 1605,
+      "voice": "kick",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1284000,
+      "time": 26.75,
+      "frame": 1605,
+      "voice": "hat",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1290816,
+      "time": 26.892,
+      "frame": 1613.52,
+      "voice": "bit",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1302816,
+      "time": 27.142,
+      "frame": 1628.52,
+      "voice": "tick",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1308000,
+      "time": 27.25,
+      "frame": 1635,
+      "voice": "hat",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1308000,
+      "time": 27.25,
+      "frame": 1635,
+      "voice": "bit",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1320000,
+      "time": 27.5,
+      "frame": 1650,
+      "voice": "rim",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1326816,
+      "time": 27.642,
+      "frame": 1658.52,
+      "voice": "tick",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1326816,
+      "time": 27.642,
+      "frame": 1658.52,
+      "voice": "bit",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1332000,
+      "time": 27.75,
+      "frame": 1665,
+      "voice": "hat",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1335000,
+      "time": 27.8125,
+      "frame": 1668.75,
+      "voice": "tick",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1338816,
+      "time": 27.892,
+      "frame": 1673.52,
+      "voice": "tick",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1341000,
+      "time": 27.9375,
+      "frame": 1676.25,
+      "voice": "tick",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1344000,
+      "time": 28,
+      "frame": 1680,
+      "voice": "kick",
+      "palette": "acid",
+      "weight": 1
+    },
+    {
+      "sample": 1350240,
+      "time": 28.13,
+      "frame": 1687.8,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 0.27721
+    },
+    {
+      "sample": 1350816,
+      "time": 28.142,
+      "frame": 1688.52,
+      "voice": "bit",
+      "palette": "acid",
+      "weight": 0.67843
+    },
+    {
+      "sample": 1356000,
+      "time": 28.25,
+      "frame": 1695,
+      "voice": "hat",
+      "palette": "acid",
+      "weight": 0.25926
+    },
+    {
+      "sample": 1356000,
+      "time": 28.25,
+      "frame": 1695,
+      "voice": "bit",
+      "palette": "acid",
+      "weight": 0.25926
+    },
+    {
+      "sample": 1356000,
+      "time": 28.25,
+      "frame": 1695,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 0.74074
+    },
+    {
+      "sample": 1356000,
+      "time": 28.25,
+      "frame": 1695,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 0.74074
+    },
+    {
+      "sample": 1362240,
+      "time": 28.38,
+      "frame": 1702.8,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1362240,
+      "time": 28.38,
+      "frame": 1702.8,
+      "voice": "tick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1362240,
+      "time": 28.38,
+      "frame": 1702.8,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1368000,
+      "time": 28.5,
+      "frame": 1710,
+      "voice": "kick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1368000,
+      "time": 28.5,
+      "frame": 1710,
+      "voice": "rim",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1374240,
+      "time": 28.63,
+      "frame": 1717.8,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1374240,
+      "time": 28.63,
+      "frame": 1717.8,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1380000,
+      "time": 28.75,
+      "frame": 1725,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1380000,
+      "time": 28.75,
+      "frame": 1725,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1386240,
+      "time": 28.88,
+      "frame": 1732.8,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1392000,
+      "time": 29,
+      "frame": 1740,
+      "voice": "kick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1398240,
+      "time": 29.13,
+      "frame": 1747.8,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1398240,
+      "time": 29.13,
+      "frame": 1747.8,
+      "voice": "tick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1398240,
+      "time": 29.13,
+      "frame": 1747.8,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1404000,
+      "time": 29.25,
+      "frame": 1755,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1404000,
+      "time": 29.25,
+      "frame": 1755,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1410240,
+      "time": 29.38,
+      "frame": 1762.8,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1416000,
+      "time": 29.5,
+      "frame": 1770,
+      "voice": "kick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1416000,
+      "time": 29.5,
+      "frame": 1770,
+      "voice": "rim",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1416000,
+      "time": 29.5,
+      "frame": 1770,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1422240,
+      "time": 29.63,
+      "frame": 1777.8,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1428000,
+      "time": 29.75,
+      "frame": 1785,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1428000,
+      "time": 29.75,
+      "frame": 1785,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1434240,
+      "time": 29.88,
+      "frame": 1792.8,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1434240,
+      "time": 29.88,
+      "frame": 1792.8,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1440000,
+      "time": 30,
+      "frame": 1800,
+      "voice": "kick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1440000,
+      "time": 30,
+      "frame": 1800,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1452000,
+      "time": 30.25,
+      "frame": 1815,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1452000,
+      "time": 30.25,
+      "frame": 1815,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1458240,
+      "time": 30.38,
+      "frame": 1822.8,
+      "voice": "tick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1458240,
+      "time": 30.38,
+      "frame": 1822.8,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1464000,
+      "time": 30.5,
+      "frame": 1830,
+      "voice": "kick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1464000,
+      "time": 30.5,
+      "frame": 1830,
+      "voice": "rim",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1470240,
+      "time": 30.63,
+      "frame": 1837.8,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1476000,
+      "time": 30.75,
+      "frame": 1845,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1476000,
+      "time": 30.75,
+      "frame": 1845,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1488000,
+      "time": 31,
+      "frame": 1860,
+      "voice": "kick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1494240,
+      "time": 31.13,
+      "frame": 1867.8,
+      "voice": "tick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1494240,
+      "time": 31.13,
+      "frame": 1867.8,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1500000,
+      "time": 31.25,
+      "frame": 1875,
+      "voice": "rim",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1500000,
+      "time": 31.25,
+      "frame": 1875,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1500000,
+      "time": 31.25,
+      "frame": 1875,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1512000,
+      "time": 31.5,
+      "frame": 1890,
+      "voice": "kick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1512000,
+      "time": 31.5,
+      "frame": 1890,
+      "voice": "rim",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1512000,
+      "time": 31.5,
+      "frame": 1890,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1524000,
+      "time": 31.75,
+      "frame": 1905,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1524000,
+      "time": 31.75,
+      "frame": 1905,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1530240,
+      "time": 31.88,
+      "frame": 1912.8,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1536000,
+      "time": 32,
+      "frame": 1920,
+      "voice": "kick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1536000,
+      "time": 32,
+      "frame": 1920,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1542240,
+      "time": 32.13,
+      "frame": 1927.8000000000002,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1548000,
+      "time": 32.25,
+      "frame": 1935,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1548000,
+      "time": 32.25,
+      "frame": 1935,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1554240,
+      "time": 32.38,
+      "frame": 1942.8000000000002,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1554240,
+      "time": 32.38,
+      "frame": 1942.8000000000002,
+      "voice": "tick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1554240,
+      "time": 32.38,
+      "frame": 1942.8000000000002,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1560000,
+      "time": 32.5,
+      "frame": 1950,
+      "voice": "kick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1560000,
+      "time": 32.5,
+      "frame": 1950,
+      "voice": "rim",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1566240,
+      "time": 32.63,
+      "frame": 1957.8000000000002,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1566240,
+      "time": 32.63,
+      "frame": 1957.8000000000002,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1572000,
+      "time": 32.75,
+      "frame": 1965,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1572000,
+      "time": 32.75,
+      "frame": 1965,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1578240,
+      "time": 32.88,
+      "frame": 1972.8000000000002,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1584000,
+      "time": 33,
+      "frame": 1980,
+      "voice": "kick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1590240,
+      "time": 33.13,
+      "frame": 1987.8000000000002,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1590240,
+      "time": 33.13,
+      "frame": 1987.8000000000002,
+      "voice": "tick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1590240,
+      "time": 33.13,
+      "frame": 1987.8000000000002,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1596000,
+      "time": 33.25,
+      "frame": 1995,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1596000,
+      "time": 33.25,
+      "frame": 1995,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1602240,
+      "time": 33.38,
+      "frame": 2002.8000000000002,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1608000,
+      "time": 33.5,
+      "frame": 2010,
+      "voice": "kick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1608000,
+      "time": 33.5,
+      "frame": 2010,
+      "voice": "rim",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1608000,
+      "time": 33.5,
+      "frame": 2010,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1614240,
+      "time": 33.63,
+      "frame": 2017.8000000000002,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1620000,
+      "time": 33.75,
+      "frame": 2025,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1620000,
+      "time": 33.75,
+      "frame": 2025,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1626240,
+      "time": 33.88,
+      "frame": 2032.8000000000002,
+      "voice": "kick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1626240,
+      "time": 33.88,
+      "frame": 2032.8000000000002,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1626240,
+      "time": 33.88,
+      "frame": 2032.8000000000002,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1632000,
+      "time": 34,
+      "frame": 2040,
+      "voice": "kick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1632000,
+      "time": 34,
+      "frame": 2040,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1644000,
+      "time": 34.25,
+      "frame": 2055,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1644000,
+      "time": 34.25,
+      "frame": 2055,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1650240,
+      "time": 34.38,
+      "frame": 2062.8,
+      "voice": "tick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1650240,
+      "time": 34.38,
+      "frame": 2062.8,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1656000,
+      "time": 34.5,
+      "frame": 2070,
+      "voice": "kick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1656000,
+      "time": 34.5,
+      "frame": 2070,
+      "voice": "rim",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1662240,
+      "time": 34.63,
+      "frame": 2077.8,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1668000,
+      "time": 34.75,
+      "frame": 2085,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1668000,
+      "time": 34.75,
+      "frame": 2085,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1680000,
+      "time": 35,
+      "frame": 2100,
+      "voice": "kick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1686240,
+      "time": 35.13,
+      "frame": 2107.8,
+      "voice": "tick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1686240,
+      "time": 35.13,
+      "frame": 2107.8,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1692000,
+      "time": 35.25,
+      "frame": 2115,
+      "voice": "kick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1692000,
+      "time": 35.25,
+      "frame": 2115,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1692000,
+      "time": 35.25,
+      "frame": 2115,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1704000,
+      "time": 35.5,
+      "frame": 2130,
+      "voice": "kick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1704000,
+      "time": 35.5,
+      "frame": 2130,
+      "voice": "rim",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1704000,
+      "time": 35.5,
+      "frame": 2130,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1710240,
+      "time": 35.63,
+      "frame": 2137.8,
+      "voice": "tick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1716000,
+      "time": 35.75,
+      "frame": 2145,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1716000,
+      "time": 35.75,
+      "frame": 2145,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1719000,
+      "time": 35.8125,
+      "frame": 2148.75,
+      "voice": "tick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1722240,
+      "time": 35.88,
+      "frame": 2152.8,
+      "voice": "tick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1722240,
+      "time": 35.88,
+      "frame": 2152.8,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1725000,
+      "time": 35.9375,
+      "frame": 2156.25,
+      "voice": "tick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1728000,
+      "time": 36,
+      "frame": 2160,
+      "voice": "kick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1728000,
+      "time": 36,
+      "frame": 2160,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1734240,
+      "time": 36.13,
+      "frame": 2167.8,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1740000,
+      "time": 36.25,
+      "frame": 2175,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1740000,
+      "time": 36.25,
+      "frame": 2175,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1746240,
+      "time": 36.38,
+      "frame": 2182.8,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1746240,
+      "time": 36.38,
+      "frame": 2182.8,
+      "voice": "tick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1746240,
+      "time": 36.38,
+      "frame": 2182.8,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1752000,
+      "time": 36.5,
+      "frame": 2190,
+      "voice": "kick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1752000,
+      "time": 36.5,
+      "frame": 2190,
+      "voice": "rim",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1758240,
+      "time": 36.63,
+      "frame": 2197.8,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1758240,
+      "time": 36.63,
+      "frame": 2197.8,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1764000,
+      "time": 36.75,
+      "frame": 2205,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1764000,
+      "time": 36.75,
+      "frame": 2205,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1770240,
+      "time": 36.88,
+      "frame": 2212.8,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1776000,
+      "time": 37,
+      "frame": 2220,
+      "voice": "kick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1782240,
+      "time": 37.13,
+      "frame": 2227.8,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1782240,
+      "time": 37.13,
+      "frame": 2227.8,
+      "voice": "tick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1782240,
+      "time": 37.13,
+      "frame": 2227.8,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1788000,
+      "time": 37.25,
+      "frame": 2235,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1788000,
+      "time": 37.25,
+      "frame": 2235,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1794240,
+      "time": 37.38,
+      "frame": 2242.8,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1800000,
+      "time": 37.5,
+      "frame": 2250,
+      "voice": "kick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1800000,
+      "time": 37.5,
+      "frame": 2250,
+      "voice": "rim",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1800000,
+      "time": 37.5,
+      "frame": 2250,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1806240,
+      "time": 37.63,
+      "frame": 2257.8,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1812000,
+      "time": 37.75,
+      "frame": 2265,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1812000,
+      "time": 37.75,
+      "frame": 2265,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1818240,
+      "time": 37.88,
+      "frame": 2272.8,
+      "voice": "kick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1818240,
+      "time": 37.88,
+      "frame": 2272.8,
+      "voice": "hat",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1818240,
+      "time": 37.88,
+      "frame": 2272.8,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1824000,
+      "time": 38,
+      "frame": 2280,
+      "voice": "kick",
+      "palette": "cobalt",
+      "weight": 1
+    },
+    {
+      "sample": 1830240,
+      "time": 38.13,
+      "frame": 2287.8,
+      "voice": "bit",
+      "palette": "cobalt",
+      "weight": 1
+    }
+  ]
+}

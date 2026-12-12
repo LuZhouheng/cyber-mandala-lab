@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cyber-Mandala Rig · Final English · Take A</title>
+<link rel="icon" href="data:,">
+<style>
+@font-face{font-family:Barlow;src:url('../fonts/BarlowCondensed-Black.ttf')}
+@font-face{font-family:Plex;src:url('../fonts/IBMPlexMono-Medium.ttf')}
+:root{--blue:#1638d6;--line:#c6ccd8;--ink:#10151e;--white:#f0f4fb}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--white);font:13px/1.4 Plex,monospace}
+main{width:min(94%,1440px,max(940px,146vh));margin:auto;padding:24px 0 36px}
+header,.strip,footer,.credit{display:flex;justify-content:space-between;align-items:center;gap:14px}
+header{border-bottom:1px solid var(--line);padding-bottom:18px}
+h1,h2,p{margin:0;font-weight:400}
+h1{font:clamp(36px,4vw,60px)/1 Barlow,sans-serif;display:flex;align-items:center;gap:.35em}
+h1 svg{width:.8em;height:.8em;stroke:var(--blue);fill:var(--blue)}
+a{color:var(--blue);text-decoration:none;border-bottom:1px solid transparent}
+a:hover,a:focus-visible{border-bottom-color:currentColor}
+.films{display:grid;grid-template-columns:minmax(0,2.37fr) minmax(0,1fr);gap:clamp(22px,3vw,46px)}
+.strip{padding:15px 0 12px}
+.strip h2{font-size:14px}
+b{font-weight:400;color:var(--blue)}
+small{font-size:12px;color:#4d5769}
+video{display:block;width:100%;height:auto;background:#10151e;object-fit:cover;border-radius:10px;box-shadow:0 1px 1px #181e2912,0 10px 27px #18254a12}
+video:fullscreen{object-fit:contain}
+.land video{aspect-ratio:16/9}
+.port video{aspect-ratio:9/16}
+.land{display:flex;flex-direction:column}
+.track{flex:1;display:flex;flex-direction:column;justify-content:center;gap:13px;margin-top:18px;padding:14px 0 0;border-top:1px solid var(--line)}
+.track h2{font:34px/1 Barlow,sans-serif}
+.track h2 span{color:var(--blue);padding-right:8px}
+.mixes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
+.mix{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px}
+.mix a{margin-left:14px}
+audio{width:100%;height:46px;display:block}
+audio::-webkit-media-controls-panel{background:#e6ebf3}
+footer{padding-top:15px;border-top:1px solid var(--line);margin-top:16px}
+footer span{font:25px/1 Barlow,sans-serif;color:var(--blue)}
+sup{font:13px Plex,monospace;vertical-align:top}
+nav{display:flex;gap:22px;flex-wrap:wrap}
+.strip nav{align-items:center;gap:12px}
+a[download]{display:inline-block;padding:6px 11px;border-radius:5px;white-space:nowrap;background:var(--blue);color:#fff;border:0}
+a[download]:hover,a[download]:focus-visible{background:#0c248f}
+.strip,.mix{flex-wrap:wrap;gap:8px}
+@media(min-width:851px) and (max-width:1240px){.port .strip{flex-direction:column;align-items:flex-start}.port .strip nav{width:100%;justify-content:space-between}}
+@media(max-width:370px){.strip nav{width:100%;justify-content:space-between}}
+@media(max-width:1070px){
+.strip h2{font-size:12px}
+.strip nav{gap:8px;font-size:11px}
+.credit small{font-size:11px}
+}
+@media(min-width:851px) and (max-width:1070px){.track h2{font-size:25px}.mixes{gap:14px}.mix{font-size:11px}.mix a{margin-left:6px}.port .strip nav{gap:6px}}
+@media(max-width:850px){
+main{width:min(92%,640px);padding-top:22px}
+.films{display:flex;flex-direction:column;gap:8px}
+header,.credit,footer{align-items:flex-start;flex-direction:column}
+.port{border-top:1px solid var(--line)}
+.port video{width:min(100%,390px);margin:auto}
+h1{font-size:clamp(26px,9vw,50px);gap:.28em}
+.strip h2{font-size:12px}
+body,small{font-size:11px}
+.track{padding:18px 0;gap:12px}
+.mixes{grid-template-columns:1fr;gap:11px}
+.credit{gap:8px}
+.track h2{font-size:30px}
+footer{gap:20px}footer nav{column-gap:14px;row-gap:10px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1><svg viewBox="0 0 64 64" aria-hidden="true">
+    <g id="arm"><path d="M32 23V9h9M24 27 12 20" fill="none" stroke-width="3.5" stroke-linecap="round"/><circle cx="41" cy="9" r="3.5"/><circle cx="12" cy="20" r="3.5"/></g>
+    <use href="#arm" transform="rotate(120 32 32)"/><use href="#arm" transform="rotate(240 32 32)"/><circle cx="32" cy="32" r="4"/>
+  </svg>CYBER-MANDALA RIG</h1>
+  <p><b>FINAL ENGLISH · TAKE A</b> &nbsp; 39 S &nbsp;·&nbsp; 60 FPS &nbsp;·&nbsp; 120 BPM</p>
+</header>
+<div class="films">
+  <section class="land">
+    <div class="strip"><h2><b>16:9</b> &nbsp; 1920 × 1080</h2><nav><a href="promo-landscape-sheet-final.jpg" target="_blank" rel="noopener">Sheet ↗</a><a href="promo-landscape-16x9.mp4" download aria-label="Download landscape MP4">Download MP4 ↓</a></nav></div>
+    <video controls playsinline preload="metadata" aria-label="Landscape film" poster="poster-l.jpg" src="promo-landscape-16x9.mp4"></video>
+    <section class="track">
+      <div class="credit"><h2><span>TAKE A</span> KINETIC SOUNDTRACK</h2><small>4 stems · 13 sounds · 61 cues · 48 kHz stereo</small></div>
+      <div class="mixes">
+        <section>
+          <div class="mix"><b>Landscape mix</b><a href="promo-soundtrack-final-landscape.m4a" download aria-label="Download landscape M4A">Download M4A ↓</a></div>
+          <audio controls preload="metadata" aria-label="Landscape music and sound effects" src="promo-soundtrack-final-landscape.m4a"></audio>
+        </section>
+        <section>
+          <div class="mix"><b>Portrait mix</b><a href="promo-soundtrack-final-portrait.m4a" download aria-label="Download portrait M4A">Download M4A ↓</a></div>
+          <audio controls preload="metadata" aria-label="Portrait music and sound effects" src="promo-soundtrack-final-portrait.m4a"></audio>
+        </section>
+      </div>
+    </section>
+  </section>
+  <section class="port">
+    <div class="strip"><h2><b>9:16</b> &nbsp; 1080 × 1920</h2><nav><a href="promo-portrait-sheet-final.jpg" target="_blank" rel="noopener">Sheet ↗</a><a href="promo-portrait-9x16.mp4" download aria-label="Download portrait MP4">Download MP4 ↓</a></nav></div>
+    <video controls playsinline preload="metadata" aria-label="Portrait film" poster="poster-p.jpg" src="promo-portrait-9x16.mp4"></video>
+  </section>
+</div>
+<footer>
+  <span>ZHOUHENG<sup>©12</sup></span>
+  <nav><a href="../">Live Interactive Experience ↗</a><a href="../compare/">Audio Comparison ↗</a></nav>
+</footer>
+</main>
+<script>
+const players = document.querySelectorAll('video,audio')
+players.forEach(player => player.addEventListener('play', () => {
+  players.forEach(other => { if (player !== other) other.pause() })
+}))
+</script>
+</body>
+</html>

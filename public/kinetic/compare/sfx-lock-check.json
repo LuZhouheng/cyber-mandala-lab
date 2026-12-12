@@ -1,0 +1,124 @@
+{
+  "sampleRate": 48000,
+  "count": 13,
+  "method": "The original 24-bit PCM sources match the locked renders for both synths. Browser previews use AAC.",
+  "checks": [
+    {
+      "cue": "sound-on",
+      "frames": 103200,
+      "pulseEqualsNebula": true,
+      "identical": true,
+      "lockedSourceSHA256": "f5825a10c55b977fd4cff0e7290885cd76d1cb5b1ce6441ff8b373ab7678c697",
+      "file": "sfx/sound-on.m4a",
+      "aacSHA256": "4e998854f1f0c8e2d4728ba375a3e115abab2cd4499bdea30fa56e2a6d138b67"
+    },
+    {
+      "cue": "orbit-tick",
+      "frames": 40800,
+      "pulseEqualsNebula": true,
+      "identical": true,
+      "lockedSourceSHA256": "617c69173aba8d50de3e2d3ab91985c0bb9f4144d0a9dc4602496aa51f695401",
+      "file": "sfx/orbit-tick.m4a",
+      "aacSHA256": "0689cf9f75c1758e593547575749e79bc45c84a2bdbb9b07896f4844eb57140f"
+    },
+    {
+      "cue": "orbit-release",
+      "frames": 84000,
+      "pulseEqualsNebula": true,
+      "identical": true,
+      "lockedSourceSHA256": "b60bb9907169b3145b8062bd1adcdb142e00ffa46c768f8766e722f7cfe640b5",
+      "file": "sfx/orbit-release.m4a",
+      "aacSHA256": "a613b2d86437cc50c721901aaf4f605d3f525d7de09be6bb32628038cd05249b"
+    },
+    {
+      "cue": "cam-totem",
+      "frames": 103200,
+      "pulseEqualsNebula": true,
+      "identical": true,
+      "lockedSourceSHA256": "6f87fce433dd87dbd901d3843c8a630ddff6d84e333c7d83170f0d7fb5378c1a",
+      "file": "sfx/cam-totem.m4a",
+      "aacSHA256": "2fa19cecbb0a103ab9a0e614bea801a526ff37b0bf24a759cad8a2c9f03a3cd5"
+    },
+    {
+      "cue": "cam-joints",
+      "frames": 103200,
+      "pulseEqualsNebula": true,
+      "identical": true,
+      "lockedSourceSHA256": "6f06f8eff5334155bec9fe80680e8de71b541ad9d0915f347a3ea77eb42676ab",
+      "file": "sfx/cam-joints.m4a",
+      "aacSHA256": "9e5ae8ef68db739f53d91f05b8ef2e95f93dd32b75222031d46cbac16d0c236c"
+    },
+    {
+      "cue": "cam-crown",
+      "frames": 103200,
+      "pulseEqualsNebula": true,
+      "identical": true,
+      "lockedSourceSHA256": "b7c83944252c474113fbf83c86d42a5e2198be123b2fd1d0296990573b88fa7f",
+      "file": "sfx/cam-crown.m4a",
+      "aacSHA256": "31206d21810974728beda70d19806369b3c3b4e4fcbed064a0b241c678b67b5a"
+    },
+    {
+      "cue": "palette-cobalt",
+      "frames": 84000,
+      "pulseEqualsNebula": true,
+      "identical": true,
+      "lockedSourceSHA256": "79c46dce1ea40e2a2ef311e186c24f783e1a306b1cf20cc430e9f052954a79d5",
+      "file": "sfx/palette-cobalt.m4a",
+      "aacSHA256": "1f39aa27ff6901e9c00b2551a1e33f87e6a0d307e0c53b8e2a79cfb6fa359767"
+    },
+    {
+      "cue": "palette-jade",
+      "frames": 84000,
+      "pulseEqualsNebula": true,
+      "identical": true,
+      "lockedSourceSHA256": "ee3c22043631caab6ec3f0ced62c0cdcd8d0c57990b9904ccfa4a462e80b7ca7",
+      "file": "sfx/palette-jade.m4a",
+      "aacSHA256": "6224d0bf440f81172b46ffe62a798adf00f97e923d6bd59c7d086e9a14bf8e4c"
+    },
+    {
+      "cue": "palette-acid",
+      "frames": 84000,
+      "pulseEqualsNebula": true,
+      "identical": true,
+      "lockedSourceSHA256": "09791eec0286f5a04e2799eb2abcf6bcbfe9151ccde4436e48c0e06da5131201",
+      "file": "sfx/palette-acid.m4a",
+      "aacSHA256": "8fda342ee5df5f192d6d52ece5a159a0e3f17c2ab96071ae5f9cc593c1080414"
+    },
+    {
+      "cue": "works-open",
+      "frames": 84000,
+      "pulseEqualsNebula": true,
+      "identical": true,
+      "lockedSourceSHA256": "b92615d53b8aa0b6249dc73cac880774e4f76f713e62a3ee3d1a4a0169cf2f35",
+      "file": "sfx/works-open.m4a",
+      "aacSHA256": "1388a95264fa53a83846cadd5e5caa542fc121b2baf31b10ebb32e4cc44a4ede"
+    },
+    {
+      "cue": "works-card",
+      "frames": 48000,
+      "pulseEqualsNebula": true,
+      "identical": true,
+      "lockedSourceSHA256": "71fac872155c3f4fcebdfe591cee585e96e149ac5aa649c5c65fce84bd4990bd",
+      "file": "sfx/works-card.m4a",
+      "aacSHA256": "86054365e32e66e49ceab571d5e0f1919347a35ea779878550021fa021e8de2a"
+    },
+    {
+      "cue": "works-detail",
+      "frames": 84000,
+      "pulseEqualsNebula": true,
+      "identical": true,
+      "lockedSourceSHA256": "5ba66c07a54a8fc7a4c42b05418d9cbacfb5cd1f856a907bfb342f406fad0afe",
+      "file": "sfx/works-detail.m4a",
+      "aacSHA256": "1c9768bb47815b320b4b8ee4cfa84857d13441a9d81d740cf96246b80e2358a5"
+    },
+    {
+      "cue": "works-close",
+      "frames": 84000,
+      "pulseEqualsNebula": true,
+      "identical": true,
+      "lockedSourceSHA256": "3dcee972a9829d047e41005d58146e59b5cc024f5f5d532d9703bf6873820df9",
+      "file": "sfx/works-close.m4a",
+      "aacSHA256": "1a63a10cbb1e6bd4308373a3819763b55a3a05fcb4f3896218986436a69914d6"
+    }
+  ]
+}

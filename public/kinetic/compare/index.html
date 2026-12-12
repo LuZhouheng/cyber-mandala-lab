@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="data:,">
-<title>千手算龛 · 版本对照</title>
+<title>千手算龛 · Kinetic 合成器试听</title>
 <style>
 @font-face{font-family:Barlow;src:url(../fonts/BarlowCondensed-Black.ttf)}
 @font-face{font-family:Plex;src:url(../fonts/IBMPlexMono-Medium.ttf)}
@@ -48,6 +48,20 @@ p{font-size:14px;color:#536178}
 .player{padding:24px;border:1px solid #d4dce9;border-radius:16px;background:#fff;min-width:0}
 .player .mono{color:var(--blue)}
 .player a{display:inline-block;margin-top:6px}
+.player .tabs{margin:14px 0 4px;max-width:100%;border-radius:20px}
+.player p{padding-top:6px}
+#mix,#full{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-radius:16px;background:#f5f7fb}
+#full{grid-template-columns:repeat(4,minmax(0,1fr))}
+.player button{padding:11px 3px;border-radius:11px}
+.player button[aria-pressed=true]::before{content:'▸ ';font-weight:bold}
+@media(max-width:1000px){#full button{font-size:11px}}
+@media(max-width:385px){#full button{font-size:10px}}
+@media(max-width:340px){#full{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#sfx{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+#sfx button{background:white;border:1px solid var(--line);border-radius:9px}
+#sfx button:hover{border-color:var(--blue);color:var(--blue)}
+#sfx button[aria-pressed=true]{border-color:var(--blue);background:var(--blue);color:white}
+#sfx button::before{content:'▸';padding-right:8px}
 footer{padding-top:20px;color:#586780}
 @media(max-width:860px){
   header nav{gap:12px}mark{font-size:24px}.tools{gap:8px}
@@ -66,11 +80,38 @@ footer{padding-top:20px;color:#586780}
 <main>
 <header>
   <mark>ZHOUHENG<sup>©12</sup></mark>
-  <nav><a href="#stills">画面</a><a href="#motion">动态</a><a href="#sound">声音</a></nav>
-  <nav><a href="../../" target="_blank" rel="noopener">打开封版 ↗</a><a href="../" target="_blank" rel="noopener">打开 KINETIC ↗</a></nav>
+  <nav><a href="#sound">配乐</a><a href="#effects">音效</a><a href="#stills">画面</a><a href="#motion">动态</a></nav>
+  <nav><a href="../../" target="_blank" rel="noopener">打开封版 ↗</a><a href="../" target="_blank" rel="noopener">试玩 A ↗</a><a href="../?synth=nebula" target="_blank" rel="noopener">试玩 B ↗</a><a href="../reel/">全英文宣发片 ↗</a></nav>
 </header>
+<section id="sound">
+  <div class="key"><h1><i>01</i>合成器对听</h1><span class="mono blue">48 kHz &nbsp; / &nbsp; STEREO</span></div>
+  <div class="rule"></div>
+  <div class="pair">
+    <div class="player">
+      <div class="mono">10 s &nbsp; / &nbsp; LOOP &nbsp; / &nbsp; −15.0 LUFS</div>
+      <div class="tabs" id="mix" role="group" aria-label="切换版本"></div>
+      <p id="mixName" aria-live="polite">Take A · 深穹脉冲 · 神秘合成器 Pop</p>
+      <audio controls loop preload="auto" aria-label="等响度切片" src="clips/takeA.m4a"></audio>
+      <p>点版本即播放。切换时保留进度，每 10 秒循环。</p>
+      <a id="track" href="clips/takeA.m4a" download>下载当前切片 ↓</a>
+    </div>
+    <div class="player">
+      <div class="mono">KINETIC &nbsp; / &nbsp; 120 BPM &nbsp; / &nbsp; WEB AUDIO</div>
+      <div class="tabs" id="full" role="group" aria-label="切换完整配乐及实录"></div>
+      <p id="fullName" aria-live="polite">Take A · 冰川克莱因 · 32 小节循环</p>
+      <audio controls preload="metadata" aria-label="完整配乐及实录" src="takeA-cobalt-full.m4a"></audio>
+      <p>整曲 64 秒，底乐 39 秒，网页实录 32 秒。</p>
+      <a id="arcLink" href="takeA-cobalt-full.m4a" download>下载当前音轨 ↓</a>
+    </div>
+  </div>
+</section>
+<section id="effects">
+  <div class="key"><h2><i>02</i>交互音效</h2><span class="mono blue">13 LOCKED &nbsp; / &nbsp; AAC</span></div>
+  <p>可单听，也可叠加在配乐上。<a href="sfx-lock-check.json" target="_blank" rel="noopener">查看 13 项音效校验 ↗</a></p>
+  <div id="sfx" role="group" aria-label="交互音效试听"></div>
+</section>
 <section id="stills">
-  <div class="key"><h1><i>01</i>同机位对照</h1>
+  <div class="key"><h2><i>03</i>同机位对照</h2>
     <div class="tools">
       <div class="tabs" id="size" role="group" aria-label="视口"></div>
       <div class="tabs" id="shot" role="group" aria-label="机位与配色"></div>
@@ -86,32 +127,16 @@ footer{padding-top:20px;color:#586780}
   </div>
 </section>
 <section id="motion">
-  <div class="key"><h2><i>02</i>镜头与律动</h2><a href="motion-depth-strip.webp" target="_blank">时序连拍 ↗</a></div>
-  <p>两段实录使用相同的操作时序。同步播放时听新版配乐，拖动进度条可对照同一时刻。</p>
+  <div class="key"><h2><i>04</i>历史镜头对照</h2><a href="motion-depth-strip.webp" target="_blank">时序连拍 ↗</a></div>
+  <p>两段历史实录使用相同的操作时序。同步播放时保留上一版 Kinetic 的原声。新版配乐见上方试听区。</p>
   <div class="pair movie">
     <figure><figcaption>V1.2.0<a href="v120-demo.mp4" target="_blank">单独播放 ↗</a></figcaption><video playsinline preload="metadata" muted src="v120-demo.mp4" poster="shots/v120-900-cobalt.webp"></video></figure>
     <figure><figcaption>KINETIC<a href="kinetic-demo.mp4" target="_blank">单独播放 ↗</a></figcaption><video playsinline preload="metadata" src="kinetic-demo.mp4" poster="shots/kinetic-900-cobalt.webp"></video></figure>
   </div>
   <div class="timebar"><button id="play">同步播放</button><input id="time" type="range" min="0" max="32.8" step=".0166666667" value="0" aria-label="影片时间"><output class="mono">00.00 / 32.80 s</output></div>
 </section>
-<section id="sound">
-  <div class="key"><h2><i>03</i>等响度试听</h2><span class="mono blue">48 kHz &nbsp; / &nbsp; STEREO</span></div>
-  <p>四段 18 秒切片已匹配到约 −15 LUFS。切换音轨保留播放位置。完整乐章使用新版 Cobalt 实录。</p>
-  <div class="pair">
-    <div class="player">
-      <div class="tabs" id="mix" role="group" aria-label="切换试听"></div>
-      <audio controls preload="metadata" src="kinetic-cobalt.m4a"></audio>
-      <a id="track" href="kinetic-cobalt.m4a" download>下载当前切片 ↓</a>
-    </div>
-    <div class="player">
-      <div class="mono">COBALT &nbsp; / &nbsp; 32 BARS &nbsp; / &nbsp; 102.4 BPM</div>
-      <audio controls preload="metadata" src="kinetic-full-arc.m4a"></audio>
-      <a href="kinetic-full-arc.m4a" download>下载完整 75 秒乐章 ↓</a>
-    </div>
-  </div>
-</section>
 <footer><span class="mono">CHROME &nbsp; / &nbsp; APPLE M1 &nbsp; / &nbsp; ANGLE METAL</span>
-  <nav><a href="audio.json" target="_blank">声音数据 ↗</a><a href="kinetic-demo-ffprobe.json" target="_blank">录屏参数 ↗</a></nav>
+  <nav><a href="audio-metrics.json" target="_blank">声音数据 ↗</a><a href="beats-manifest.json" target="_blank">39 秒节拍表 ↗</a></nav>
 </footer>
 </main>
 <script>
@@ -160,12 +185,42 @@ now.ontimeupdate=()=>{
 now.onended=pause;
 clip.onplay=()=>{pause();arc.pause()};
 arc.onplay=()=>{pause();clip.pause()};
-tabs('#mix',{'v120-ref':'V1.2.0','kinetic-cobalt':'COBALT','kinetic-jade':'JADE','kinetic-acid':'ACID'},'kinetic-cobalt',key=>{
-  const t=clip.currentTime,playing=!clip.paused;
-  clip.src=$('#track').href=key+'.m4a';
-  clip.currentTime=t;
-  if(playing)clip.play().catch(()=>{});
+function change(player,link,path,keepTime) {
+  if(!player.src.endsWith('/'+path)){
+    const t=keepTime&&!player.ended?player.currentTime:0;
+    player.src=$(link).href=path;
+    player.currentTime=t;
+  }
+  player.play().catch(()=>{});
+}
+tabs('#mix',{v120:'v1.2.0 · 原版',v2_bright:'v2 · 偏亮马林巴',takeA:'Take A · 深穹脉冲',takeB:'Take B · 星环浮游'},'takeA',key=>{
+  $('#mixName').textContent={v120:'v1.2.0 原版',v2_bright:'v2 · 偏亮马林巴',
+    takeA:'Take A · 深穹脉冲 · 神秘合成器 Pop',takeB:'Take B · 星环浮游 · 深邃 Ambient 合成器'}[key];
+  change(clip,'#track','clips/'+key+'.m4a',true);
 });
+const full={'A-cobalt-full':'A 冰川','A-jade-full':'A 青瓷','A-acid-full':'A 酸黄','B-cobalt-full':'B 冰川',
+  'A-promo-bed-39s':'A 底乐','B-promo-bed-39s':'B 底乐','A-live-session':'A 实录','B-live-session':'B 实录'};
+tabs('#full',full,'A-cobalt-full',key=>{
+  const kind=key.slice(2);
+  const name={'cobalt-full':'冰川克莱因 · 32 小节循环','jade-full':'暗夜青瓷 · 32 小节循环',
+    'acid-full':'石墨酸黄 · 32 小节循环','promo-bed-39s':'宣发片底乐 · 78 拍','live-session':'网页实录 · 配乐与交互音效'}[kind];
+  $('#fullName').textContent='Take '+key[0]+' · '+name;
+  const suffix=kind.endsWith('full')?'full':kind;
+  change(arc,'#arcLink','take'+key+'.m4a',arc.src.endsWith(suffix+'.m4a'));
+});
+const effects={'sound-on':'启声','orbit-tick':'环视刻度','orbit-release':'松手','cam-totem':'01 TOTEM','cam-joints':'02 JOINTS','cam-crown':'03 CROWN',
+  'palette-cobalt':'冰川克莱因','palette-jade':'暗夜青瓷','palette-acid':'石墨酸黄','works-open':'打开作品','works-card':'悬停卡片','works-detail':'查看详情','works-close':'关闭作品'};
+for(const [name,label] of Object.entries(effects)){
+  const button=document.createElement('button'),fx=new Audio();
+  button.textContent=label;
+  button.dataset.cue=name;
+  button.setAttribute('aria-pressed',false);
+  fx.preload='none';
+  fx.src='sfx/'+name+'.m4a';
+  fx.onended=fx.onerror=()=>button.setAttribute('aria-pressed',false);
+  button.onclick=()=>{fx.currentTime=0;button.setAttribute('aria-pressed',true);fx.play().catch(fx.onerror)};
+  $('#sfx').appendChild(button);
+}
 </script>
 </body>
 </html>
